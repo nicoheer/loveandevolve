@@ -256,8 +256,11 @@ let MO=null;
 function buildMos(){
   const box=$('outro').getBoundingClientRect(),top=Math.max(box.bottom,H*.2)+18,bot=H-78,aw=W-32,ah=Math.max(120,bot-top);
   let s=60,cols,rows;for(;s>4;s-=.25){cols=Math.floor(aw/s);rows=Math.floor(ah/s);if(cols*rows>=N)break}
-  const gw=cols*s,gh=rows*s,ox=(W-gw)/2,oy=top+(ah-gh)/2,k=Math.min(gw/2/1.32,gh/2/1.22),hx=ox+gw/2,hy=oy+gh/2;
-  const cells=[];for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const x=ox+c*s,y=oy+r*s,u=(x+s/2-hx)/k,v=-(y+s/2-hy)/k+.1,f=(u*u+v*v-1)**3-u*u*v*v*v;cells.push({x,y,f,d:Math.hypot(u,v)})}
+  const gw=cols*s,gh=rows*s,ox=(W-gw)/2,oy=top+(ah-gh)/2,k=Math.min(gw/2/1.08,gh/2/1.0),hx=ox+gw/2,hy=oy+gh/2;
+  const HP=[];for(let j=0;j<240;j++){const t=j/240*Math.PI*2;HP.push([16*Math.sin(t)**3/16.5,(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t)+2.5)/16.5])}
+  const hin=(u,v)=>{let o=false;for(let i=0,j=HP.length-1;i<HP.length;j=i++){const[xi,yi]=HP[i],[xj,yj]=HP[j];if((yi>v)!==(yj>v)&&u<(xj-xi)*(v-yi)/(yj-yi)+xi)o=!o}return o};
+  const hd=(u,v)=>{let m=9;for(const[x,y]of HP){const d=(x-u)**2+(y-v)**2;if(d<m)m=d}return Math.sqrt(m)};
+  const cells=[];for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const x=ox+c*s,y=oy+r*s,u=(x+s/2-hx)/k,v=-(y+s/2-hy)/k,dd=hd(u,v),f=hin(u,v)?-dd:dd;cells.push({x,y,f,d:Math.hypot(u,v)})}
   cells.sort((a,b)=>a.f-b.f);
   const ord=S.map((t,i)=>i).sort((a,b)=>S[b][5]-S[a][5]);
   const m=$('mos');m.innerHTML='';const it=[];const r0=rnd(99);
