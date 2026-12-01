@@ -119,7 +119,7 @@ body.wide #hint{display:none}
     <a id="sl" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg><span class="tx">Tidal · mehr</span></a>
   </div>
 </div>
-<div id="gf" aria-label="Frieden?, Enge &amp; Zweifel, Einsamkeit &amp; Trauer, Wut &amp; Mut, Zuversicht &amp; Heilung, Liebe &amp; Freude, Freiheit &amp; Lust, Dankbarkeit &amp; Geborgenheit, Frieden!"><span class="gl" style="color:#141414">Frieden?</span><span class="gl" style="color:#4f5463">Enge&nbsp;<small class="amp2">&amp;</small><br>Zweifel</span><span class="gl" style="color:#0d0c15">Einsamkeit&nbsp;<small class="amp2">&amp;</small><br>Trauer</span><span class="gl" style="color:#921a24">Wut&nbsp;<small class="amp2">&amp;</small><br>Mut</span><span class="gl" style="color:#f4c430">Zuversicht&nbsp;<small class="amp2">&amp;</small><br>Heilung</span><span class="gl" style="color:#b3245f">Liebe&nbsp;<small class="amp2">&amp;</small><br>Freude</span><span class="gl" style="color:#0a4c83">Freiheit&nbsp;<small class="amp2">&amp;</small><br>Lust</span><span class="gl" style="color:#348657">Dankbarkeit&nbsp;<small class="amp2">&amp;</small><br>Geborgenheit</span><span class="gl" style="color:#141414">Frieden!</span></div>
+<div id="gf" aria-label="Enge &amp; Zweifel, Einsamkeit &amp; Trauer, Wut &amp; Mut, Zuversicht &amp; Heilung, Liebe &amp; Freude, Freiheit &amp; Lust, Dankbarkeit &amp; Geborgenheit"><span class="gl" style="color:#4f5463">Enge&nbsp;<small class="amp2">&amp;</small><br>Zweifel</span><span class="gl" style="color:#0d0c15">Einsamkeit&nbsp;<small class="amp2">&amp;</small><br>Trauer</span><span class="gl" style="color:#921a24">Wut&nbsp;<small class="amp2">&amp;</small><br>Mut</span><span class="gl" style="color:#f4c430">Zuversicht&nbsp;<small class="amp2">&amp;</small><br>Heilung</span><span class="gl" style="color:#b3245f">Liebe&nbsp;<small class="amp2">&amp;</small><br>Freude</span><span class="gl" style="color:#0a4c83">Freiheit&nbsp;<small class="amp2">&amp;</small><br>Lust</span><span class="gl" style="color:#348657">Dankbarkeit&nbsp;<small class="amp2">&amp;</small><br>Geborgenheit</span></div>
 <div id="bar"><div id="trk"><div id="seg"></div><input id="rg" type="range" min="0" value="0" step="1" aria-label="Song wählen"></div><output id="cnt"></output></div>
 <div id="spacer"></div>
 <script>
@@ -283,7 +283,7 @@ function buildMos(){
   MO={it,key:W+'x'+H}
 }
 let GL=null;
-function placeGL(){const sp=[...document.querySelectorAll('#seg span')],ls=[...document.querySelectorAll('.gl')];let mt=H;GL=ls.map((e,i)=>{const r=sp[i].getBoundingClientRect(),w=e.offsetWidth,h=e.offsetHeight,y=r.top-8-h;mt=Math.min(mt,y);return{e,w,x:r.left+r.width/2-w/2,y}});
+function placeGL(){const sp=[...document.querySelectorAll('#seg span')],ls=[...document.querySelectorAll('.gl')];let mt=H;GL=ls.map((e,i)=>{const r=sp[i+1].getBoundingClientRect(),w=e.offsetWidth,h=e.offsetHeight,y=r.top-8-h;mt=Math.min(mt,y);return{e,w,x:r.left+r.width/2-w/2,y}});
   const gap=3,L=sp[0].getBoundingClientRect().left-2,Rr=sp[sp.length-1].getBoundingClientRect().right+2;
   for(let i=0;i<GL.length;i++){const g=GL[i];if(i===0)g.x=Math.max(g.x,L-g.w/2);else g.x=Math.max(g.x,GL[i-1].x+GL[i-1].w+gap)}
   for(let i=GL.length-1;i>=0;i--){const g=GL[i];const lim=i===GL.length-1?Rr+g.w/2-g.w:GL[i+1].x-gap-g.w;if(g.x>lim)g.x=lim}
