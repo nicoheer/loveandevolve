@@ -67,7 +67,7 @@ body{font:16px/1.5 Inter,system-ui,sans-serif;transition:background-color 1.1s e
 .fin #cnt{color:#555}
 .tx{display:block;line-height:1;text-box:trim-both cap alphabetic}
 #gf{position:fixed;inset:0;z-index:6;pointer-events:none;visibility:hidden}
-.gl{position:absolute;left:0;top:0;font:700 11px/1.15 Inter,sans-serif;white-space:nowrap;writing-mode:vertical-rl;opacity:0;will-change:transform,opacity}
+.gl{position:absolute;left:0;top:0;font:700 clamp(11.5px,0.5vw + 9.5px,13px)/1.15 Inter,sans-serif;white-space:nowrap;writing-mode:vertical-rl;opacity:0;will-change:transform,opacity}
 #intro{z-index:5}
 #intro .sub{margin:1.2em 0 0;font-size:min(18px,3.7vw);white-space:nowrap;font-weight:500;color:var(--soft)}
 #intro .pl{background:var(--ink);color:var(--bg);margin-right:6px;padding:0 14px;font-size:min(14px,3.6vw)}
@@ -118,7 +118,7 @@ body.wide #hint{display:none}
     <a id="sl" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg><span class="tx">Tidal · mehr</span></a>
   </div>
 </div>
-<div id="gf" aria-label="Warten, Zweifel und Enge, Trauer und Einsamkeit, Wut und Mut, Heilung und Hoffnung, Liebe und Glück, Freiheit und Zuversicht, Geborgenheit und Dankbarkeit, Frieden"><span class="gl" style="color:#141414">Warten</span><span class="gl" style="color:#4f5463">Zweifel und Enge</span><span class="gl" style="color:#0d0c15">Trauer und Einsamkeit</span><span class="gl" style="color:#921a24">Wut und Mut</span><span class="gl" style="color:#f4c430">Heilung und Hoffnung</span><span class="gl" style="color:#b3245f">Liebe und Glück</span><span class="gl" style="color:#0a4c83">Freiheit und Zuversicht</span><span class="gl" style="color:#348657">Geborgenheit und Dankbarkeit</span><span class="gl" style="color:#141414">Frieden</span></div>
+<div id="gf" aria-label="Warten, Zweifel &amp; Enge, Trauer &amp; Einsamkeit, Wut &amp; Mut, Heilung &amp; Hoffnung, Liebe &amp; Glück, Freiheit &amp; Zuversicht, Geborgenheit &amp; Dankbarkeit, Frieden"><span class="gl" style="color:#141414">Warten</span><span class="gl" style="color:#4f5463">Zweifel&nbsp;&amp;<br>Enge</span><span class="gl" style="color:#0d0c15">Trauer&nbsp;&amp;<br>Einsamkeit</span><span class="gl" style="color:#921a24">Wut&nbsp;&amp;<br>Mut</span><span class="gl" style="color:#f4c430">Heilung&nbsp;&amp;<br>Hoffnung</span><span class="gl" style="color:#b3245f">Liebe&nbsp;&amp;<br>Glück</span><span class="gl" style="color:#0a4c83">Freiheit&nbsp;&amp;<br>Zuversicht</span><span class="gl" style="color:#348657">Geborgenheit&nbsp;&amp;<br>Dankbarkeit</span><span class="gl" style="color:#141414">Frieden</span></div>
 <div id="bar"><div id="trk"><div id="seg"></div><input id="rg" type="range" min="0" value="0" step="1" aria-label="Song wählen"></div><output id="cnt"></output></div>
 <div id="spacer"></div>
 <script>
@@ -273,7 +273,11 @@ function buildMos(){
   MO={it,key:W+'x'+H}
 }
 let GL=null;
-function placeGL(){const sp=[...document.querySelectorAll('#seg span')],ls=[...document.querySelectorAll('.gl')];let mt=H;GL=ls.map((e,i)=>{const r=sp[i].getBoundingClientRect(),w=e.offsetWidth,h=e.offsetHeight,x=r.left+r.width/2-w/2,y=r.top-8-h;mt=Math.min(mt,y);return{e,x,y}});return mt}
+function placeGL(){const sp=[...document.querySelectorAll('#seg span')],ls=[...document.querySelectorAll('.gl')];let mt=H;GL=ls.map((e,i)=>{const r=sp[i].getBoundingClientRect(),w=e.offsetWidth,h=e.offsetHeight,y=r.top-8-h;mt=Math.min(mt,y);return{e,w,x:r.left+r.width/2-w/2,y}});
+  const gap=3,L=sp[0].getBoundingClientRect().left-2,Rr=sp[sp.length-1].getBoundingClientRect().right+2;
+  for(let i=0;i<GL.length;i++){const g=GL[i];if(i===0)g.x=Math.max(g.x,L-g.w/2);else g.x=Math.max(g.x,GL[i-1].x+GL[i-1].w+gap)}
+  for(let i=GL.length-1;i>=0;i--){const g=GL[i];const lim=i===GL.length-1?Rr+g.w/2-g.w:GL[i+1].x-gap-g.w;if(g.x>lim)g.x=lim}
+  return mt}
 function flyGL(q){if(!GL)placeGL();GL.forEach((g,i)=>{const t=Math.max(0,Math.min(1,(q-.42-i*.045)/.22)),e=rm?(q>.5?1:0):1-(1-t)**3;g.e.style.opacity=e.toFixed(3);g.e.style.transform=`translate(${g.x.toFixed(1)}px,${(g.y+(1-e)*34).toFixed(1)}px) rotate(180deg)`})}
 function party(q){document.body.classList.toggle('fin',q>.3);const f=$('fest');f.style.display=q>0?'block':'none';if(q<=0)return;
   f.style.background=`rgba(255,255,255,${Math.min(1,q*2.5).toFixed(3)})`;
