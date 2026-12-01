@@ -69,6 +69,7 @@ body{font:16px/1.5 Inter,system-ui,sans-serif;transition:background-color 1.1s e
 #links #sl svg{width:20px;height:20px}
 
 #bar{position:fixed;z-index:6;left:calc(max(18px,4vw) - 11px);right:max(8px,1.5vw);bottom:max(14px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:14px}
+body.rw #info,body.rw #chap,body.rw #srch,body.rw #bar{visibility:hidden!important;opacity:0!important}
 #trk{position:relative;flex:1;height:44px;cursor:pointer;touch-action:none}
 #seg{position:absolute;left:11px;right:11px;top:18px;height:8px;display:flex;gap:2px;border-radius:4px;overflow:hidden}
 #seg span{box-shadow:inset 0 0 0 1px var(--line)}
@@ -245,7 +246,7 @@ function ss(el,k,v){let c=SC.get(el);if(!c){c={};SC.set(el,c)}if(c[k]!==v){c[k]=
 const E={};['srch','ibg','intro','outro','hint','info','chap','stage','bar','gf'].forEach(id=>E[id]=$(id));
 let vis=new Set(),lastY=-1,lastQ=-1,lastCur=-1,lastDir=9,lastW=0,fxOn=false;
 const G7=S.findIndex(s=>s[2]===7),VMAX=7,VMAX1=14;let vy=-1,lt=0;
-['wheel','touchstart'].forEach(ev=>SC2.addEventListener(ev,()=>{noCap=false;rew=false},{passive:true}));
+['wheel','touchstart'].forEach(ev=>SC2.addEventListener(ev,e=>{if(e.target.closest&&e.target.closest('#bar,#srch,#outro .pl'))return;noCap=false;rew=false},{passive:true}));
 addEventListener('keydown',e=>{if(e.target&&e.target.id!=='sq'){noCap=false;rew=false}},true);
 /* phone: one swipe per feeling at the end */
 const TOUCH=matchMedia('(pointer:coarse)').matches;
@@ -261,6 +262,7 @@ SC2.addEventListener('touchend',e=>{if(!stepM||ty0===null)return;const dy=ty0-e.
 function frame(){
   const now=performance.now(),dt=Math.min(.05,(now-(lt||now))/1000);lt=now;
   if(rew){const t=Math.max(0,SC2.scrollTop-SP*30*dt);SC2.scrollTop=t;if(t<=0)rew=false}
+  document.body.classList.toggle('rw',rew);
   if(stBlk&&SC2.scrollTop<qy(STQ[0])-SP)stBlk=false;
   if(TOUCH&&!stepM&&!stBlk&&SC2.scrollTop>=qy(STQ[0])-1)enterStep();
   const ry=SC2.scrollTop,g0=intro+(G7-1)*SP;
