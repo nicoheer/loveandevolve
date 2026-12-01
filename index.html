@@ -367,10 +367,8 @@ function stars(cv,split,dark,ex){ex=ex||[];const inX=(x,y)=>ex.some(r=>x>=r[0]-2
   const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);let sd=dark?11:23;const R=()=>{sd=(sd*16807)%2147483647;return(sd-1)/2147483646};
   const G=()=>Math.sqrt(-2*Math.log(R()+1e-9))*Math.cos(6.2832*R());
   const bh=Math.min(h,split);
-  if(bh>0){const n=Math.round(w*bh/471),cl=[];for(let k=0;k<Math.max(6,Math.round(w*bh/9000));k++)cl.push([R()*w,R()*bh,25+R()*60]);
-    c.fillStyle='#000';c.globalAlpha=.5;
-    for(let i=0;i<n;i++){let x,y;if(R()<.45){x=R()*w;y=R()*bh}else{const q=cl[Math.floor(R()*cl.length)];x=q[0]+G()*q[2];y=q[1]+G()*q[2]}
-      if(x<0||x>w||y<0||y>bh||inX(x,y))continue;c.fillRect(x-.6,y-.6,1.21,1.21)}}
+  if(bh>0){const g=Math.sqrt(471),ox=(w%g)/2+g/2;c.fillStyle='#000';c.globalAlpha=.5;
+    for(let y=g/2;y<bh;y+=g)for(let x=ox;x<w;x+=g){if(inX(x,y))continue;c.fillRect(x-.6,y-.6,1.21,1.21)}}
   if(split<h){c.fillStyle='#fff';for(let i=0,n=Math.round(w*(h-split)/1150);i<n;i++){const x=R()*w,y=split+R()*(h-split),big=R()<.08,r=big?1.1+R()*.7:.4+R()*.6;
     if(inX(x,y))continue;c.globalAlpha=big?.9:.25+R()*.55;c.beginPath();c.arc(x,y,r,0,7);c.fill()}}
   c.globalAlpha=1}
