@@ -67,6 +67,7 @@ body{font:16px/1.5 Inter,system-ui,sans-serif;transition:background-color 1.1s e
 .fin #cnt{color:#555}
 .tx{display:block;line-height:1;text-box:trim-both cap alphabetic}
 #gf{position:fixed;inset:0;z-index:6;pointer-events:none;visibility:hidden}
+.amp2{font-size:.75em}
 .gl{position:absolute;left:0;top:0;font:700 clamp(11.5px,0.5vw + 9.5px,13px)/1.15 Inter,sans-serif;white-space:nowrap;writing-mode:vertical-rl;opacity:0;will-change:transform,opacity}
 #intro{z-index:5}
 #intro .sub{margin:1.2em 0 0;font-size:min(18px,3.7vw);white-space:nowrap;font-weight:500;color:var(--soft)}
@@ -118,7 +119,7 @@ body.wide #hint{display:none}
     <a id="sl" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg><span class="tx">Tidal · mehr</span></a>
   </div>
 </div>
-<div id="gf" aria-label="Warten, Zweifel &amp; Enge, Trauer &amp; Einsamkeit, Wut &amp; Mut, Heilung &amp; Hoffnung, Liebe &amp; Glück, Freiheit &amp; Zuversicht, Geborgenheit &amp; Dankbarkeit, Frieden"><span class="gl" style="color:#141414">Warten</span><span class="gl" style="color:#4f5463">Zweifel&nbsp;&amp;<br>Enge</span><span class="gl" style="color:#0d0c15">Trauer&nbsp;&amp;<br>Einsamkeit</span><span class="gl" style="color:#921a24">Wut&nbsp;&amp;<br>Mut</span><span class="gl" style="color:#f4c430">Heilung&nbsp;&amp;<br>Hoffnung</span><span class="gl" style="color:#b3245f">Liebe&nbsp;&amp;<br>Glück</span><span class="gl" style="color:#0a4c83">Freiheit&nbsp;&amp;<br>Zuversicht</span><span class="gl" style="color:#348657">Geborgenheit&nbsp;&amp;<br>Dankbarkeit</span><span class="gl" style="color:#141414">Frieden</span></div>
+<div id="gf" aria-label="Warten, Zweifel &amp; Enge, Trauer &amp; Einsamkeit, Wut &amp; Mut, Heilung &amp; Hoffnung, Liebe &amp; Glück, Freiheit &amp; Zuversicht, Geborgenheit &amp; Dankbarkeit, Frieden"><span class="gl" style="color:#141414">Warten</span><span class="gl" style="color:#4f5463">Zweifel&nbsp;<small class="amp2">&amp;</small><br>Enge</span><span class="gl" style="color:#0d0c15">Trauer&nbsp;<small class="amp2">&amp;</small><br>Einsamkeit</span><span class="gl" style="color:#921a24">Wut&nbsp;<small class="amp2">&amp;</small><br>Mut</span><span class="gl" style="color:#f4c430">Heilung&nbsp;<small class="amp2">&amp;</small><br>Hoffnung</span><span class="gl" style="color:#b3245f">Liebe&nbsp;<small class="amp2">&amp;</small><br>Glück</span><span class="gl" style="color:#0a4c83">Freiheit&nbsp;<small class="amp2">&amp;</small><br>Zuversicht</span><span class="gl" style="color:#348657">Geborgenheit&nbsp;<small class="amp2">&amp;</small><br>Dankbarkeit</span><span class="gl" style="color:#141414">Frieden</span></div>
 <div id="bar"><div id="trk"><div id="seg"></div><input id="rg" type="range" min="0" value="0" step="1" aria-label="Song wählen"></div><output id="cnt"></output></div>
 <div id="spacer"></div>
 <script>
