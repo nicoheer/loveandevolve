@@ -249,7 +249,7 @@ addEventListener('keydown',e=>{if(e.target&&e.target.id!=='sq')noCap=false},true
 const TOUCH=matchMedia('(pointer:coarse)').matches;
 const qy=q=>intro+(N-1)*SP+q*outro*.75,STQ=[.55,.605,.669,.733,.797,.861,.925,1];let stI=0,ty0=null;
 function enterStep(){stepM=true;stI=0;SC2.style.overflowY='hidden';SC2.scrollTop=qy(STQ[0])}
-exitStep=()=>{if(!stepM)return;stepM=false;SC2.style.overflowY=''};
+let stBlk=false;exitStep=()=>{if(!stepM)return;stepM=false;stBlk=true;SC2.style.overflowY=''};
 function stepTo(k){stI=k;noCap=true;SC2.scrollTo({top:qy(STQ[k]),behavior:rm?'auto':'smooth'})}
 SC2.addEventListener('touchstart',e=>{ty0=e.touches[0].clientY},{passive:true});
 SC2.addEventListener('touchmove',e=>{if(stepM)e.preventDefault()},{passive:false});
@@ -258,7 +258,8 @@ SC2.addEventListener('touchend',e=>{if(!stepM||ty0===null)return;const dy=ty0-e.
   else if(dy<-40){if(stI>0)stepTo(stI-1);else{exitStep();noCap=true;SC2.scrollTo({top:qy(.42),behavior:rm?'auto':'smooth'})}}},{passive:true});
 function frame(){
   const now=performance.now(),dt=Math.min(.05,(now-(lt||now))/1000);lt=now;
-  if(TOUCH&&!stepM&&SC2.scrollTop>=qy(STQ[0])-1)enterStep();
+  if(stBlk&&SC2.scrollTop<qy(STQ[0])-SP)stBlk=false;
+  if(TOUCH&&!stepM&&!stBlk&&SC2.scrollTop>=qy(STQ[0])-1)enterStep();
   const ry=SC2.scrollTop,g0=intro+(G7-1)*SP;
   if(vy<0||noCap||rm||drag)vy=ry;
   else{const m=SP*(vy>=g0?VMAX:VMAX1)*dt,d=ry-vy;vy+=Math.abs(d)<=m?d:Math.sign(d)*m}
