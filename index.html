@@ -276,7 +276,7 @@ function buildMos(){
    let rm2=rt,bw=-1;for(let r=rt;r<rows;r++){const e=ext(r);if(e&&e[1]-e[0]>=bw){bw=e[1]-e[0];rm2=r}}
    let pe=ext(rm2);for(let r=rm2+1;r<rows&&pe;r++){const e=ext(r);if(!e)break;const L=Math.max(e[0],pe[0]+1),H=Math.min(e[1],pe[1]-1);for(let c=0;c<cols;c++){const q=G[r+','+c];if(q&&q.f<=0&&(c<L||c>H))q.f=.003}pe=L<=H?[L,H]:null}}}
   cells.sort((a,b)=>a.f-b.f);
-  const ord=S.map((t,i)=>i).sort((a,b)=>S[b][5]-S[a][5]);
+  const ord=S.map((t,i)=>i).sort((a,b)=>S[b][5]-S[a][5]);{const lt=ord.slice(-Math.max(1,Math.floor(N*.4)));for(let j=0;ord.length<cells.length;j++)ord.push(lt[(j*7)%lt.length])}
   const m=$('mos');m.innerHTML='';const it=[];const r0=rnd(99);
   ord.forEach((si,j)=>{const c=cells[j],e=document.createElement('i'),sp=S[si][4];e.title=S[si][0]+' – '+S[si][1];e.setAttribute('role','button');e.tabIndex=-1;e.addEventListener('click',()=>go(si));if(sp)e.style.cssText=`background-image:url(s${sp[0]}.webp);background-position:${sp[1]*10}% ${sp[2]*10}%`;m.appendChild(e);
     it.push({e,x:c.x+1,y:c.y+1,s:s-2,inn:c.f<=0,d:Math.min(.42,c.d*.16)+r0()*.08,a:r0()*Math.PI*2,rad:.3+r0()*.9,rot:(r0()-.5)*120})});
