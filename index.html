@@ -24,10 +24,11 @@
    LAYOUT spiral fills the screen; chapter top-left, song + links bottom-left, chapter-coloured slider along the bottom */
 :root{color-scheme:light;--bg:#ffffff;--ink:#141414;--soft:rgba(20,20,20,.6);--acc:#c9d2ff;--line:rgba(244,241,255,.22)}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;background:var(--bg);color:var(--ink);overflow:hidden;height:100%;overscroll-behavior:none}
+html,body{margin:0;background:var(--bg);color:var(--ink);overflow:hidden;height:100%;overscroll-behavior:none;position:fixed;inset:0;width:100%;touch-action:manipulation}
 #stage,#stage .t,#fest,#info,#chap,#intro,#outro,#gf,#hint,#fx,#ibg,#wipe{pointer-events:none}
 #links a,#intro .pl,#outro .pl,#bar{pointer-events:auto}
-#sc{position:fixed;inset:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:none;-webkit-overflow-scrolling:touch}
+#sc{position:fixed;inset:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:none;-webkit-overflow-scrolling:touch;touch-action:pan-y;scrollbar-width:none}
+#sc::-webkit-scrollbar{display:none;width:0;height:0}
 body{font:16px/1.5 Inter,system-ui,sans-serif;transition:background-color 1.1s ease,color 1.1s ease}
 #stage{position:fixed;inset:0;overflow:hidden}
 #line{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -69,6 +70,7 @@ body{font:16px/1.5 Inter,system-ui,sans-serif;transition:background-color 1.1s e
 #links #sl svg{width:20px;height:20px}
 
 #bar{position:fixed;z-index:6;left:calc(max(18px,4vw) - 11px);right:max(8px,1.5vw);bottom:max(14px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:14px}
+body.rw,body.rw *,body.rw #line path{transition:none!important}
 body.rw #info,body.rw #chap,body.rw #srch,body.rw #bar{visibility:hidden!important;opacity:0!important}
 #trk{position:relative;flex:1;height:44px;cursor:pointer;touch-action:none}
 #seg{position:absolute;left:11px;right:11px;top:18px;height:8px;display:flex;gap:2px;border-radius:4px;overflow:hidden}
@@ -154,6 +156,7 @@ body.wide #hint{display:none}
 <div id="spacer"></div>
 </div>
 <script>
+addEventListener('scroll',()=>{if(scrollX||scrollY)scrollTo(0,0)},{passive:true});
 var sOpen=false,kbT=0,noCap=false,rew=false,stopRew=()=>{rew=false},stepM=false,exitStep=()=>{};
 {
 const SC2=document.getElementById('sc');
@@ -261,7 +264,7 @@ SC2.addEventListener('touchend',e=>{if(!stepM||ty0===null)return;const dy=ty0-e.
   else if(dy<-40){if(stI>0)stepTo(stI-1);else{exitStep();noCap=true;SC2.scrollTo({top:qy(0),behavior:rm?'auto':'smooth'})}}},{passive:true});
 function frame(){
   const now=performance.now(),dt=Math.min(.05,(now-(lt||now))/1000);lt=now;
-  if(rew){const t=Math.max(0,SC2.scrollTop-SP*30*dt);SC2.scrollTop=t;if(t<=0)rew=false}
+  if(rew){const t=Math.max(0,SC2.scrollTop-SP*30*dt);SC2.scrollTop=t;if(t<=0){rew=false;SC2.scrollTop=0;cur=0;lastY=-1}}
   document.body.classList.toggle('rw',rew);
   if(stBlk&&SC2.scrollTop<qy(STQ[0])-SP)stBlk=false;
   if(TOUCH&&!stepM&&!stBlk&&SC2.scrollTop>=qy(STQ[0])-1)enterStep();
