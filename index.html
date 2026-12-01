@@ -173,7 +173,7 @@ function layout(){MO=null;GL=null;lastY=-1;lastQ=-1;lastCur=-1;if(typeof sizeFx=
   W=innerWidth;H=innerHeight;const wide=W>H*1.25&&H<620;document.body.classList.toggle('wide',wide);
   if(wide){const top=24,bot=H-70;R=Math.max(50,Math.min(W*.2,(bot-top)/2.05));cx=W*.7;cy=Math.min(bot-1.35*R,(top+.65*R+bot-1.35*R)/2)}
   else{cx=W/2;const iT=H-76-170,top=56;R=Math.max(60,Math.min(W*.42,(iT-12-top)/2));const lo=top+.65*R,hi=iT-12-1.35*R;cy=Math.max(lo,hi)}
-  intro=H*.9;outro=H*2.2;
+  intro=H*.9;outro=H*3.4;
   $('spacer').style.height=(intro+(N-1)*SP+outro+H)+'px';
   drawLine();
 }
@@ -239,7 +239,7 @@ function frame(){
     ss(E.intro,'visibility',io<=0?'hidden':'visible');ss(E.outro,'visibility',q0(y)>0?'visible':'hidden');
     ss(E.intro,'opacity',Math.max(0,1-y/(intro*.3)).toFixed(3));ss(E.hint,'opacity',io.toFixed(3));E.info.hidden=io>.6;
     const end=intro+(N-1)*SP,q=Math.max(0,Math.min(1,(y-end)/(outro*.75)));
-    ss(E.outro,'opacity',Math.max(0,Math.min(1,(q-.35)/.4)).toFixed(3));ss(E.gf,'visibility',q>.3?'visible':'hidden');flyGL(q);
+    ss(E.outro,'opacity',Math.max(0,Math.min(1,(q-.15)/.3)).toFixed(3));ss(E.gf,'visibility',q>.3?'visible':'hidden');flyGL(q);
     if(q!==lastQ){lastQ=q;party(q)}
     if(q>.15){ss(E.info,'opacity',Math.max(0,1-(q-.15)*4).toFixed(3));ss(E.stage,'opacity',Math.max(0,1-q*2.2).toFixed(3));ss(E.chap,'opacity',Math.max(0,.9-q*3).toFixed(3))}
     else{ss(E.info,'opacity',(1-io).toFixed(3));ss(E.chap,'opacity',((1-io)*.9).toFixed(3));ss(E.stage,'opacity','1')}
@@ -288,12 +288,12 @@ function placeGL(){const sp=[...document.querySelectorAll('#seg span')],ls=[...d
   for(let i=0;i<GL.length;i++){const g=GL[i];if(i===0)g.x=Math.max(g.x,L-g.w/2);else g.x=Math.max(g.x,GL[i-1].x+GL[i-1].w+gap)}
   for(let i=GL.length-1;i>=0;i--){const g=GL[i];const lim=i===GL.length-1?Rr+g.w/2-g.w:GL[i+1].x-gap-g.w;if(g.x>lim)g.x=lim}
   return mt}
-function flyGL(q){if(!GL)placeGL();GL.forEach((g,i)=>{const t=Math.max(0,Math.min(1,(q-.76-i*.022)/.1)),e=rm?(q>.5?1:0):1-(1-t)**3;g.e.style.opacity=e.toFixed(3);g.e.style.transform=`translate(${g.x.toFixed(1)}px,${(g.y+(1-e)*34).toFixed(1)}px) rotate(180deg)`})}
+function flyGL(q){if(!GL)placeGL();GL.forEach((g,i)=>{const t=Math.max(0,Math.min(1,(q-.55-i*.064)/.055)),e=rm?(q>.5?1:0):1-(1-t)**3;g.e.style.opacity=e.toFixed(3);g.e.style.transform=`translate(${g.x.toFixed(1)}px,${(g.y+(1-e)*34).toFixed(1)}px) rotate(180deg)`})}
 function party(q){document.body.classList.toggle('fin',q>.3);const f=$('fest');f.style.display=q>0?'block':'none';if(q<=0)return;
   f.style.background=`rgba(255,255,255,${Math.min(1,q*2.5).toFixed(3)})`;
   if(!MO||MO.key!==W+'x'+H)buildMos();
   $('mos').classList.toggle('live',q>.92);const sx=cx,sy=cy+R,big=Math.hypot(W,H)*.6;
-  for(const o of MO.it){const t=Math.max(0,Math.min(1,(q-.08-o.d*.7)/.3)),e=rm?(q>.3?1:0):1-(1-t)**3;
+  for(const o of MO.it){const t=Math.max(0,Math.min(1,(q-.06-o.d*.45)/.22)),e=rm?(q>.3?1:0):1-(1-t)**3;
     const fx2=sx+Math.cos(o.a)*o.rad*big*(1-e)*(1-e)+(o.x-sx)*e,fy2=sy+Math.sin(o.a)*o.rad*big*(1-e)*(1-e)+(o.y-sy)*e,sc=o.s/100*(.25+.75*e);
     o.e.style.opacity=(t<=0?0:(o.inn?1:.22+.78*(1-e))).toFixed(3);
     o.e.style.transform=`translate(${fx2.toFixed(1)}px,${fy2.toFixed(1)}px) rotate(${(o.rot*(1-e)).toFixed(1)}deg) scale(${sc.toFixed(4)})`}
