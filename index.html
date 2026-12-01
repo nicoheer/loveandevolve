@@ -261,12 +261,20 @@ let MO=null;
 function buildMos(){
   const box=$('outro').getBoundingClientRect(),top=Math.max(box.bottom,H*.2)+18,bot=Math.min(H-78,placeGL()-12),aw=W-32,ah=Math.max(120,bot-top);
   let s=60,cols,rows;for(;s>4;s-=.25){cols=Math.floor(aw/s);rows=Math.floor(ah/s);if(cols*rows>=N)break}
-  const gw=cols*s,gh=rows*s,ox=(W-gw)/2,oy=top+(ah-gh)/2,k=Math.min(gw/2/1.08,gh/2/1.0),hx=ox+gw/2,hy=oy+gh/2;
+  const gw=cols*s,gh=rows*s,ox=(W-gw)/2,oy=top+(ah-gh)/2,k=Math.min(gw/2/1.08,gh/2/1.0),hx=ox+(cols%2?gw/2:gw/2+s/2),hy=oy+gh/2;
   const HP=[];for(let j=0;j<240;j++){const t=j/240*Math.PI*2;HP.push([16*Math.sin(t)**3/16.5,(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t)+2.5)/16.5])}
   const hin=(u,v)=>{let o=false;for(let i=0,j=HP.length-1;i<HP.length;j=i++){const[xi,yi]=HP[i],[xj,yj]=HP[j];if((yi>v)!==(yj>v)&&u<(xj-xi)*(v-yi)/(yj-yi)+xi)o=!o}return o};
   const hd=(u,v)=>{let m=9;for(const[x,y]of HP){const d=(x-u)**2+(y-v)**2;if(d<m)m=d}return Math.sqrt(m)};
   const cells=[];for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const x=ox+c*s,y=oy+r*s,u=(x+s/2-hx)/k,v=-(y+s/2-hy)/k,dd=hd(u,v),f=hin(u,v)?-dd:dd;cells.push({x,y,f,d:Math.hypot(u,v),r,c})}
-  {const G={};cells.forEach(o=>G[o.r+','+o.c]=o);for(const o of cells){if(o.f>0)continue;const n=[[1,0],[-1,0],[0,1],[0,-1]].filter(([a,b])=>{const q=G[(o.r+a)+','+(o.c+b)];return q&&q.f<=0}).length;if(n<=1)o.f=.001}}
+  {const G={};cells.forEach(o=>G[o.r+','+o.c]=o);const I=(r,c)=>{const q=G[r+','+c];return q&&q.f<=0};
+   const c0=Math.round((hx-s/2-ox)/s),hr=Math.round((hy-oy)/s);
+   for(let it=0;it<4;it++){for(const o of cells){if(o.f>0)continue;const n=[[1,0],[-1,0],[0,1],[0,-1]].filter(([a,b])=>I(o.r+a,o.c+b)).length;if(n<=1)o.f=.001}
+   for(const o of cells){if(o.f<=0&&o.r>hr&&!I(o.r-1,o.c))o.f=.002}}
+   {let rt=-1;for(let r=0;r<rows&&rt<0;r++)for(let c=0;c<cols;c++)if(I(r,c)){rt=r;break}
+   for(let r=rt+1;r<rows;r++){const q=G[r+','+c0];if(q&&!I(r,c0)&&I(r,c0-1)&&I(r,c0+1))q.f=-.001}
+   const ext=r=>{let l=1e9,h=-1;for(let c=0;c<cols;c++)if(I(r,c)){l=Math.min(l,c);h=Math.max(h,c)}return h<0?null:[l,h]};
+   let rm2=rt,bw=-1;for(let r=rt;r<rows;r++){const e=ext(r);if(e&&e[1]-e[0]>=bw){bw=e[1]-e[0];rm2=r}}
+   let pe=ext(rm2);for(let r=rm2+1;r<rows&&pe;r++){const e=ext(r);if(!e)break;const L=Math.max(e[0],pe[0]+1),H=Math.min(e[1],pe[1]-1);for(let c=0;c<cols;c++){const q=G[r+','+c];if(q&&q.f<=0&&(c<L||c>H))q.f=.003}pe=L<=H?[L,H]:null}}}
   cells.sort((a,b)=>a.f-b.f);
   const ord=S.map((t,i)=>i).sort((a,b)=>S[b][5]-S[a][5]);
   const m=$('mos');m.innerHTML='';const it=[];const r0=rnd(99);
