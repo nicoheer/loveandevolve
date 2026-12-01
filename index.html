@@ -362,8 +362,15 @@ function party(q){document.body.classList.toggle('fin',q>.3);const f=$('fest');f
 }
 function stars(cv,split,dark){const d=Math.min(2,devicePixelRatio||1),w=innerWidth,h=innerHeight;cv.width=Math.round(w*d);cv.height=Math.round(h*d);
   const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);let sd=dark?11:23;const R=()=>{sd=(sd*16807)%2147483647;return(sd-1)/2147483646};
-  const n=Math.round(w*h/(dark?1150:1400));for(let i=0;i<n;i++){const x=R()*w,y=R()*h,big=R()<.08,r=big?1.1+R()*.7:.4+R()*.6,
-    onW=y<split;c.globalAlpha=onW?(big?.55:.12+R()*.35):(big?.9:.25+R()*.55);c.fillStyle=onW?'#000':'#fff';c.beginPath();c.arc(x,y,r,0,7);c.fill()}}
+  const G=()=>Math.sqrt(-2*Math.log(R()+1e-9))*Math.cos(6.2832*R());
+  const bh=Math.min(h,split);
+  if(bh>0){const n=Math.round(w*bh/330),cl=[];for(let k=0;k<Math.max(6,Math.round(w*bh/9000));k++)cl.push([R()*w,R()*bh,25+R()*60]);
+    c.fillStyle='#000';c.globalAlpha=.5;
+    for(let i=0;i<n;i++){let x,y;if(R()<.45){x=R()*w;y=R()*bh}else{const q=cl[Math.floor(R()*cl.length)];x=q[0]+G()*q[2];y=q[1]+G()*q[2]}
+      if(x<0||x>w||y<0||y>bh)continue;c.fillRect(x-.5,y-.5,1.1,1.1)}}
+  if(split<h){c.fillStyle='#fff';for(let i=0,n=Math.round(w*(h-split)/1150);i<n;i++){const x=R()*w,y=split+R()*(h-split),big=R()<.08,r=big?1.1+R()*.7:.4+R()*.6;
+    c.globalAlpha=big?.9:.25+R()*.55;c.beginPath();c.arc(x,y,r,0,7);c.fill()}}
+  c.globalAlpha=1}
 function splitT(){const h=document.querySelector('#intro h1');if(h){const sp=Math.round(h.getBoundingClientRect().bottom+4);$('ibg').style.setProperty('--split',sp+'px');stars($('st1'),sp,1);stars($('st2'),1e9,0)}}
 function alignT(){splitT();const a=$('p1'),b=$('p2');a.style.letterSpacing=b.style.letterSpacing='';const w1=$('e1').getBoundingClientRect().left-a.getBoundingClientRect().left,w2=$('l2').getBoundingClientRect().left-b.getBoundingClientRect().left,d=w1-w2;const base=parseFloat(getComputedStyle(a).letterSpacing)||0;if(d>0)b.style.letterSpacing=(base+d/3)+'px';else if(d<0)a.style.letterSpacing=(base-d/3)+'px';splitT()}
 alignT();addEventListener('resize',alignT);document.fonts&&document.fonts.ready.then(alignT);
