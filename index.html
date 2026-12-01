@@ -183,7 +183,7 @@ addEventListener('keydown',e=>{const i=Math.round(cur);if(e.key==='ArrowDown'||e
 let cur=0,shown=-1,chapNow=-1;
 let wipeA=null,lastFx=0,spinT=-1,pendBg='',inkT=0;
 function setChap(c){
-  const first=chapNow<0;chapNow=c;dirT=c<=2?-1:(c===8||c%2)?1:-1;if(first||rm)dirC=dirT;const C=c===8?{n:CH[7].n,bg:'#ffffff',ink:'#141414',p:CH[0].p}:CH[c],st=document.documentElement.style;
+  const first=chapNow<0;chapNow=c;dirT=c<=2?-1:c===3?1:c===4?-1:1;if(first||rm)dirC=dirT;const C=c===8?{n:CH[7].n,bg:'#ffffff',ink:'#141414',p:CH[0].p}:CH[c],st=document.documentElement.style;
   const W2=$('wipe'),fx0=cx,fy0=cy+R;
   if(true){st.setProperty('--bg',C.bg)}else{
     if(wipeA){wipeA.cancel();st.setProperty('--bg',pendBg)}pendBg=C.bg;
