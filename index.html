@@ -218,7 +218,7 @@ function layout(){if(W&&W===innerWidth&&(sOpen||kbT>Date.now()||Math.abs(H-inner
   $('spacer').style.height=(intro+(N-1)*SP+outro*.75+H)+'px';
   drawLine();
 }
-function go(i,far){exitStep();rew=false;noCap=true;SC2.scrollTo({top:intro+i*SP,behavior:rm||far?'auto':'smooth'})}
+function go(i,far){exitStep();if(rew){rew=false;SC2.style.overflowY=''}noCap=true;SC2.scrollTo({top:intro+i*SP,behavior:rm||far?'auto':'smooth'})}
 addEventListener('keydown',e=>{if(e.target&&e.target.id==='sq')return;const i=Math.round(cur);if(e.key==='ArrowDown'||e.key==='ArrowRight'){e.preventDefault();go(Math.min(N-1,i+1))}if(e.key==='ArrowUp'||e.key==='ArrowLeft'){e.preventDefault();go(Math.max(0,i-1))}});
 
 /* render */
@@ -252,8 +252,9 @@ function ss(el,k,v){let c=SC.get(el);if(!c){c={};SC.set(el,c)}if(c[k]!==v){c[k]=
 const E={};['srch','ibg','intro','outro','hint','info','chap','stage','bar','gf'].forEach(id=>E[id]=$(id));
 let vis=new Set(),lastY=-1,lastQ=-1,lastCur=-1,lastDir=9,lastW=0,fxOn=false;
 const G7=S.findIndex(s=>s[2]===7),VMAX=7,VMAX1=14;let vy=-1,lt=0;
-['wheel','touchstart'].forEach(ev=>SC2.addEventListener(ev,e=>{if(e.target.closest&&e.target.closest('#bar,#srch,#outro .pl'))return;noCap=false;rew=false},{passive:true}));
-addEventListener('keydown',e=>{if(e.target&&e.target.id!=='sq'){noCap=false;rew=false}},true);
+['wheel','touchstart'].forEach(ev=>SC2.addEventListener(ev,e=>{if(rew||(e.target.closest&&e.target.closest('#bar,#srch,#outro .pl')))return;noCap=false},{passive:true}));
+['wheel','touchmove'].forEach(ev=>SC2.addEventListener(ev,e=>{if(rew)e.preventDefault()},{passive:false}));
+addEventListener('keydown',e=>{if(rew){e.preventDefault();e.stopPropagation();return}if(e.target&&e.target.id!=='sq')noCap=false},true);
 /* phone: one swipe per feeling at the end */
 const TOUCH=matchMedia('(pointer:coarse)').matches;
 const qy=q=>intro+(N-1)*SP+q*outro*.75,STQ=[.55,.605,.669,.733,.797,.861,.925,1];let stI=0,ty0=null;
@@ -267,7 +268,7 @@ SC2.addEventListener('touchend',e=>{if(!stepM||ty0===null)return;const dy=ty0-e.
   else if(dy<-40){if(stI>0)stepTo(stI-1);else{exitStep();noCap=true;SC2.scrollTo({top:qy(0),behavior:rm?'auto':'smooth'})}}},{passive:true});
 function frame(){
   const now=performance.now(),dt=Math.min(.05,(now-(lt||now))/1000);lt=now;
-  if(rew){const t=Math.max(0,SC2.scrollTop-SP*30*dt);SC2.scrollTop=t;if(t<=0){rew=false;SC2.scrollTop=0;cur=0;lastY=-1}}
+  if(rew){const t=Math.max(0,SC2.scrollTop-SP*30*dt);SC2.scrollTop=t;if(t<=1){rew=false;SC2.scrollTop=0;cur=0;vy=0;dirC=dirT;lastY=-1;noCap=false;setTimeout(()=>{if(!rew&&!stepM)SC2.style.overflowY=''},700)}}
   document.body.classList.toggle('rw',rew);
   if(stBlk&&SC2.scrollTop<qy(STQ[0])-SP)stBlk=false;
   if(TOUCH&&!stepM&&!stBlk&&SC2.scrollTop>=qy(STQ[0])-1)enterStep();
@@ -404,7 +405,7 @@ document.addEventListener('pointerdown',e=>{if(sOpen&&!SR.contains(e.target))clo
 SC2.addEventListener('click',e=>{if(e.target!==SC2&&e.target.id!=='spacer')return;const x=e.clientX,y=e.clientY;
   if(lastQ>.92&&MO){for(const o of MO.it){if(x>=o.x&&x<=o.x+o.s&&y>=o.y&&y<=o.y+o.s){go(o.si);return}}return}
   if(lastQ>0)return;let best=-1,bz=-1;for(const i of vis){const r=tiles[i].getBoundingClientRect();if(x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom){const z=+tiles[i].style.zIndex||0;if(z>bz){bz=z;best=i}}}if(best>=0)go(best)});
-$('toTop').addEventListener('click',e=>{e.preventDefault();exitStep();if(rm){SC2.scrollTo(0,0);return}rew=true;noCap=true});
+$('toTop').addEventListener('click',e=>{e.preventDefault();exitStep();if(rm){SC2.scrollTo(0,0);return}rew=true;noCap=true;SC2.style.overflowY='hidden'});
 layout();setChap(0);show(0);
 addEventListener('resize',layout);
 requestAnimationFrame(frame);
