@@ -66,6 +66,9 @@ body{font:16px/1.5 Inter,system-ui,sans-serif;transition:background-color 1.1s e
 #bar{transition:none}
 .fin #cnt{color:#555}
 .tx{display:block;line-height:1;text-box:trim-both cap alphabetic}
+#gf{position:fixed;left:max(18px,4vw);right:max(18px,4vw);bottom:calc(max(14px,env(safe-area-inset-bottom)) + 50px);z-index:6;margin:0;font-weight:700;font-size:clamp(13px,1.6vw,18px);line-height:1.5;text-wrap:balance;opacity:0;visibility:hidden;pointer-events:none}
+#gf span{white-space:nowrap}
+#gf i{font-style:normal;color:#bbb;margin-left:.45em;font-weight:400}
 #intro{z-index:5}
 #intro .sub{margin:1.2em 0 0;font-size:min(18px,3.7vw);white-space:nowrap;font-weight:500;color:var(--soft)}
 #intro .pl{background:var(--ink);color:var(--bg);margin-right:6px;padding:0 14px;font-size:min(14px,3.6vw)}
@@ -116,6 +119,7 @@ body.wide #hint{display:none}
     <a id="sl" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg><span class="tx">Tidal · mehr</span></a>
   </div>
 </div>
+<p id="gf" class="gf"><span style="color:#141414">Warten<i aria-hidden="true">·</i></span> <span style="color:#4f5463">Zweifel und Enge<i aria-hidden="true">·</i></span> <span style="color:#0d0c15">Trauer und Einsamkeit<i aria-hidden="true">·</i></span> <span style="color:#921a24">Wut und Mut<i aria-hidden="true">·</i></span> <span style="color:#f4c430">Heilung und Hoffnung<i aria-hidden="true">·</i></span> <span style="color:#b3245f">Liebe und Glück<i aria-hidden="true">·</i></span> <span style="color:#0a4c83">Freiheit und Zuversicht<i aria-hidden="true">·</i></span> <span style="color:#348657">Geborgenheit und Dankbarkeit<i aria-hidden="true">·</i></span> <span style="color:#141414">Frieden</span></p>
 <div id="bar"><div id="trk"><div id="seg"></div><input id="rg" type="range" min="0" value="0" step="1" aria-label="Song wählen"></div><output id="cnt"></output></div>
 <div id="spacer"></div>
 <script>
@@ -204,7 +208,7 @@ function show(i){
 function q0(y){return (y-(intro+(N-1)*SP))/(outro*.75)}
 const SC=new WeakMap();
 function ss(el,k,v){let c=SC.get(el);if(!c){c={};SC.set(el,c)}if(c[k]!==v){c[k]=v;el.style[k]=v}}
-const E={};['ibg','intro','outro','hint','info','chap','stage','bar'].forEach(id=>E[id]=$(id));
+const E={};['ibg','intro','outro','hint','info','chap','stage','bar','gf'].forEach(id=>E[id]=$(id));
 let vis=new Set(),lastY=-1,lastQ=-1,lastCur=-1,lastDir=9,lastW=0,fxOn=false;
 function frame(){
   const y=scrollY,target=Math.max(0,Math.min(N-1,(y-intro)/SP));
@@ -235,7 +239,7 @@ function frame(){
     ss(E.intro,'visibility',io<=0?'hidden':'visible');ss(E.outro,'visibility',q0(y)>0?'visible':'hidden');
     ss(E.intro,'opacity',Math.max(0,1-y/(intro*.3)).toFixed(3));ss(E.hint,'opacity',io.toFixed(3));E.info.hidden=io>.6;
     const end=intro+(N-1)*SP,q=Math.max(0,Math.min(1,(y-end)/(outro*.75)));
-    ss(E.outro,'opacity',Math.max(0,Math.min(1,(q-.35)/.4)).toFixed(3));
+    ss(E.outro,'opacity',Math.max(0,Math.min(1,(q-.35)/.4)).toFixed(3));ss(E.gf,'opacity',Math.max(0,Math.min(1,(q-.5)/.4)).toFixed(3));ss(E.gf,'visibility',q>.45?'visible':'hidden');
     if(q!==lastQ){lastQ=q;party(q)}
     if(q>.15){ss(E.info,'opacity',Math.max(0,1-(q-.15)*4).toFixed(3));ss(E.stage,'opacity',Math.max(0,1-q*2.2).toFixed(3));ss(E.chap,'opacity',Math.max(0,.9-q*3).toFixed(3))}
     else{ss(E.info,'opacity',(1-io).toFixed(3));ss(E.chap,'opacity',((1-io)*.9).toFixed(3));ss(E.stage,'opacity','1')}
@@ -255,7 +259,7 @@ function drawFx(){cx2.setTransform(dpr,0,0,dpr,0,0);cx2.clearRect(0,0,W,H);if(!P
 /* finale: every cover, arranged so the dark and colourful ones draw a heart on white */
 let MO=null;
 function buildMos(){
-  const box=$('outro').getBoundingClientRect(),top=Math.max(box.bottom,H*.2)+18,bot=H-78,aw=W-32,ah=Math.max(120,bot-top);
+  const box=$('outro').getBoundingClientRect(),top=Math.max(box.bottom,H*.2)+18,bot=Math.min(H-78,$('gf').getBoundingClientRect().top-14),aw=W-32,ah=Math.max(120,bot-top);
   let s=60,cols,rows;for(;s>4;s-=.25){cols=Math.floor(aw/s);rows=Math.floor(ah/s);if(cols*rows>=N)break}
   const gw=cols*s,gh=rows*s,ox=(W-gw)/2,oy=top+(ah-gh)/2,k=Math.min(gw/2/1.08,gh/2/1.0),hx=ox+gw/2,hy=oy+gh/2;
   const HP=[];for(let j=0;j<240;j++){const t=j/240*Math.PI*2;HP.push([16*Math.sin(t)**3/16.5,(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t)+2.5)/16.5])}
