@@ -270,7 +270,7 @@ function setChap(c){
 function show(i){
   shown=i;const[t,a,,id]=S[i];
   $('title').textContent=t;$('artist').textContent=a;
-  $('sp').href='https://open.spotify.com/track/'+id;$('sl').href='https://song.link/s/'+id;$('ym').href=S[i][7]?'https://www.youtube.com/watch?v='+S[i][7]:'https://www.youtube.com/results?search_query='+encodeURIComponent(a.split(',')[0]+' '+t);
+  $('sp').href='https://open.spotify.com/track/'+id+'?context=spotify%3Aplaylist%3A7fJrkrHydYElS9Hrx1jFRn';$('sl').href='https://song.link/s/'+id;$('ym').href=S[i][7]?'https://www.youtube.com/watch?v='+S[i][7]:'https://www.youtube.com/results?search_query='+encodeURIComponent(a.split(',')[0]+' '+t);
   tiles.forEach((e,j)=>e.classList.toggle('on',j===i));$('cnt').textContent=(i+1)+' / '+N;rg.setAttribute('aria-valuetext',(i+1)+' von '+N+': '+t+' – '+a);if(!drag)rg.value=i;{const v=Math.round(255*i/(N-1));document.documentElement.style.setProperty('--thumb',`rgb(${v},${v},${v})`)}
   const th=i===N-1?8:S[i][2];if(th!==chapNow)setChap(th);
   sndSong(i);
