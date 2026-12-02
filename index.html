@@ -139,8 +139,8 @@ body.rw #info,body.rw #chap,body.rw #srch,body.rw #snd,body.rw #bar{visibility:h
 #intro{color:#fff}
 #intro .sub,#intro .note{color:rgba(255,255,255,.7)!important}
 #intro .pl,#intro .pl.tb{background:rgba(255,255,255,.14)!important;color:#fff!important}#intro .pl:hover{background:rgba(255,255,255,.22)!important}
-#like{position:fixed;top:max(12px,env(safe-area-inset-top));right:max(12px,calc(4vw - 8px));z-index:6;pointer-events:auto;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 12px;border:0;border-radius:0;background:rgba(29,18,8,.07);color:#1d1208;font:600 15px/1 Inter,sans-serif;cursor:pointer;font-variant-numeric:tabular-nums;transition:background .2s}
-#like:hover{background:rgba(29,18,8,.13)}#like:focus-visible{outline:3px solid #1d1208;outline-offset:3px}
+#like{position:fixed;top:max(12px,env(safe-area-inset-top));right:max(12px,calc(4vw - 8px));z-index:6;pointer-events:auto;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 6px;border:0;border-radius:0;background:none;color:#1d1208;font:600 15px/1 Inter,sans-serif;cursor:pointer;font-variant-numeric:tabular-nums;transition:background .2s}
+#like:hover svg{transform:scale(1.08)}#like svg{transition:transform .2s}#like:focus-visible{outline:3px solid #1d1208;outline-offset:3px}
 #like svg{width:22px;height:20px;overflow:visible}
 #like path{fill:transparent;stroke:#1d1208;stroke-width:7;stroke-linejoin:round;transition:fill .35s,stroke .35s}
 #like[aria-pressed="true"] path{fill:#e0457b;stroke:#e0457b}
