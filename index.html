@@ -196,6 +196,9 @@ body.wide #hint{display:none}
 .hpl{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 12px;background:rgba(255,255,255,.14);color:#fff;font:600 14px/1 Inter,sans-serif;text-decoration:none;white-space:nowrap;transition:background .2s,transform .15s}
 .hpl:hover{background:rgba(255,255,255,.22)}.hpl:active{transform:scale(.96)}.hpl:focus-visible{outline:3px solid #fff;outline-offset:3px}
 #hint #go{align-self:stretch}
+.abf{position:absolute;left:0;right:0;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 14px);display:flex;flex-direction:column;align-items:center;gap:10px;font:400 12px/1 Inter,sans-serif;letter-spacing:.04em;color:rgba(255,255,255,.6);opacity:0;transition:opacity .4s}
+#about.on .abf{opacity:1;transition:opacity .6s .55s}
+.abf a{color:inherit;text-decoration:underline;text-decoration-color:rgba(255,255,255,.3);text-underline-offset:3px}.abf a:hover{color:#fff}
 </style>
 </head>
 <body>
@@ -216,8 +219,8 @@ body.wide #hint{display:none}
 
 <button id="like" type="button" aria-pressed="false" aria-label="Herz geben"><svg viewBox="0 0 100 92" aria-hidden="true"><path d="M50 90C20 68 4 50 4 30 4 15 16 4 30 4c9 0 16 5 20 12 4-7 11-12 20-12 14 0 26 11 26 26 0 20-16 38-46 60z"/></svg><span id="lkn"></span></button>
 <button id="ib" type="button" aria-label="Über diese Webseite" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 10.6v6.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="12" cy="7.4" r="1.15" fill="currentColor"/></svg></button>
-<div id="about" role="dialog" aria-modal="true" aria-label="Über diese Webseite" aria-hidden="true"><canvas id="abst"></canvas><canvas id="abtw"></canvas><button id="abx" type="button" aria-label="Schliessen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="abt"><p>Diese Webseite wurde mit so viel KI wie nötig und mit so wenig KI wie möglich erstellt.</p><p>Sie ist unvollständig und unperfekt,<br>wie das Leben.</p><p>Teile diese Playlist mit einer Person,<br>die dir viel bedeutet.</p><p class="abm"><a href="mailto:kontakt@loveandevolve.ch">kontakt@loveandevolve.ch</a></p></div></div>
-<p id="ded">In Liebe, für N</p>
+<div id="about" role="dialog" aria-modal="true" aria-label="Über diese Webseite" aria-hidden="true"><canvas id="abst"></canvas><canvas id="abtw"></canvas><button id="abx" type="button" aria-label="Schliessen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="abt"><p>Diese Webseite wurde mit so viel KI wie nötig und mit so wenig KI wie möglich erstellt.</p><p>Sie ist unvollständig und unperfekt,<br>wie das Leben.</p><p>Teile diese Playlist mit einer Person,<br>die dir viel bedeutet.</p></div><div class="abf"><a href="mailto:kontakt@loveandevolve.ch">kontakt@loveandevolve.ch</a><span>In Liebe, für N</span></div></div>
+
 <div id="info" hidden>
   <h2 id="title"></h2>
   <div id="artist"></div>
@@ -328,7 +331,7 @@ function show(i){
 function q0(y){return (y-(intro+(N-1)*SP))/(outro*.75)}
 const SC=new WeakMap();
 function ss(el,k,v){let c=SC.get(el);if(!c){c={};SC.set(el,c)}if(c[k]!==v){c[k]=v;el.style[k]=v}}
-const E={};['ib','like','ded','snd','srch','ibg','intro','outro','hint','info','chap','stage','bar','gf'].forEach(id=>E[id]=$(id));
+const E={};['ib','like','snd','srch','ibg','intro','outro','hint','info','chap','stage','bar','gf'].forEach(id=>E[id]=$(id));
 let vis=new Set(),lastY=-1,lastQ=-1,lastCur=-1,lastDir=9,lastW=0,fxOn=false;
 const G7=S.findIndex(s=>s[2]===7),VMAX=7,VMAX1=14;let vy=-1,lt=0;
 ['wheel','touchstart'].forEach(ev=>SC2.addEventListener(ev,e=>{if(rew||(e.target.closest&&e.target.closest('#bar,#srch,#outro .pl')))return;noCap=false},{passive:true}));
@@ -388,7 +391,7 @@ function frame(){
     if(t>=1)ss(E.ibg,'display','none');else{ss(E.ibg,'display','block');ss(E.ibg,'opacity',(1-t*t*(3-2*t)).toFixed(3))}
     document.body.classList.toggle('dk',t<.5);
     if(io>0&&!introVis){introVis=true;splitT()}else if(io<=0)introVis=false;lastIO=io;syncBC();{const WC=$('wcov');if(WC&&!WC.className&&!rew){if(y<=0||rm){WC.style.visibility='';WC.style.clipPath='';WC.style.opacity=''}else{const f1=Math.min(1,y/(intro*.55)),f2=Math.max(0,Math.min(1,(y-intro*.55)/(intro*.3)));WC.style.visibility=f2>=1?'hidden':'visible';WC.style.clipPath='inset(0 0 '+((1-f1)*(innerHeight-(SPL||innerHeight/2))).toFixed(1)+'px 0)';WC.style.opacity=(1-f2).toFixed(3)}}else if(WC&&rew&&!WC.className){WC.style.visibility='hidden'}}ss(E.intro,'visibility',io<=0?'hidden':'visible');ss(E.outro,'visibility',q0(y)>0?'visible':'hidden');
-    ss(E.intro,'opacity',Math.max(0,1-y/(intro*.3)).toFixed(3));ss(E.hint,'opacity',io.toFixed(3));ss(E.ded,'opacity',io.toFixed(3));ss(E.ib,'opacity',io.toFixed(3));ss(E.ib,'visibility',io>0?'visible':'hidden');ss(E.like,'opacity',io.toFixed(3));ss(E.like,'visibility',io>0?'visible':'hidden');ss(E.ded,'visibility',io>0?'visible':'hidden');E.info.hidden=io>.6;
+    ss(E.intro,'opacity',Math.max(0,1-y/(intro*.3)).toFixed(3));ss(E.hint,'opacity',io.toFixed(3));ss(E.ib,'opacity',io.toFixed(3));ss(E.ib,'visibility',io>0?'visible':'hidden');ss(E.like,'opacity',io.toFixed(3));ss(E.like,'visibility',io>0?'visible':'hidden');E.info.hidden=io>.6;
     const end=intro+(N-1)*SP,q=Math.max(0,Math.min(1,(y-end)/(outro*.75)));
     ss(E.outro,'opacity',Math.max(0,Math.min(1,(q-.15)/.3)).toFixed(3));ss(E.gf,'visibility',q>.3?'visible':'hidden');flyGL(q);
     if(q!==lastQ){lastQ=q;party(q)}
