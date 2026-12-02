@@ -467,7 +467,7 @@ function pulseFrom(el){if(!PG||rm)return;const r=el.getBoundingClientRect(),hx=r
  let liked=false,cnt=null;try{liked=localStorage.getItem('leLiked')==='1'}catch(e){}
  const ui=()=>{LB.setAttribute('aria-pressed',liked);LN.textContent=cnt==null?'':String(cnt);LB.setAttribute('aria-label',(liked?'Herz gegeben':'Herz geben')+(cnt==null?'':', '+cnt))};
  const rpc=f=>fetch(API+f,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:'{}'}).then(r=>r.ok?r.json():Promise.reject(r.status));
- ui();rpc('like_status').then(d=>{cnt=d.count;if(d.liked)liked=true;ui()}).catch(()=>{});
+ ui();rpc('like_status').then(d=>{cnt=d.count;if(d.liked)liked=true;if(cnt===0){liked=false;try{localStorage.removeItem('leLiked')}catch(_){}}ui()}).catch(()=>{});
  LB.addEventListener('click',e=>{e.stopPropagation();pulseFrom(LB);LB.classList.remove('pop');void LB.offsetWidth;LB.classList.add('pop');if(liked)return;
    liked=true;if(cnt!=null)cnt++;ui();try{localStorage.setItem('leLiked','1')}catch(_){}
    rpc('add_like').then(d=>{cnt=d.count;ui()}).catch(()=>{})});
