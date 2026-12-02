@@ -519,7 +519,10 @@ function syncBC(){const io=lastIO,bc=io>.02?'#000000':((lastQ>.05)?'#ffffff':cur
 function heartBeat(){if(!MO||rm)return;const inn=MO.it.filter(o=>o.inn);if(!inn.length)return;let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const o of inn){x0=Math.min(x0,o.x);y0=Math.min(y0,o.y);x1=Math.max(x1,o.x+o.s);y1=Math.max(y1,o.y+o.s)}
   const hx=(x0+x1)/2,hy=(y0+y1)/2,k=.06;
   for(const o of inn){const dx=(o.x+o.s/2-hx)*k-o.s*k/2,dy=(o.y+o.s/2-hy)*k-o.s*k/2;try{o.e.animate([{transform:'translate(0px,0px) scale(1)'},{transform:`translate(${dx}px,${dy}px) scale(${1+k})`},{transform:'translate(0px,0px) scale(1)'}],{duration:620,easing:'cubic-bezier(.3,1.4,.5,1)',composite:'add'})}catch(e){}}
-  pulseFrom({left:x0,top:y0,width:x1-x0,height:y1-y0},PG2,'st2p')}
+  const sp=Math.hypot(innerWidth,innerHeight)/1500,D0=220;
+  for(const o of MO.it){if(o.inn)continue;const cx2=o.x+o.s/2-hx,cy2=o.y+o.s/2-hy,dd=Math.hypot(cx2,cy2)||1,m=3.5,ux=cx2/dd*m-o.s*.0125,uy=cy2/dd*m-o.s*.0125;
+    try{o.e.animate([{transform:'translate(0px,0px) scale(1)'},{transform:`translate(${ux}px,${uy}px) scale(1.025)`},{transform:'translate(0px,0px) scale(1)'}],{duration:520,delay:D0+dd/sp-260,easing:'ease-in-out',composite:'add'})}catch(e){}}
+  setTimeout(()=>pulseFrom({left:hx,top:hy,width:0,height:0},PG2,'st2p'),D0)}
 setInterval(()=>{if(document.hidden||rew||!MO||lastQ<.54||gOpen||$('about').classList.contains('on'))return;heartBeat()},5000);
 /* heart likes */
 {const LB=$('like'),LN=$('lkn'),API='https://ojqtseelgwqzxmunyeox.supabase.co/rest/v1/rpc/',KEY='sb_publishable_kgnUanlv_OscHtmb9dXDFA_on1zHOiR';
