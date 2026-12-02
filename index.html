@@ -180,7 +180,7 @@ body.wide #hint{display:none}
 #intro .sub,#intro .note{max-width:none}
 #ded{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 2px);line-height:44px;height:44px}
 @media (min-width:701px){#ded{bottom:14px}}
-#intro .sub{margin-top:2.2em}
+#intro .sub,#intro .pl,#intro .note{position:relative;top:16px}
 </style>
 </head>
 <body>
@@ -461,7 +461,7 @@ function stars(cv,split,dark,ex,GR){ex=ex||[];const inX=(x,y)=>ex.some(r=>x>=r[0
   c.globalAlpha=1}
 function rects(sel){return [...document.querySelectorAll(sel)].map(e=>{const r=e.getBoundingClientRect();return[r.left,r.top,r.right,r.bottom]})}
 function endStars(){stars($('st2'),1e9,0,rects('#outro .pl').concat(MO?MO.it.map(o=>[o.x,o.y,o.x+o.s,o.y+o.s]):[]))}
-function splitT(){const h=document.querySelector('#intro h1');if(h){const sp=Math.round(h.getBoundingClientRect().bottom+4);$('ibg').style.setProperty('--split',sp+'px');stars($('st1'),sp,1,rects('#intro .pl,#go,#like'));if(MO)endStars()}}
+function splitT(){const h=document.querySelector('#intro h1');if(h){const IN=$('intro'),off=parseFloat(IN.style.marginTop)||0,want=Math.round(innerHeight/2)-4;IN.style.marginTop=(off+want-h.getBoundingClientRect().bottom).toFixed(1)+'px';const sp=Math.round(h.getBoundingClientRect().bottom+4);$('ibg').style.setProperty('--split',sp+'px');stars($('st1'),sp,1,rects('#intro .pl,#go,#like'));if(MO)endStars()}}
 function fitIntro(){const b=[...document.querySelectorAll('#intro .pl')];if(b.length<2)return;const fs=Math.min(18,innerWidth*.037);let tw=0;
   for(const el of document.querySelectorAll('#intro .sub,#intro .note')){el.style.whiteSpace='nowrap';el.style.width='fit-content';el.style.marginLeft=el.style.marginRight='auto';el.style.fontSize=fs.toFixed(2)+'px';tw=Math.max(tw,el.getBoundingClientRect().width)}
   b.forEach(e=>{e.style.width='';e.style.boxSizing='border-box'});const nw=b.map(e=>e.getBoundingClientRect().width),gap=b[1].getBoundingClientRect().left-b[0].getBoundingClientRect().right,sum=nw.reduce((a,c)=>a+c,0),avail=tw-gap;
