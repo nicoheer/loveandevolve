@@ -465,10 +465,12 @@ GA.addEventListener('input',()=>{$('gm').textContent=''});
 var AU=new Audio();AU.preload='none';var sndOn=true,sndOk=false,sndI=-1,sndT=0,fadeR=0,unl=false;try{if(localStorage.getItem('lesnd')==='0')sndOn=false}catch(e){}
 function fadeTo(v,ms,done){cancelAnimationFrame(fadeR);const v0=AU.volume,t0=performance.now();(function f(){const k=Math.min(1,(performance.now()-t0)/ms);try{AU.volume=v0+(v-v0)*k}catch(e){}if(k<1)fadeR=requestAnimationFrame(f);else if(done)done()})()}
 function sndStop(){if(!AU)return;clearTimeout(sndT);if(!AU.paused)fadeTo(0,180,()=>AU.pause())}
-function sndPlay(i){const h=S[i][6];if(!h||!sndOn||!sndOk)return;sndI=i;AU.src='https://p.scdn.co/mp3-preview/'+h+'?cid=9950ac751e34487dbbe027c4fd7f8e99';try{AU.volume=0}catch(e){}
+function sndPlay(i){const h=S[i][6];if(!sndOn||!sndOk)return;if(!h){if(unl){sndI=i;clearTimeout(sndT);sndT=setTimeout(()=>{if(shown===i)sndNext()},4000)}return}sndI=i;AU.src='https://p.scdn.co/mp3-preview/'+h+'?cid=9950ac751e34487dbbe027c4fd7f8e99';try{AU.volume=0}catch(e){}
   AU.muted=false;const pr=AU.play();if(pr)pr.then(()=>{unl=true;fadeTo(1,450)}).catch(()=>{})}
 function sndSong(i){if(!sndOn||!AU)return;clearTimeout(sndT);if(sndI===i&&!AU.paused)return;if(!AU.paused)fadeTo(0,150,()=>AU.pause());sndT=setTimeout(()=>{if(sndOk&&shown===i)sndPlay(i)},550)}
 function sndGate(ok){if(!AU||ok===sndOk)return;sndOk=ok;if(!ok)sndStop();else if(sndOn&&shown>=0)sndSong(shown)}
+function sndNext(){if(!sndOn||!sndOk||rew||gOpen)return;const i=shown;if(i<0||i>=N-1)return;go(i+1)}
+AU.addEventListener('ended',()=>{if(sndI===shown)sndNext()});
 AU.addEventListener('timeupdate',()=>{if(AU.duration&&AU.duration-AU.currentTime<1.2&&AU.volume>0.99)fadeTo(0,1100)});
 function sndUI(){const b=$('snd');b.setAttribute('aria-pressed',sndOn);b.setAttribute('aria-label',sndOn?'Hörproben ausschalten':'Hörproben einschalten')}
 sndUI();
