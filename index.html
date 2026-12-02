@@ -331,7 +331,7 @@ function frame(){
   if(gX&&vy<qy(.45))gX=false;
   gateShow(!gOK&&!gX&&!rew&&vy>=qy(STQ[0])-2);
   if(gOK&&!rew&&vy>=qy(.99)-2&&SC2.scrollTop>=qy(.99)-2){if(!endT)endT=performance.now()+5000;else if(performance.now()>=endT)startRew()}else endT=0;
-  if(rew){let t=Math.max(0,SC2.scrollTop-SP*30*dt);if(t<intro+1.5*SP)t=0;SC2.scrollTop=t;
+  if(rew){const rs=SC2.scrollTop<intro+(P1+2)*SP?(infW>.5?8:14):30;let t=Math.max(0,SC2.scrollTop-SP*rs*dt);if(t<intro+1.5*SP)t=0;SC2.scrollTop=t;
     if(t<=0){rew=false;SC2.scrollTop=0;cur=0;vy=0;dirC=dirT;lastY=-1;noCap=false;landT=performance.now()+800}}
   if(landT){if(performance.now()<landT){if(SC2.scrollTop!==0)SC2.scrollTop=0}else{landT=0;if(!stepM)SC2.style.overflowY=''}}
   document.body.classList.toggle('rw',rew);
