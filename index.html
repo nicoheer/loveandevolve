@@ -480,7 +480,7 @@ SR.addEventListener('click',e=>e.stopPropagation());
 document.addEventListener('pointerdown',e=>{if(sOpen&&!SR.contains(e.target))close()},true);
 }
 SC2.addEventListener('click',e=>{if(e.target!==SC2&&e.target.id!=='spacer')return;const x=e.clientX,y=e.clientY;
-  if(lastQ>.92&&MO){for(const o of MO.it){if(x>=o.x&&x<=o.x+o.s&&y>=o.y&&y<=o.y+o.s){go(o.si);return}}return}
+  if(lastQ>.3&&MO){if(gOpen||rew)return;for(const o of MO.it){if((lastQ-.06-o.d*.45)/.22>=.9&&x>=o.x&&x<=o.x+o.s&&y>=o.y&&y<=o.y+o.s){go(o.si);return}}return}
   if(lastQ>0)return;let best=-1,bz=-1;for(const i of vis){const r=tiles[i].getBoundingClientRect();if(x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom){const z=+tiles[i].style.zIndex||0;if(z>bz){bz=z;best=i}}}if(best>=0)go(best)});
 function startRew(){endT=0;exitStep();if(rm){SC2.scrollTo(0,0);return}rew=true;noCap=true;SC2.style.overflowY='hidden'}
 $('toTop').addEventListener('click',e=>{e.preventDefault();startRew()});
