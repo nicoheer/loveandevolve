@@ -184,8 +184,8 @@ body.wide #hint{display:none}
 #intro .sub,#intro .pl,#intro .note{position:relative;top:16px}
 #mos.beat{animation:mbeat .6s cubic-bezier(.3,1.5,.5,1)}@keyframes mbeat{0%{transform:scale(1)}35%{transform:scale(1.045)}100%{transform:scale(1)}}
 #wcov{position:fixed;inset:0;z-index:25;background:#fff;pointer-events:none;visibility:hidden;clip-path:inset(0 0 calc(100% - var(--wc0,50%)) 0)}
-#wcov.fill{visibility:visible;clip-path:inset(0 0 0 0);transition:clip-path .85s cubic-bezier(.65,0,.25,1)}
-#wcov.out{visibility:visible;clip-path:inset(0 0 0 0);opacity:0;transition:opacity .6s}
+#wcov.fill{visibility:visible;clip-path:inset(0 0 0 0);transition:clip-path .6s cubic-bezier(.65,0,.25,1)}
+#wcov.out{visibility:visible;clip-path:inset(0 0 0 0);opacity:0;transition:opacity .4s}
 </style>
 </head>
 <body>
@@ -552,7 +552,7 @@ sndUI();
 $('go').addEventListener('click',e=>{e.stopPropagation();
   if(sndOn&&AU&&S[0][6]){AU.src='https://p.scdn.co/mp3-preview/'+S[0][6]+'?cid=9950ac751e34487dbbe027c4fd7f8e99';AU.muted=false;try{AU.volume=1}catch(_){}sndI=0;const pr=AU.play();if(pr)pr.then(()=>{unl=true}).catch(()=>{})}
   const WC=$('wcov');if(rm||!WC){go(0);return}WC.style.setProperty('--wc0',(getComputedStyle($('ibg')).getPropertyValue('--split')||'50%').trim());WC.className='';void WC.offsetWidth;WC.className='fill';
-  setTimeout(()=>{go(0,true);setTimeout(()=>{WC.className='out';setTimeout(()=>{WC.className=''},700)},250)},850)});
+  setTimeout(()=>{go(0,true);setTimeout(()=>{WC.className='out';setTimeout(()=>{WC.className=''},450)},60)},600)});
 $('snd').addEventListener('click',e=>{e.stopPropagation();sndOn=!sndOn;try{localStorage.setItem('lesnd',sndOn?'1':'0')}catch(e){}const b=$('snd');b.setAttribute('aria-pressed',sndOn);b.setAttribute('aria-label',sndOn?'Hörproben ausschalten':'Hörproben einschalten');
   if(sndOn){if(sndOk&&shown>=0){clearTimeout(sndT);sndPlay(shown)}}else sndStop()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(AU.paused)sndStop()}else{introVis=false;lastY=-1;if(bgI>=0&&bgI!==shown){const k=bgI;bgI=-1;go(k,true)}bgI=-1}});
