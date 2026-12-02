@@ -181,6 +181,7 @@ body.wide #hint{display:none}
 #ded{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 2px);line-height:44px;height:44px}
 @media (min-width:701px){#ded{bottom:14px}}
 #intro .sub,#intro .pl,#intro .note{position:relative;top:16px}
+#mos.beat{animation:mbeat .6s cubic-bezier(.3,1.5,.5,1)}@keyframes mbeat{0%{transform:scale(1)}35%{transform:scale(1.045)}100%{transform:scale(1)}}
 </style>
 </head>
 <body>
@@ -193,7 +194,7 @@ body.wide #hint{display:none}
 <div id="intro"><h1 aria-label="LOVE &amp; EVOLVE"><span aria-hidden="true"><span id="ln1"><span id="p1"><span class="lc" style="color:#b3245f">L</span><span class="lc" style="color:#b3245f">O</span><span class="lc" style="color:#b3245f">V</span></span><span id="e1"><span class="lc" style="color:#b3245f">E</span></span>&nbsp;<span style="color:#000;font-size:.75em">&amp;</span></span><br><span id="ln2"><span id="p2"><span class="lc dkl" style="color:#4f5463">E</span><span class="lc dkl" style="color:#0d0c15">V</span><span class="lc dkl" style="color:#921a24">O</span></span><span id="l2"><span class="lc" style="color:#f4c430">L</span></span><span class="lc" style="color:#0a4c83">V</span><span class="lc" style="color:#348657">E</span></span></span></h1><p class="sub">Eine gemeinsame Reise. Bist du dabei?</p><a class="pl" href="https://open.spotify.com/playlist/7fJrkrHydYElS9Hrx1jFRn" target="_blank" rel="noopener"><span class="tx">Playlist auf Spotify</span></a><a class="pl tb" href="LOVE_EVOLVE_Tabelle_2026-12-02.xlsx" download="LOVE_EVOLVE_Tabelle_2026-12-02.xlsx"><span class="tx">Als Tabelle</span></a><p class="note">Teile diese Playlist mit einer Person,<br>die dir viel bedeutet.&nbsp;<svg class="wh" viewBox="0 0 100 92" aria-hidden="true"><path d="M50 90C20 68 4 50 4 30 4 15 16 4 30 4c9 0 16 5 20 12 4-7 11-12 20-12 14 0 26 11 26 26 0 20-16 38-46 60z" fill="#fff"/></svg></p></div>
 <canvas id="fx" aria-hidden="true"></canvas>
 <div id="lvh" aria-hidden="true" style="position:fixed;top:0;left:0;width:0;height:100vh;height:100lvh;visibility:hidden;pointer-events:none"></div><div id="ibg" aria-hidden="true"><canvas id="st1" class="stars"></canvas><canvas id="st1t" class="stars"></canvas><canvas id="st1p" class="stars"></canvas></div>
-<div id="fest" aria-hidden="true"><canvas id="st2" class="stars"></canvas><div id="mos"></div></div>
+<div id="fest" aria-hidden="true"><canvas id="st2" class="stars"></canvas><canvas id="st2p" class="stars"></canvas><div id="mos"></div></div>
 <div id="gveil" aria-hidden="true"></div><div id="gate" role="dialog" aria-labelledby="gq" aria-hidden="true"><button id="gx" type="button" aria-label="Frage schliessen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><p id="gq">Was hat dich hierher gebracht?</p><form id="gform" autocomplete="off"><input id="ga" type="text" aria-label="Deine Antwort" placeholder="Deine Antwort" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="go"><button type="submit">OK</button></form><p id="gm" aria-live="polite"></p></div>
 <div id="outro"><h2>Willkommen zu&nbsp;Hause.</h2><div class="obt"><a class="pl" href="#" id="toTop"><span class="tx">Zurück zum Anfang</span></a><a class="pl" href="https://open.spotify.com/playlist/7fJrkrHydYElS9Hrx1jFRn" target="_blank" rel="noopener"><span class="tx">Playlist auf Spotify</span></a></div></div>
 <div id="hint"><button id="go" type="button">Reise starten</button><span></span></div>
@@ -454,7 +455,7 @@ function stars(cv,split,dark,ex,GR){ex=ex||[];const inX=(x,y)=>ex.some(r=>x>=r[0
   const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);let sd=dark?VSEED:23;const R=()=>{sd=(sd*16807)%2147483647;return(sd-1)/2147483646};
   const G=()=>Math.sqrt(-2*Math.log(R()+1e-9))*Math.cos(6.2832*R());
   const bh=Math.min(h,split);
-  if(bh>0){const g=GR?GR.g:Math.sqrt(471/2),ox=(w%g)/2+g/2,y0=GR?((GR.y0%g)+g)%g:g/2;if(dark)PG={g,ox,y0,bh,w,h,d,inX};c.fillStyle='#000';c.globalAlpha=.5;
+  if(bh>0){const g=GR?GR.g:Math.sqrt(471/2),ox=(w%g)/2+g/2,y0=GR?((GR.y0%g)+g)%g:g/2;if(dark)PG={g,ox,y0,bh,w,h,d,inX};else PG2={g,ox,y0,bh,w,h,d,inX};c.fillStyle='#000';c.globalAlpha=.5;
     for(let y=y0;y<bh;y+=g)for(let x=ox;x<w;x+=g){if(inX(x,y))continue;c.fillRect(x-.6,y-.6,1.21,1.21)}}
   if(split<h){if(dark)TW={split,w,h,d,ex,list:[],n:Math.round(w*(h-split)/736*.3)};c.fillStyle='#fff';for(let i=0,n=Math.round(w*(h-split)/736*.75);i<n;i++){const x=R()*w,y=split+R()*(h-split),big=R()<.08,r=big?1.1+R()*.7:.4+R()*.6;
     if(inX(x,y))continue;c.globalAlpha=big?.9:.25+R()*.55;c.beginPath();c.arc(x,y,r,0,7);c.fill()}}
@@ -478,12 +479,12 @@ $('gform').addEventListener('submit',e=>{e.preventDefault();const a=GA.value.nor
 $('gx').addEventListener('click',e=>{e.stopPropagation();gX=true;gateShow(false)});
 GA.addEventListener('input',()=>{$('gm').textContent=''});
 ['click','pointerdown','touchstart','touchend','wheel'].forEach(ev=>GT.addEventListener(ev,e=>e.stopPropagation(),{passive:true}));
-var PG=null,pulseR=0;
-function pulseFrom(el){if(!PG||rm)return;const r=el.getBoundingClientRect(),hx=r.left+r.width/2,hy=r.top+r.height/2,cv=$('st1p'),P=PG;
+var PG=null,PG2=null,pulseR=0;
+function pulseFrom(el,P,cid,col){P=P||PG;if(!P||rm)return;const r=el.getBoundingClientRect?el.getBoundingClientRect():el,hx=r.left+r.width/2,hy=r.top+r.height/2,cv=$(cid||'st1p');
   cv.width=Math.round(P.w*P.d);cv.height=Math.round(P.h*P.d);const c=cv.getContext('2d');c.setTransform(P.d,0,0,P.d,0,0);
   const pts=[];for(let y=P.y0;y<P.bh;y+=P.g)for(let x=P.ox;x<P.w;x+=P.g){if(!P.inX(x,y))pts.push([x,y,Math.hypot(x-hx,y-hy)])}
   const maxD=Math.max(...pts.map(q=>q[2]))+40,dur=1500,band=46,t0=performance.now();cancelAnimationFrame(pulseR);
-  (function f(now){const k=(now-t0)/dur,R0=k*maxD;c.clearRect(0,0,P.w,P.h);c.fillStyle='#1d1208';
+  (function f(now){const k=(now-t0)/dur,R0=k*maxD;c.clearRect(0,0,P.w,P.h);c.fillStyle=col||'#1d1208';
     for(const q of pts){const e=1-Math.abs(q[2]-R0)/band;if(e<=0)continue;const s=e*e*(3-2*e),sz=1.2+s*3.2;c.globalAlpha=.5+s*.45;c.fillRect(q[0]-sz/2,q[1]-sz/2,sz,sz)}
     c.globalAlpha=1;if(k<1)pulseR=requestAnimationFrame(f);else c.clearRect(0,0,P.w,P.h)})(t0)}
 function syncBC(){const io=lastIO,bc=io>.02?'#000000':((lastQ>.05)?'#ffffff':curBg),tc=io>.02?'#ffffff':bc;if(bc+tc!==lastBC){lastBC=bc+tc;document.documentElement.style.backgroundColor=bc;const m=document.querySelector('meta[name=theme-color]');if(m)m.content=tc}}
@@ -504,6 +505,9 @@ function syncBC(){const io=lastIO,bc=io>.02?'#000000':((lastQ>.05)?'#ffffff':cur
  ['click','touchstart','touchmove','touchend','wheel','pointerdown'].forEach(ev=>AB.addEventListener(ev,e=>{e.stopPropagation();if(ev==='touchmove'||ev==='wheel')e.preventDefault()},{passive:false}));
  addEventListener('keydown',e=>{if(!AB.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key!=='Tab'){e.stopPropagation()}},true);
 }
+setInterval(()=>{if(document.hidden||rew||!MO||lastQ<.54||gOpen||$('about').classList.contains('on'))return;const M=$('mos');let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const o of MO.it){x0=Math.min(x0,o.x);y0=Math.min(y0,o.y);x1=Math.max(x1,o.x+o.s);y1=Math.max(y1,o.y+o.s)}
+  M.style.transformOrigin=((x0+x1)/2)+'px '+((y0+y1)/2)+'px';M.classList.remove('beat');void M.offsetWidth;M.classList.add('beat');
+  pulseFrom({left:x0,top:y0,width:x1-x0,height:y1-y0},PG2,'st2p')},5000);
 /* heart likes */
 {const LB=$('like'),LN=$('lkn'),API='https://ojqtseelgwqzxmunyeox.supabase.co/rest/v1/rpc/',KEY='sb_publishable_kgnUanlv_OscHtmb9dXDFA_on1zHOiR';
  let liked=false,cnt=null;try{liked=localStorage.getItem('leLiked')==='1'}catch(e){}
