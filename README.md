@@ -1,5 +1,5 @@
 # LOVE & EVOLVE
 
-474 Wochen. 474 Songs. Eine gemeinsame Reise.
+474 Songs. Eine gemeinsame Reise. Danke.
 
 Online: https://loveandevolve.ch/
