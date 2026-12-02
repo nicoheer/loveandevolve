@@ -90,6 +90,8 @@ body.rw #info,body.rw #chap,body.rw #srch,body.rw #snd,body.rw #bar{visibility:h
 #rg::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--thumb,#000);border:4px solid var(--bg);box-shadow:0 0 0 1px rgba(128,128,128,.55),0 2px 10px rgba(0,0,0,.35)}
 #rg:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:22px}
 #cnt{font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums;white-space:nowrap;min-width:4.6em;text-align:right}
+#gveil{position:fixed;inset:0;z-index:7;background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .45s,visibility 0s .45s}
+#gate.on~#gveil,#gveil.on{opacity:1;visibility:visible;transition:opacity .45s}
 #gate{position:fixed;left:50%;top:44%;transform:translate(-50%,-50%) translateY(10px);width:min(320px,calc(100vw - 48px));z-index:8;background:rgba(255,255,255,.94);box-shadow:0 10px 40px rgba(29,18,8,.18),inset 0 0 0 1px rgba(29,18,8,.08);padding:20px 18px 16px;color:#1d1208;opacity:0;visibility:hidden;pointer-events:auto;transition:opacity .45s,transform .45s,visibility 0s .45s;font-family:Inter,sans-serif}
 #gate.on{opacity:1;visibility:visible;transform:translate(-50%,-50%);transition:opacity .45s,transform .45s}
 #gate p{margin:0}#gq{font:700 19px/1.25 Inter,sans-serif;letter-spacing:-.01em;margin-bottom:14px!important}
@@ -159,7 +161,7 @@ body.wide #hint{display:none}
 <canvas id="fx" aria-hidden="true"></canvas>
 <div id="ibg" aria-hidden="true"><canvas id="st1" class="stars"></canvas><canvas id="st1t" class="stars"></canvas></div>
 <div id="fest" aria-hidden="true"><canvas id="st2" class="stars"></canvas><div id="mos"></div></div>
-<div id="gate" role="dialog" aria-labelledby="gq" aria-hidden="true"><p id="gq">Was hat dich hierher gebracht?</p><form id="gform" autocomplete="off"><input id="ga" type="text" aria-label="Deine Antwort" placeholder="Deine Antwort" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="go"><button type="submit">OK</button></form><p id="gm" aria-live="polite"></p></div>
+<div id="gveil" aria-hidden="true"></div><div id="gate" role="dialog" aria-labelledby="gq" aria-hidden="true"><p id="gq">Was hat dich hierher gebracht?</p><form id="gform" autocomplete="off"><input id="ga" type="text" aria-label="Deine Antwort" placeholder="Deine Antwort" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="go"><button type="submit">OK</button></form><p id="gm" aria-live="polite"></p></div>
 <div id="outro"><h2>Willkommen zu&nbsp;Hause.</h2><div class="obt"><a class="pl" href="#" id="toTop"><span class="tx">Zurück zum Anfang</span></a><a class="pl" href="https://open.spotify.com/playlist/7fJrkrHydYElS9Hrx1jFRn" target="_blank" rel="noopener"><span class="tx">Playlist auf Spotify</span></a></div></div>
 <div id="hint">scrollen<span></span></div>
 <div id="info" hidden>
@@ -275,7 +277,7 @@ const G7=S.findIndex(s=>s[2]===7),VMAX=7,VMAX1=14;let vy=-1,lt=0;
 addEventListener('keydown',e=>{if(rew){e.preventDefault();e.stopPropagation();return}if(e.target&&e.target.id!=='sq')noCap=false},true);
 /* phone: one swipe per feeling at the end */
 const TOUCH=matchMedia('(pointer:coarse)').matches;
-const qy=q=>intro+(N-1)*SP+q*outro*.75,STQ=[.55,.605,.669,.733,.797,.861,.925,1];let stI=0,ty0=null;
+const qy=q=>intro+(N-1)*SP+q*outro*.75,STQ=[.55,.63,.69,.75,.81,.87,.93,1];let stI=0,ty0=null;
 function enterStep(){stepM=true;stI=0;SC2.style.overflowY='hidden';SC2.scrollTop=qy(STQ[0]);setTimeout(()=>{SC2.style.overflowY=''},150)}
 let stBlk=false;exitStep=()=>{if(!stepM)return;stepM=false;stBlk=true;SC2.style.overflowY=''};
 function stepTo(k){stI=k;noCap=true;SC2.scrollTo({top:qy(STQ[k]),behavior:rm?'auto':'smooth'})}
@@ -377,7 +379,7 @@ function placeGL(){const sp=[...document.querySelectorAll('#seg span')],ls=[...d
   for(let i=0;i<GL.length;i++){const g=GL[i];if(i===0)g.x=Math.max(g.x,L-g.w/2);else g.x=Math.max(g.x,GL[i-1].x+GL[i-1].w+gap)}
   for(let i=GL.length-1;i>=0;i--){const g=GL[i];const lim=i===GL.length-1?Rr+g.w/2-g.w:GL[i+1].x-gap-g.w;if(g.x>lim)g.x=lim}
   return mt}
-function flyGL(q){if(!GL)placeGL();GL.forEach((g,i)=>{const t=Math.max(0,Math.min(1,(q-.55-i*.064)/.055)),e=rm?(q>.5?1:0):1-(1-t)**3;g.e.style.opacity=e.toFixed(3);g.e.style.transform=`translate(${g.x.toFixed(1)}px,${(g.y+(1-e)*34).toFixed(1)}px) rotate(180deg)`})}
+function flyGL(q){if(!GL)placeGL();GL.forEach((g,i)=>{const t=Math.max(0,Math.min(1,(q-.575-i*.06)/.055)),e=rm?(q>.5?1:0):1-(1-t)**3;g.e.style.opacity=e.toFixed(3);g.e.style.transform=`translate(${g.x.toFixed(1)}px,${(g.y+(1-e)*34).toFixed(1)}px) rotate(180deg)`})}
 function party(q){document.body.classList.toggle('fin',q>.3);const f=$('fest');f.style.display=q>0?'block':'none';if(q<=0)return;
   f.style.background=`rgba(255,255,255,${Math.min(1,q*2.5).toFixed(3)})`;
   if(!MO||MO.key!==W+'x'+H)buildMos();
@@ -418,7 +420,7 @@ function alignT(){splitT();const a=$('p1'),b=$('p2');a.style.letterSpacing=b.sty
 alignT();addEventListener('resize',alignT);document.fonts&&document.fonts.ready.then(alignT);
 /* gate question */
 var GT=$('gate'),GA=$('ga');
-function gateShow(v){if(v===gOpen)return;gOpen=v;GT.classList.toggle('on',v);GT.setAttribute('aria-hidden',v?'false':'true');if(!v){GA.blur();$('gm').textContent=''}else if(!TOUCH)setTimeout(()=>{if(gOpen)GA.focus()},450)}
+function gateShow(v){if(v===gOpen)return;gOpen=v;GT.classList.toggle('on',v);$('gveil').classList.toggle('on',v);GT.setAttribute('aria-hidden',v?'false':'true');if(!v){GA.blur();$('gm').textContent=''}else if(!TOUCH)setTimeout(()=>{if(gOpen)GA.focus()},450)}
 function gateNudge(){GT.classList.remove('no');void GT.offsetWidth;GT.classList.add('no')}
 $('gform').addEventListener('submit',e=>{e.preventDefault();const a=GA.value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase();
   if(/LIEBE/.test(a)){gOK=true;GA.blur();kbT=Date.now()+1200;gateShow(false);if(stepM)setTimeout(()=>stepTo(1),500)}
