@@ -186,12 +186,12 @@ body.wide #hint{display:none}
 #wcov{position:fixed;inset:0;z-index:4;background:#fff;pointer-events:none;visibility:hidden;clip-path:inset(0 0 calc(100% - var(--wc0,50%)) 0)}
 #wcov.fill{visibility:visible;clip-path:inset(0 0 0 0);transition:clip-path .6s cubic-bezier(.65,0,.25,1)}
 #wcov.out{visibility:visible;clip-path:inset(0 0 0 0);opacity:0;transition:opacity .4s}
-#like{top:calc(env(safe-area-inset-top) + 27px)!important;right:27px!important;width:50px;height:46px;padding:0!important;display:block!important;min-height:0!important}
-#like svg{position:absolute;inset:0;width:100%!important;height:100%!important}
-#lkn{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding-bottom:5px;font:700 12px/1 Inter,sans-serif;letter-spacing:-.02em;color:#1d1208;pointer-events:none;transition:color .35s}
+#like{top:calc(env(safe-area-inset-top) + 17px)!important;right:17px!important;width:44px;height:44px;padding:0!important;display:block!important;min-height:0!important}
+#like svg{position:absolute;left:9.5px;top:10.5px;width:25px!important;height:23px!important}
+#lkn{position:absolute;left:9.5px;top:10.5px;width:25px;height:23px;display:flex;align-items:center;justify-content:center;padding-bottom:3px;box-sizing:border-box;font:700 7.5px/1 Inter,sans-serif;letter-spacing:-.03em;color:#1d1208;pointer-events:none;transition:color .35s}
 #like[aria-pressed="true"] #lkn{color:#fff}
 #like.pop #lkn{animation:lkp .45s cubic-bezier(.3,1.6,.5,1)}
-#like path{stroke-width:5!important}
+#like path{stroke-width:7!important}
 </style>
 </head>
 <body>
