@@ -183,6 +183,9 @@ body.wide #hint{display:none}
 @media (min-width:701px){#ded{bottom:14px}}
 #intro .sub,#intro .pl,#intro .note{position:relative;top:16px}
 #mos.beat{animation:mbeat .6s cubic-bezier(.3,1.5,.5,1)}@keyframes mbeat{0%{transform:scale(1)}35%{transform:scale(1.045)}100%{transform:scale(1)}}
+#wcov{position:fixed;inset:0;z-index:25;background:#fff;pointer-events:none;visibility:hidden;clip-path:inset(0 0 calc(100% - var(--wc0,50%)) 0)}
+#wcov.fill{visibility:visible;clip-path:inset(0 0 0 0);transition:clip-path .85s cubic-bezier(.65,0,.25,1)}
+#wcov.out{visibility:visible;clip-path:inset(0 0 0 0);opacity:0;transition:opacity .6s}
 </style>
 </head>
 <body>
@@ -198,6 +201,7 @@ body.wide #hint{display:none}
 <div id="fest" aria-hidden="true"><canvas id="st2" class="stars"></canvas><canvas id="st2p" class="stars"></canvas><div id="mos"></div></div>
 <div id="gveil" aria-hidden="true"></div><div id="gate" role="dialog" aria-labelledby="gq" aria-hidden="true"><button id="gx" type="button" aria-label="Frage schliessen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><p id="gq">Was hat dich hierher gebracht?</p><form id="gform" autocomplete="off"><input id="ga" type="text" aria-label="Deine Antwort" placeholder="Deine Antwort" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="go"><button type="submit">OK</button></form><p id="gm" aria-live="polite"></p></div>
 <div id="outro"><h2>Willkommen zu&nbsp;Hause.</h2><div class="obt"><a class="pl" href="#" id="toTop"><span class="tx">Zurück zum Anfang</span></a><a class="pl" href="https://open.spotify.com/playlist/7fJrkrHydYElS9Hrx1jFRn" target="_blank" rel="noopener"><span class="tx">Playlist auf Spotify</span></a></div></div>
+<div id="wcov" aria-hidden="true"></div>
 <div id="hint"><button id="go" type="button">Reise starten</button><span></span></div>
 
 <button id="like" type="button" aria-pressed="false" aria-label="Herz geben"><svg viewBox="0 0 100 92" aria-hidden="true"><path d="M50 90C20 68 4 50 4 30 4 15 16 4 30 4c9 0 16 5 20 12 4-7 11-12 20-12 14 0 26 11 26 26 0 20-16 38-46 60z"/></svg><span id="lkn"></span></button>
@@ -547,7 +551,8 @@ sndUI();
   if(sndOk&&shown>=0&&S[shown][6]){clearTimeout(sndT);sndPlay(shown)}else{const h=S[0][6];if(!h)return;AU.src='https://p.scdn.co/mp3-preview/'+h+'?cid=9950ac751e34487dbbe027c4fd7f8e99';AU.muted=true;const pr=AU.play();if(pr)pr.then(()=>{AU.pause();AU.muted=false;unl=true}).catch(()=>{})}},true));
 $('go').addEventListener('click',e=>{e.stopPropagation();
   if(sndOn&&AU&&S[0][6]){AU.src='https://p.scdn.co/mp3-preview/'+S[0][6]+'?cid=9950ac751e34487dbbe027c4fd7f8e99';AU.muted=false;try{AU.volume=1}catch(_){}sndI=0;const pr=AU.play();if(pr)pr.then(()=>{unl=true}).catch(()=>{})}
-  go(0)});
+  const WC=$('wcov');if(rm||!WC){go(0);return}WC.style.setProperty('--wc0',(getComputedStyle($('ibg')).getPropertyValue('--split')||'50%').trim());WC.className='';void WC.offsetWidth;WC.className='fill';
+  setTimeout(()=>{go(0,true);setTimeout(()=>{WC.className='out';setTimeout(()=>{WC.className=''},700)},250)},850)});
 $('snd').addEventListener('click',e=>{e.stopPropagation();sndOn=!sndOn;try{localStorage.setItem('lesnd',sndOn?'1':'0')}catch(e){}const b=$('snd');b.setAttribute('aria-pressed',sndOn);b.setAttribute('aria-label',sndOn?'Hörproben ausschalten':'Hörproben einschalten');
   if(sndOn){if(sndOk&&shown>=0){clearTimeout(sndT);sndPlay(shown)}}else sndStop()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(AU.paused)sndStop()}else{introVis=false;lastY=-1;if(bgI>=0&&bgI!==shown){const k=bgI;bgI=-1;go(k,true)}bgI=-1}});
