@@ -466,11 +466,21 @@ var AU=new Audio();AU.preload='none';var sndOn=true,sndOk=false,sndI=-1,sndT=0,f
 function fadeTo(v,ms,done){cancelAnimationFrame(fadeR);const v0=AU.volume,t0=performance.now();(function f(){const k=Math.min(1,(performance.now()-t0)/ms);try{AU.volume=v0+(v-v0)*k}catch(e){}if(k<1)fadeR=requestAnimationFrame(f);else if(done)done()})()}
 function sndStop(){if(!AU)return;clearTimeout(sndT);if(!AU.paused)fadeTo(0,180,()=>AU.pause())}
 function sndPlay(i){const h=S[i][6];if(!sndOn||!sndOk)return;if(!h){if(unl){sndI=i;clearTimeout(sndT);sndT=setTimeout(()=>{if(shown===i)sndNext()},4000)}return}sndI=i;AU.src='https://p.scdn.co/mp3-preview/'+h+'?cid=9950ac751e34487dbbe027c4fd7f8e99';try{AU.volume=0}catch(e){}
-  AU.muted=false;const pr=AU.play();if(pr)pr.then(()=>{unl=true;fadeTo(1,450)}).catch(()=>{})}
+  AU.muted=false;msMeta(i);const pr=AU.play();if(pr)pr.then(()=>{unl=true;fadeTo(1,450)}).catch(()=>{})}
 function sndSong(i){if(!sndOn||!AU)return;clearTimeout(sndT);if(sndI===i&&!AU.paused)return;if(!AU.paused)fadeTo(0,150,()=>AU.pause());sndT=setTimeout(()=>{if(sndOk&&shown===i)sndPlay(i)},550)}
 function sndGate(ok){if(!AU||ok===sndOk)return;sndOk=ok;if(!ok)sndStop();else if(sndOn&&shown>=0)sndSong(shown)}
 function sndNext(){if(!sndOn||!sndOk||rew||gOpen)return;const i=shown;if(i<0||i>=N-1)return;go(i+1)}
-AU.addEventListener('ended',()=>{if(sndI===shown)sndNext()});
+var bgI=-1;
+function prevURL(i){return 'https://p.scdn.co/mp3-preview/'+S[i][6]+'?cid=9950ac751e34487dbbe027c4fd7f8e99'}
+function msMeta(i){try{if('mediaSession'in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:S[i][0],artist:S[i][1],album:'LOVE & EVOLVE'})}catch(e){}}
+function bgPlay(dir){let i=(bgI>=0?bgI:sndI)+dir;while(i>=0&&i<N&&!S[i][6])i+=dir;if(i<0||i>=N)return;
+  sndI=i;bgI=i;AU.src=prevURL(i);AU.muted=false;try{AU.volume=1}catch(e){}msMeta(i);const pr=AU.play();if(pr)pr.catch(()=>{})}
+AU.addEventListener('ended',()=>{if(!sndOn)return;if(document.hidden){bgPlay(1)}else if(sndI===shown)sndNext()});
+try{if('mediaSession'in navigator){const ms=navigator.mediaSession;
+  ms.setActionHandler('play',()=>{AU.play()});ms.setActionHandler('pause',()=>{AU.pause()});
+  ms.setActionHandler('nexttrack',()=>{if(document.hidden)bgPlay(1);else if(shown<N-1)go(shown+1)});
+  ms.setActionHandler('previoustrack',()=>{if(document.hidden)bgPlay(-1);else if(shown>0)go(shown-1)})}}catch(e){}
+
 AU.addEventListener('timeupdate',()=>{if(AU.duration&&AU.duration-AU.currentTime<1.2&&AU.volume>0.99)fadeTo(0,1100)});
 function sndUI(){const b=$('snd');b.setAttribute('aria-pressed',sndOn);b.setAttribute('aria-label',sndOn?'Hörproben ausschalten':'Hörproben einschalten')}
 sndUI();
@@ -481,7 +491,7 @@ $('go').addEventListener('click',e=>{e.stopPropagation();
   go(0)});
 $('snd').addEventListener('click',e=>{e.stopPropagation();sndOn=!sndOn;try{localStorage.setItem('lesnd',sndOn?'1':'0')}catch(e){}const b=$('snd');b.setAttribute('aria-pressed',sndOn);b.setAttribute('aria-label',sndOn?'Hörproben ausschalten':'Hörproben einschalten');
   if(sndOn){if(sndOk&&shown>=0){clearTimeout(sndT);sndPlay(shown)}}else sndStop()});
-document.addEventListener('visibilitychange',()=>{if(document.hidden)sndStop();else{introVis=false;lastY=-1}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(AU.paused)sndStop()}else{introVis=false;lastY=-1;if(bgI>=0&&bgI!==shown){const k=bgI;bgI=-1;go(k,true)}bgI=-1}});
 /* search */
 {const SR=$('srch'),SB=$('sbt'),SQ=$('sq'),RS=$('sres');
 const nz=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/ß/g,'ss');
