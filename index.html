@@ -429,15 +429,15 @@ function party(q){document.body.classList.toggle('fin',q>.3);const f=$('fest');f
 var TW=null;
 function twNew(t,now){const x=Math.random()*TW.w,y=TW.split+Math.random()*(TW.h-TW.split),big=Math.random()<.1;
   if(TW.ex.some(r=>x>=r[0]-2&&x<=r[2]+2&&y>=r[1]-2&&y<=r[3]+2))return null;
-  return{x,y,r:big?1.1+Math.random()*.7:.4+Math.random()*.6,a:big?.9:.35+Math.random()*.5,t0:now+(t||0),fi:900+Math.random()*1300,ho:600+Math.random()*2600,fo:900+Math.random()*1500}}
+  return{x,y,r:big?1.1+Math.random()*.7:.4+Math.random()*.6,a:big?.9:.35+Math.random()*.5,t0:now+(t||0),fi:300+Math.random()*433,ho:200+Math.random()*867,fo:300+Math.random()*500}}
 (function twLoop(now){requestAnimationFrame(twLoop);
   if(!TW||document.hidden)return;const cv=document.getElementById('st1t');if(!cv)return;
   const on=SC2.scrollTop<intro*.85;if(!on){if(TW.drawn){cv.getContext('2d').clearRect(0,0,cv.width,cv.height);TW.drawn=false}return}
   if(cv.width!==Math.round(TW.w*TW.d)||cv.height!==Math.round(TW.h*TW.d)){cv.width=Math.round(TW.w*TW.d);cv.height=Math.round(TW.h*TW.d)}
   const c=cv.getContext('2d');c.setTransform(TW.d,0,0,TW.d,0,0);c.clearRect(0,0,TW.w,TW.h);c.fillStyle='#fff';
-  while(TW.list.length<TW.n){const s=twNew(Math.random()*4000,now);if(s)TW.list.push(s)}
+  while(TW.list.length<TW.n){const s=twNew(Math.random()*1333,now);if(s)TW.list.push(s)}
   for(let i=0;i<TW.list.length;i++){const s=TW.list[i],t=now-s.t0;let k;
-    if(t<0)continue;if(t<s.fi)k=t/s.fi;else if(t<s.fi+s.ho)k=1;else if(t<s.fi+s.ho+s.fo)k=1-(t-s.fi-s.ho)/s.fo;else{TW.list[i]=twNew(Math.random()*1500,now)||s;if(TW.list[i]===s)s.t0=now+800;continue}
+    if(t<0)continue;if(t<s.fi)k=t/s.fi;else if(t<s.fi+s.ho)k=1;else if(t<s.fi+s.ho+s.fo)k=1-(t-s.fi-s.ho)/s.fo;else{TW.list[i]=twNew(Math.random()*500,now)||s;if(TW.list[i]===s)s.t0=now+270;continue}
     k=k*k*(3-2*k);c.globalAlpha=s.a*k;c.beginPath();c.arc(s.x,s.y,s.r,0,7);c.fill()}
   c.globalAlpha=1;TW.drawn=true})(performance.now());
 const VSEED=1+Math.floor(Math.random()*2147483000);
@@ -477,10 +477,10 @@ function pulseFrom(el){if(!PG||rm)return;const r=el.getBoundingClientRect(),hx=r
 {const AB=$('about');let last=null;
  let twR=0,tl=[];
  function tw(){const cv=$('abtw'),d=Math.min(2,devicePixelRatio||1),w=innerWidth,h=innerHeight;cv.width=Math.round(w*d);cv.height=Math.round(h*d);const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);
-   const mk=(now,dl)=>{const big=Math.random()<.1;return{x:Math.random()*w,y:Math.random()*h,r:big?1.1+Math.random()*.7:.4+Math.random()*.6,a:big?.95:.35+Math.random()*.5,t0:now+dl,fi:900+Math.random()*1300,ho:600+Math.random()*2600,fo:900+Math.random()*1500}};
-   const n=Math.round(w*h/736*.3),t=performance.now();tl=[];for(let i=0;i<n;i++)tl.push(mk(t,Math.random()*4000));
+   const mk=(now,dl)=>{const big=Math.random()<.1;return{x:Math.random()*w,y:Math.random()*h,r:big?1.1+Math.random()*.7:.4+Math.random()*.6,a:big?.95:.35+Math.random()*.5,t0:now+dl,fi:300+Math.random()*433,ho:200+Math.random()*867,fo:300+Math.random()*500}};
+   const n=Math.round(w*h/736*.3),t=performance.now();tl=[];for(let i=0;i<n;i++)tl.push(mk(t,Math.random()*1333));
    cancelAnimationFrame(twR);(function f(now){c.clearRect(0,0,w,h);c.fillStyle='#fff';
-     for(let i=0;i<tl.length;i++){const s=tl[i],t=now-s.t0;let k;if(t<0)continue;if(t<s.fi)k=t/s.fi;else if(t<s.fi+s.ho)k=1;else if(t<s.fi+s.ho+s.fo)k=1-(t-s.fi-s.ho)/s.fo;else{tl[i]=mk(now,Math.random()*1500);continue}
+     for(let i=0;i<tl.length;i++){const s=tl[i],t=now-s.t0;let k;if(t<0)continue;if(t<s.fi)k=t/s.fi;else if(t<s.fi+s.ho)k=1;else if(t<s.fi+s.ho+s.fo)k=1-(t-s.fi-s.ho)/s.fo;else{tl[i]=mk(now,Math.random()*500);continue}
        k=k*k*(3-2*k);c.globalAlpha=s.a*k;c.beginPath();c.arc(s.x,s.y,s.r,0,7);c.fill()}
      c.globalAlpha=1;if(AB.classList.contains('on'))twR=requestAnimationFrame(f)})(t)}
  const open=()=>{last=document.activeElement;stars($('abst'),0,0,[]);AB.classList.add('on');tw();AB.setAttribute('aria-hidden','false');setTimeout(()=>$('abx').focus(),50)};
