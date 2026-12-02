@@ -138,6 +138,7 @@ body.rw #info,body.rw #chap,body.rw #srch,body.rw #snd,body.rw #bar{visibility:h
 #intro .sub,#intro .note{color:rgba(255,255,255,.7)!important}
 #intro .pl,#intro .pl.tb{background:rgba(255,255,255,.14)!important;color:#fff!important}#intro .pl:hover{background:rgba(255,255,255,.22)!important}
 #hint{z-index:5}
+#ded{position:fixed;left:0;right:0;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 10px);margin:0;text-align:center;font:400 12px/1 Inter,sans-serif;letter-spacing:.04em;color:rgba(255,255,255,.6);z-index:5;pointer-events:none}
 .dk #hint{color:rgba(255,255,255,.75)}.dk #hint span{background:rgba(255,255,255,.75)}
 
 #outro h2{font:800 clamp(32px,min(12vw,11vh),104px)/.95 Inter,sans-serif;letter-spacing:-.035em;margin:0;color:#1d1208;}
@@ -164,6 +165,7 @@ body.wide #hint{display:none}
 <div id="gveil" aria-hidden="true"></div><div id="gate" role="dialog" aria-labelledby="gq" aria-hidden="true"><p id="gq">Was hat dich hierher gebracht?</p><form id="gform" autocomplete="off"><input id="ga" type="text" aria-label="Deine Antwort" placeholder="Deine Antwort" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="go"><button type="submit">OK</button></form><p id="gm" aria-live="polite"></p></div>
 <div id="outro"><h2>Willkommen zu&nbsp;Hause.</h2><div class="obt"><a class="pl" href="#" id="toTop"><span class="tx">Zurück zum Anfang</span></a><a class="pl" href="https://open.spotify.com/playlist/7fJrkrHydYElS9Hrx1jFRn" target="_blank" rel="noopener"><span class="tx">Playlist auf Spotify</span></a></div></div>
 <div id="hint">scrollen<span></span></div>
+<p id="ded">In Liebe, für N</p>
 <div id="info" hidden>
   <h2 id="title"></h2>
   <div id="artist"></div>
@@ -274,7 +276,7 @@ function show(i){
 function q0(y){return (y-(intro+(N-1)*SP))/(outro*.75)}
 const SC=new WeakMap();
 function ss(el,k,v){let c=SC.get(el);if(!c){c={};SC.set(el,c)}if(c[k]!==v){c[k]=v;el.style[k]=v}}
-const E={};['snd','srch','ibg','intro','outro','hint','info','chap','stage','bar','gf'].forEach(id=>E[id]=$(id));
+const E={};['ded','snd','srch','ibg','intro','outro','hint','info','chap','stage','bar','gf'].forEach(id=>E[id]=$(id));
 let vis=new Set(),lastY=-1,lastQ=-1,lastCur=-1,lastDir=9,lastW=0,fxOn=false;
 const G7=S.findIndex(s=>s[2]===7),VMAX=7,VMAX1=14;let vy=-1,lt=0;
 ['wheel','touchstart'].forEach(ev=>SC2.addEventListener(ev,e=>{if(rew||(e.target.closest&&e.target.closest('#bar,#srch,#outro .pl')))return;noCap=false},{passive:true}));
@@ -332,7 +334,7 @@ function frame(){
     if(t>=1)ss(E.ibg,'display','none');else{ss(E.ibg,'display','block');ss(E.ibg,'opacity',(1-t*t*(3-2*t)).toFixed(3))}
     document.body.classList.toggle('dk',t<.5);
     ss(E.intro,'visibility',io<=0?'hidden':'visible');ss(E.outro,'visibility',q0(y)>0?'visible':'hidden');
-    ss(E.intro,'opacity',Math.max(0,1-y/(intro*.3)).toFixed(3));ss(E.hint,'opacity',io.toFixed(3));E.info.hidden=io>.6;
+    ss(E.intro,'opacity',Math.max(0,1-y/(intro*.3)).toFixed(3));ss(E.hint,'opacity',io.toFixed(3));ss(E.ded,'opacity',io.toFixed(3));ss(E.ded,'visibility',io>0?'visible':'hidden');E.info.hidden=io>.6;
     const end=intro+(N-1)*SP,q=Math.max(0,Math.min(1,(y-end)/(outro*.75)));
     ss(E.outro,'opacity',Math.max(0,Math.min(1,(q-.15)/.3)).toFixed(3));ss(E.gf,'visibility',q>.3?'visible':'hidden');flyGL(q);
     if(q!==lastQ){lastQ=q;party(q)}
