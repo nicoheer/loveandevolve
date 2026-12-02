@@ -227,7 +227,12 @@ let W,H,cx,cy,R,intro,outro;
 const B=.12,A=.52;
 let uw=0,uwD=-1;
 let spin=0,pulse=0,dirC=1,dirT=1;
-function pos(k){const r=R*(1+pulse)*Math.exp(-B*k),an=Math.PI/2+k*A*dirC+spin*Math.min(1,Math.max(0,k+1)/3),sx=cx+r*Math.cos(an),sy=cy+r*Math.sin(an);if(uw<=0)return[sx,sy,r];const lx=cx+k*R*.8,ly=cy+R,e=uw;return[sx+(lx-sx)*e,sy+(ly-sy)*e,r+(R-r)*e]}
+let infW=1,lastInf=-1;const P1=S.findIndex(s=>s[2]===2);
+function posI(k){const t=Math.PI/2-k*2*Math.PI/16,s=Math.sin(t),c=Math.cos(t),den=1+s*s,a=Math.max(R*.9,W/2-R*.3);
+  return[cx+a*c/den,cy+R*.25+a*1.9*s*c/den,R*(1+pulse)*(.4+.48*Math.max(0,1-Math.abs(k)))]}
+function pos(k){let r=R*(1+pulse)*Math.exp(-B*k),an=Math.PI/2+k*A*dirC+spin*Math.min(1,Math.max(0,k+1)/3),sx=cx+r*Math.cos(an),sy=cy+r*Math.sin(an);
+  if(infW>0){const q=posI(k),m=infW;sx+=(q[0]-sx)*m;sy+=(q[1]-sy)*m;r+=(q[2]-r)*m}
+  if(uw<=0)return[sx,sy,r];const lx=cx+k*R*.8,ly=cy+R,e=uw;return[sx+(lx-sx)*e,sy+(ly-sy)*e,r+(R-r)*e]}
 function drawLine(){uwD=uw;let d='';for(let k=-2;k<=70;k+=.2){const[x,y]=pos(k);d+=(d?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)}lp.setAttribute('d',d)}
 function layout(){if(W&&W===innerWidth&&(sOpen||gOpen||kbT>Date.now()||Math.abs(H-innerHeight)<160))return;MO=null;GL=null;lastY=-1;lastQ=-1;lastCur=-1;if(typeof sizeFx==='function')sizeFx();
   W=innerWidth;H=innerHeight;const wide=W>H*1.25&&H<620;document.body.classList.toggle('wide',wide);
@@ -302,16 +307,17 @@ function frame(){
   else{const m=SP*(vy>=g0?VMAX:VMAX1)*dt,d=ry-vy;vy+=Math.abs(d)<=m?d:Math.sign(d)*m}
   const y=Math.round(vy*10)/10,target=Math.max(0,Math.min(N-1,(y-intro)/SP));
   {const UN=45,v=Math.max(0,Math.min(1,(cur-(N-1-UN))/UN));uw=v*v*(3-2*v)}
+  {const v=Math.max(0,Math.min(1,(cur-(P1-7))/8));infW=1-v*v*(3-2*v)}
   dirC=rm?dirT:dirC+(dirT-dirC)*.055;if(Math.abs(dirT-dirC)<.002)dirC=dirT;
   cur=rm?target:cur+(target-cur)*.16;if(Math.abs(target-cur)<.0008)cur=target;
   if(P.length||fxOn){fxOn=P.length>0;drawFx()}
-  const moved=cur!==lastCur||dirC!==lastDir||W!==lastW||spinT>0;
+  const moved=infW!==lastInf||cur!==lastCur||dirC!==lastDir||W!==lastW||spinT>0;
   if(moved){
-    lastCur=cur;lastDir=dirC;lastW=W;
+    lastCur=cur;lastDir=dirC;lastW=W;lastInf=infW;
     const lo=Math.max(0,Math.ceil(cur-4)),hi=Math.min(N-1,Math.floor(cur+58)),now=new Set();
     for(let i=lo;i<=hi;i++){
       const k=i-cur,e=tiles[i];now.add(i);
-      const[x,yy,r]=pos(k),s=r*.7,op=k<0?Math.max(0,1+k*.3):Math.min(1,r/R*2.2);
+      const[x,yy,r]=pos(k),s=r*.7;let op=k<0?Math.max(0,1+k*.3):Math.min(1,r/R*2.2);if(infW>0&&k>0){const oi=k<13.5?1:Math.max(0,1-(k-13.5)/2);op+=(oi-op)*infW}
       ss(e,'display','block');ss(e,'opacity',op.toFixed(2));ss(e,'zIndex',String(Math.abs(k)<.5?2000:1000-Math.round(k*10)));
       e.style.transform=`translate(${(x-s/2).toFixed(1)}px,${(yy-s/2).toFixed(1)}px) scale(${(s/100).toFixed(4)})`;
     }
