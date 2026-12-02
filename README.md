@@ -1,5 +1,5 @@
 # LOVE & EVOLVE
 
-474 Songs. Eine gemeinsame Reise. Danke.
+Eine gemeinsame Reise. Bist du dabei?
 
 Online: https://loveandevolve.ch/
