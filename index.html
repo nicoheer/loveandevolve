@@ -154,7 +154,7 @@ body.rw #info,body.rw #chap,body.rw #srch,body.rw #snd,body.rw #bar{visibility:h
 #abx{position:absolute;top:max(10px,env(safe-area-inset-top));right:max(10px,calc(4vw - 8px));width:44px;height:44px;border:0;padding:0;background:rgba(255,255,255,.12);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
 #abx svg{width:20px;height:20px}#abx:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .abt{position:relative;max-width:min(560px,84vw);font:600 clamp(20px,5.4vw,30px)/1.3 Inter,sans-serif;letter-spacing:-.01em}
-.abt p{margin:0}.abt p+p{margin-top:1em;color:rgba(255,255,255,.72)}
+.abt p{margin:0}.abt .abm{font-size:clamp(15px,4vw,18px);font-weight:500}.abm a{color:#fff;text-decoration:underline;text-decoration-color:rgba(255,255,255,.4);text-underline-offset:4px}.abm a:hover{text-decoration-color:#fff}.abt p+p{margin-top:1em;color:rgba(255,255,255,.72)}
 #hint{z-index:5}
 #go{pointer-events:auto;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border:0;border-radius:0;background:rgba(255,255,255,.14);color:#fff;font:600 15px/1 Inter,sans-serif;cursor:pointer;transition:background .2s,transform .15s}
 #go:hover{background:rgba(255,255,255,.22)}#go:active{transform:scale(.96)}#go:focus-visible{outline:3px solid #fff;outline-offset:3px}
@@ -191,7 +191,7 @@ body.wide #hint{display:none}
 
 <button id="like" type="button" aria-pressed="false" aria-label="Herz geben"><svg viewBox="0 0 100 92" aria-hidden="true"><path d="M50 90C20 68 4 50 4 30 4 15 16 4 30 4c9 0 16 5 20 12 4-7 11-12 20-12 14 0 26 11 26 26 0 20-16 38-46 60z"/></svg><span id="lkn"></span></button>
 <button id="ib" type="button" aria-label="Über diese Webseite" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 10.6v6.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="12" cy="7.4" r="1.15" fill="currentColor"/></svg></button>
-<div id="about" role="dialog" aria-modal="true" aria-label="Über diese Webseite" aria-hidden="true"><canvas id="abst"></canvas><canvas id="abtw"></canvas><button id="abx" type="button" aria-label="Schliessen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="abt"><p>Diese Webseite wurde mit so wenig KI wie möglich und mit so viel KI wie nötig erstellt.</p><p>Sie ist unvollständig und unperfekt, so wie das Leben.</p></div></div>
+<div id="about" role="dialog" aria-modal="true" aria-label="Über diese Webseite" aria-hidden="true"><canvas id="abst"></canvas><canvas id="abtw"></canvas><button id="abx" type="button" aria-label="Schliessen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="abt"><p>Diese Webseite wurde mit so wenig KI wie möglich und mit so viel KI wie nötig erstellt.</p><p>Sie ist unvollständig und unperfekt, so wie das Leben.</p><p class="abm"><a href="mailto:kontakt@loveandevolve.ch">kontakt@loveandevolve.ch</a></p></div></div>
 <p id="ded">In Liebe, für N</p>
 <div id="info" hidden>
   <h2 id="title"></h2>
