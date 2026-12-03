@@ -1,0 +1,96 @@
+#!/usr/bin/env python3
+"""Erzeugt die englische Version (loveandevolve.space) aus index.html.
+Aufruf: python3 tools/build_en.py <zielordner>"""
+import sys, os, shutil, re
+SRC = os.path.join(os.path.dirname(__file__), '..')
+OUT = sys.argv[1]
+p = open(os.path.join(SRC, 'index.html'), encoding='utf-8').read()
+
+# (deutsch, englisch, erwartete Anzahl oder None = mindestens 1)
+T = [
+ ('<html lang="de"', '<html lang="en"', 1),
+ ('Eine gemeinsame Reise. Bist du dabei?', 'A journey together. Are you in?', None),
+ ('https://loveandevolve.ch/thumb.png?v=20261202b', 'https://loveandevolve.space/thumb.png?v=20261203', 1),
+ ('<meta property="og:url" content="https://loveandevolve.ch/">', '<meta property="og:url" content="https://loveandevolve.space/">', 1),
+ ("'https://loveandevolve.ch/?song='", "'https://loveandevolve.space/?song='", 1),
+ ('href="https://loveandevolve.ch/" aria-label', 'href="https://loveandevolve.space/" aria-label', 1),
+ ('>Playlist auf Spotify<', '>Playlist on Spotify<', None),
+ ('href="LOVE_EVOLVE_Tabelle_2026-12-02.xlsx" download="LOVE_EVOLVE_Tabelle_2026-12-02.xlsx">Als Tabelle<',
+  'href="LOVE_EVOLVE_Playlist.xlsx" download="LOVE_EVOLVE_Playlist.xlsx">As spreadsheet<', 1),
+ ('>Reise starten<', '>Start the journey<', 1),
+ ('>Zurück zum Anfang<', '>Back to the beginning<', 1),
+ ('Willkommen zu&nbsp;Hause.', 'Welcome&nbsp;home.', 1),
+ ('Was hat dich hierher gebracht?', 'What brought you here?', 1),
+ ('Deine Antwort', 'Your answer', 2),
+ ('aria-label="Frage schliessen"', 'aria-label="Close question"', 1),
+ ('/LIEBE/.test(a)', '/LOVE|LIEBE/.test(a)', 1),
+ # Gefühle
+ ('aria-label="Angst &amp; Zweifel, Einsamkeit &amp; Trauer, Wut &amp; Mut, Hoffnung &amp; Heilung, Liebe &amp; Freude, Freiheit &amp; Lust, Dankbarkeit &amp; Geborgenheit"',
+  'aria-label="Fear &amp; Doubt, Loneliness &amp; Grief, Anger &amp; Courage, Hope &amp; Healing, Love &amp; Joy, Freedom &amp; Desire, Gratitude &amp; Belonging"', 1),
+ ('>Angst&nbsp;', '>Fear&nbsp;', 1), ('<br>Zweifel<', '<br>Doubt<', 1),
+ ('>Einsamkeit&nbsp;', '>Loneliness&nbsp;', 1), ('<br>Trauer<', '<br>Grief<', 1),
+ ('>Wut&nbsp;', '>Anger&nbsp;', 1), ('<br>Mut<', '<br>Courage<', 1),
+ ('>Hoffnung&nbsp;', '>Hope&nbsp;', 1), ('<br>Heilung<', '<br>Healing<', 1),
+ ('>Liebe&nbsp;', '>Love&nbsp;', 1), ('<br>Freude<', '<br>Joy<', 1),
+ ('>Freiheit&nbsp;', '>Freedom&nbsp;', 1), ('<br>Lust<', '<br>Desire<', 1),
+ ('>Dankbarkeit&nbsp;', '>Gratitude&nbsp;', 1), ('<br>Geborgenheit<', '<br>Belonging<', 1),
+ # Kapitel
+ ('{n:"Prolog",s:"Mit gebrochenen Flügeln."', '{n:"Prologue",s:"With broken wings."', 1),
+ ('{n:"Im falschen System",s:"Zu lange klein gehalten."', '{n:"In the wrong system",s:"Kept small for too long."', 1),
+ ('{n:"Tiefpunkt",s:"Ganz unten."', '{n:"Rock bottom",s:"All the way down."', 1),
+ ('{n:"Es reicht",s:"Nein."', '{n:"Enough",s:"No."', 1),
+ ('{n:"Heilung",s:"Das Licht kommt zurück."', '{n:"Healing",s:"The light comes back."', 1),
+ ('{n:"Liebe dich, wie du bist",s:"Genau so."', '{n:"Love yourself as you are",s:"Just like this."', 1),
+ ('{n:"Neue Wege",s:"Aufbruch."', '{n:"New paths",s:"Setting out."', 1),
+ ('{n:"Nach Hause kommen",s:"Angekommen."', '{n:"Coming home",s:"Arrived."', 1),
+ # Infoseite
+ ('Diese Webseite wurde mit so viel KI wie nötig und mit so wenig KI wie möglich erstellt.',
+  'This website was made with as much AI as necessary and as little AI as possible.', 1),
+ ('Sie ist nicht perfekt und entwickelt sich<br>ständig weiter, so wie das Leben.',
+  'It isn’t perfect and keeps<br>evolving, just like life.', 1),
+ ('Teile sie mit einer Person,<br>die dir viel bedeutet.', 'Share it with someone<br>who means a lot to you.', 1),
+ ('In Liebe, für N', 'With love, for N', 1),
+ ('aria-label="Über diese Webseite"', 'aria-label="About this website"', None),
+ ("aria-label','Schliessen'", "aria-label','Close'", None),
+ # Labels / ARIA
+ ('aria-label="Auf Spotify hören"', 'aria-label="Listen on Spotify"', None),
+ ('aria-label="Auf YouTube hören"', 'aria-label="Listen on YouTube"', None),
+ ('aria-label="Auf Tidal, Apple Music und weiteren Diensten hören"', 'aria-label="Listen on Tidal, Apple Music and more"', None),
+ ('title="Tidal · Apple Music · mehr"', 'title="Tidal · Apple Music · more"', None),
+ ('aria-label="Diesen Song auf LOVE &amp; EVOLVE teilen" title="Teilen"', 'aria-label="Share this song on LOVE &amp; EVOLVE" title="Share"', 1),
+ ('Herz geben', 'Give a heart', None),
+ ('Hörproben ausschalten', 'Turn previews off', None),
+ ('Hörproben einschalten', 'Turn previews on', None),
+ ('"Hörproben"', '"Previews"', None),
+ ('Titel oder Interpret suchen', 'Search title or artist', None),
+ ('Titel oder Interpret', 'Title or artist', None),
+ ('Song suchen', 'Search songs', None),
+ ('Song wählen', 'Choose song', None),
+ ('"Treffer"', '"Results"', None),
+ ('Kein Treffer', 'No results', None),
+ ("' von '", "' of '", None),
+ ('aria-label="Schliessen"', 'aria-label="Close"', None),
+ ("'Herz gegeben'", "'Heart given'", None),
+ ("'Suche schliessen'", "'Close search'", None),
+ ("'Link kopiert'", "'Link copied'", 1),
+ ("'Link kopieren:'", "'Copy link:'", None),
+]
+for de, en, n in T:
+    c = p.count(de)
+    if c == 0 or (n is not None and c != n):
+        sys.exit(f'FEHLER: "{de}" {c}x gefunden (erwartet {n})')
+    p = p.replace(de, en)
+# Restprüfung auf Umlaute ausserhalb der Songdaten
+rest = re.sub(r'const S=\[.*?\]\];', '', p, flags=re.S)
+rest = re.sub(r'\.replace\(/ß/g[^)]*\)', '', rest)
+left = sorted(set(re.findall(r'[^\s<>"\'`]*[äöüÄÖÜ][^\s<>"\'`]*', rest)))
+if left:
+    print('Hinweis, noch deutsche Wörter?', left)
+os.makedirs(OUT, exist_ok=True)
+open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(p)
+for f in ['s0.webp', 's1.webp', 's2.webp', 's3.webp']:
+    shutil.copy(os.path.join(SRC, f), OUT)
+for f in os.listdir(os.path.join(SRC, 'tools', 'en')):
+    shutil.copy(os.path.join(SRC, 'tools', 'en', f), OUT)
+open(os.path.join(OUT, 'CNAME'), 'w').write('loveandevolve.space\n')
+print('ok ->', OUT)
