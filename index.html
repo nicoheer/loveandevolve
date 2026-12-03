@@ -521,7 +521,7 @@ var GT=$('gate'),GA=$('ga');
 function gateShow(v){if(v===gOpen)return;gOpen=v;GT.classList.toggle('on',v);$('gveil').classList.toggle('on',v);GT.setAttribute('aria-hidden',v?'false':'true');if(!v){GA.blur();$('gm').textContent=''}else if(!TOUCH)setTimeout(()=>{if(gOpen)GA.focus()},450)}
 function gateNudge(){GT.classList.remove('no');void GT.offsetWidth;GT.classList.add('no')}
 $('gform').addEventListener('submit',e=>{e.preventDefault();const a=GA.value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase();
-  if(/LIEBE/.test(a)){gOK=true;lastQ=-1;lastY=-1;GA.blur();kbT=Date.now()+1200;gateShow(false);if(stepM)setTimeout(()=>stepTo(1),500)}
+  if(/LOVE|LIEBE/.test(a)){gOK=true;lastQ=-1;lastY=-1;GA.blur();kbT=Date.now()+1200;gateShow(false);if(stepM)setTimeout(()=>stepTo(1),500)}
   else{gateNudge();GA.select()}});
 $('gx').addEventListener('click',e=>{e.stopPropagation();gX=true;gateShow(false)});
 GA.addEventListener('input',()=>{$('gm').textContent=''});

@@ -23,7 +23,6 @@ T = [
  ('Was hat dich hierher gebracht?', 'What brought you here?', 1),
  ('Deine Antwort', 'Your answer', 2),
  ('aria-label="Frage schliessen"', 'aria-label="Close question"', 1),
- ('/LIEBE/.test(a)', '/LOVE|LIEBE/.test(a)', 1),
  # Gefühle
  ('aria-label="Angst &amp; Zweifel, Einsamkeit &amp; Trauer, Wut &amp; Mut, Hoffnung &amp; Heilung, Liebe &amp; Freude, Freiheit &amp; Lust, Dankbarkeit &amp; Geborgenheit"',
   'aria-label="Fear &amp; Doubt, Loneliness &amp; Grief, Anger &amp; Courage, Hope &amp; Healing, Love &amp; Joy, Freedom &amp; Desire, Gratitude &amp; Belonging"', 1),
