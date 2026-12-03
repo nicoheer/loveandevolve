@@ -364,6 +364,20 @@ addEventListener('keydown',e=>{if(rew){e.preventDefault();e.stopPropagation();re
 const TOUCH=matchMedia('(pointer:coarse)').matches;
 const qy=q=>intro+(N-1)*SP+q*outro*.75,STQ=[.55,.63,.69,.75,.81,.87,.93,1];let stI=0,ty0=null;
 function enterStep(){stepM=true;stI=0;SC2.style.overflowY='hidden';SC2.scrollTop=qy(STQ[0]);setTimeout(()=>{SC2.style.overflowY=''},150)}
+/* auto journey to the end: after the last song, glide on to the question, then through the feelings */
+let autoJ=false,aK=0,aT=0,usrT=performance.now();
+function autoEnd(){if(rew||gOpen||autoJ)return;autoJ=true;aK=0;aT=0;tr('auto-weiter-zum-ende');noCap=true;SC2.scrollTo({top:qy(STQ[0]),behavior:rm?'auto':'smooth'})}
+const usr=e=>{usrT=performance.now();if(e&&e.target&&e.target.closest&&e.target.closest('#gate'))return;autoJ=false};
+SC2.addEventListener('wheel',usr,{passive:true});SC2.addEventListener('touchmove',usr,{passive:true});
+addEventListener('keydown',e=>{if(e.target&&(e.target.id==='ga'||e.target.id==='sq'))return;usr(e)});
+function autoTick(now){
+  if(!autoJ&&!rew&&!gOpen&&shown===N-1&&now-usrT>30000&&(!sndOn||AU.paused)&&Math.abs(vy-(intro+(N-1)*SP))<SP){usrT=now;autoEnd()}
+  if(!autoJ||rew)return;
+  if(!gOK){aT=0;return}
+  if(!aT){aT=now+1800;return}
+  if(now<aT)return;
+  const k=stepM?stI:aK;if(k>=STQ.length-1){autoJ=false;return}
+  aT=now+2600;if(stepM)stepTo(k+1);else{aK=k+1;noCap=true;SC2.scrollTo({top:qy(STQ[aK]),behavior:rm?'auto':'smooth'})}}
 let stBlk=false;exitStep=()=>{if(!stepM)return;stepM=false;stBlk=true;SC2.style.overflowY=''};
 function stepTo(k){stI=k;noCap=true;SC2.scrollTo({top:qy(STQ[k]),behavior:rm?'auto':'smooth'})}
 SC2.addEventListener('touchstart',e=>{ty0=e.touches[0].clientY},{passive:true});
@@ -377,6 +391,7 @@ function frame(){
   {const tg=rew?1:0;rwK+=(tg-rwK)*Math.min(1,dt*3);if(Math.abs(tg-rwK)<.002)rwK=tg;const e=rwK*rwK*(3-2*rwK);cxO=e*RWX;cyO=e*RWY}
   if(!gOK&&!rew&&SC2.scrollTop>qy(STQ[0])+1&&vy>=0){SC2.scrollTop=qy(STQ[0]);if(vy>qy(STQ[0]))vy=qy(STQ[0]);gX=false}
   if(gX&&vy<qy(.45))gX=false;
+  autoTick(now);
   gateShow(!gOK&&!gX&&!rew&&vy>=qy(STQ[0])-2);
   if(gOK&&!rew&&vy>=qy(.99)-2&&SC2.scrollTop>=qy(.99)-2){if(!endT)endT=performance.now()+5000;else if(performance.now()>=endT)startRew()}else endT=0;
   if(rew){const rs=SC2.scrollTop<intro+(P1+2)*SP?(infW>.5?8:14):30;let t=Math.max(0,SC2.scrollTop-SP*rs*dt);if(t<intro+1.5*SP)t=0;SC2.scrollTop=t;
@@ -650,7 +665,7 @@ function autoNext(){if(!sndOn)return true;const hid=document.hidden;if(!hid&&(!s
   AU.src=prevURL(i);AU.muted=false;try{AU.volume=VOLOK?0:1}catch(e){}sndI=i;msMeta(i);const pr=AU.play();if(pr)pr.catch(()=>{});
   if(VOLOK){const t0=Date.now(),A=AU;xfI=setInterval(()=>{const k=Math.min(1,(Date.now()-t0)/(XF*1000));try{const e=k*k*(3-2*k);A.volume=Math.sin(e*1.5708);if(OLD)OLD.volume=Math.cos(e*1.5708)}catch(e){}if(k>=1)xfKill()},50)}
   if(hid)bgI=i;else{bgI=-1;go(i)}return true}
-function auEnd(e){if(e.target!==AU||AU._x===AU.src)return;AU._x=AU.src;if(!autoNext()&&!document.hidden&&sndI===shown)sndNext()}
+function auEnd(e){if(e.target!==AU||AU._x===AU.src)return;AU._x=AU.src;if(!autoNext()&&!document.hidden&&sndI===shown){if(shown===N-1)autoEnd();else sndNext()}}
 [AUA,AUB].forEach(a=>{a.addEventListener('loadstart',()=>{a._x=''});a.addEventListener('ended',auEnd);a.addEventListener('timeupdate',e=>{if(VOLOK&&e.target===AU&&AU.duration&&AU.duration-AU.currentTime<XF)auEnd(e)})});
 try{if('mediaSession'in navigator){const ms=navigator.mediaSession;
   ms.setActionHandler('play',()=>{AU.play()});ms.setActionHandler('pause',()=>{AU.pause()});
