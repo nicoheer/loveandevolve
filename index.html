@@ -481,7 +481,8 @@ function twNew(t,now){const x=Math.random()*TW.w,y=TW.split+Math.random()*(TW.h-
     k=k*k*(3-2*k);c.globalAlpha=s.a*k;c.beginPath();c.arc(s.x,s.y,s.r,0,7);c.fill()}
   c.globalAlpha=1;TW.drawn=true})(performance.now());
 const SPU=(()=>{const N=36,T=2.4,o=[];for(let i=0;i<=N;i++){const f=i/N,a=f*T*6.2832;o.push([f*Math.cos(a),f*Math.sin(a)])}return o})();
-function spir(c,x,y,r){c.moveTo(x,y);for(const q of SPU)c.lineTo(x+q[0]*r,y+q[1]*r)}
+function spir(c,x,y,r){const h=Math.sin(Math.round(x*7)*12.9898+Math.round(y*7)*78.233+SPS)*43758.5453,a=(h-Math.floor(h))*6.2832,co=Math.cos(a),si=Math.sin(a);c.moveTo(x,y);for(const q of SPU)c.lineTo(x+(q[0]*co-q[1]*si)*r,y+(q[0]*si+q[1]*co)*r)}
+const SPS=Math.random()*1000;
 const VSEED=1+Math.floor(Math.random()*2147483000);
 function stars(cv,split,dark,ex,GR){ex=ex||[];const inX=(x,y)=>ex.some(r=>x>=r[0]-2&&x<=r[2]+2&&y>=r[1]-2&&y<=r[3]+2);const d=Math.min(2,devicePixelRatio||1),w=innerWidth,h=Math.max(innerHeight,($('lvh')||{}).offsetHeight||0);cv.width=Math.round(w*d);cv.height=Math.round(h*d);
   const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);let sd=dark?VSEED:23;const R=()=>{sd=(sd*16807)%2147483647;return(sd-1)/2147483646};
