@@ -91,5 +91,5 @@ for f in ['s0.webp', 's1.webp', 's2.webp', 's3.webp']:
     shutil.copy(os.path.join(SRC, f), OUT)
 for f in os.listdir(os.path.join(SRC, 'tools', 'en')):
     shutil.copy(os.path.join(SRC, 'tools', 'en', f), OUT)
-open(os.path.join(OUT, 'CNAME'), 'w').write('loveandevolve.space\n')
+open(os.path.join(OUT, 'CNAME'), 'w').write('loveandevolve.space')
 print('ok ->', OUT)
