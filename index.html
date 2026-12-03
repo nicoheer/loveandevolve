@@ -143,7 +143,7 @@ body.rw #info,body.rw #chap,body.rw #srch,body.rw #snd,body.rw #bar{visibility:h
 #like:hover svg{transform:scale(1.08)}#like svg{transition:transform .2s}#like:focus-visible{outline:3px solid #1d1208;outline-offset:3px}
 #like svg{width:22px;height:20px;overflow:visible}
 #like path{fill:transparent;stroke:#1d1208;stroke-width:7;stroke-linejoin:round;transition:fill .35s,stroke .35s}
-#like[aria-pressed="true"] path{fill:#e0457b;stroke:#e0457b}
+#like[aria-pressed="true"] path{fill:#b3245f;stroke:#b3245f}
 #like.pop svg{animation:lkp .45s cubic-bezier(.3,1.6,.5,1)}@keyframes lkp{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
 
 #ib{position:fixed;right:max(12px,calc(4vw - 8px));bottom:calc(max(12px,env(safe-area-inset-bottom)) + 2px);z-index:6;width:44px;height:44px;border:0;padding:0;background:none;color:rgba(255,255,255,.75);display:flex;align-items:center;justify-content:center;cursor:pointer;pointer-events:auto;transition:color .2s}
@@ -551,7 +551,7 @@ setInterval(()=>{if(gOK||document.hidden||rew||!MO||lastQ<.54||gOpen||$('about')
  const rpc=f=>fetch(API+f,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:'{}'}).then(r=>r.ok?r.json():Promise.reject(r.status));
  ui();rpc('like_status').then(d=>{cnt=d.count;if(d.liked)liked=true;if(cnt===0){liked=false;try{localStorage.removeItem('leLiked')}catch(_){}}ui()}).catch(()=>{});
  setInterval(()=>{if(lastIO>.5&&!document.hidden&&!document.getElementById('about').classList.contains('on')){pulseFrom(LB);LB.classList.remove('pop');void LB.offsetWidth;LB.classList.add('pop')}},5000);
- LB.addEventListener('click',e=>{e.stopPropagation();pulseFrom(LB);LB.classList.remove('pop');void LB.offsetWidth;LB.classList.add('pop');if(liked)return;
+ LB.addEventListener('click',e=>{e.stopPropagation();pulseFrom(LB,null,null,'#b3245f');LB.classList.remove('pop');void LB.offsetWidth;LB.classList.add('pop');if(liked)return;
    liked=true;if(cnt!=null)cnt++;ui();try{localStorage.setItem('leLiked','1')}catch(_){}
    rpc('add_like').then(d=>{cnt=d.count;ui()}).catch(()=>{})});
 }
