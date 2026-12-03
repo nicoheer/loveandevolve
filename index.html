@@ -216,6 +216,8 @@ body.rw .t.on::before{display:none}
 #aspi span .abh{margin:0;width:1em;height:.92em}
 #abx{display:none!important}
 #aspi .hz{cursor:pointer;padding:.3em}
+#shtip{position:fixed;z-index:40;transform:translate(-50%,-100%);padding:6px 10px;border-radius:8px;background:rgba(0,0,0,.82);color:#fff;font:500 13px/1 Inter,sans-serif;opacity:0;pointer-events:none;transition:opacity .25s}
+#shtip.on{opacity:1}
 </style>
 </head>
 <body>
@@ -244,7 +246,8 @@ body.rw .t.on::before{display:none}
   <div id="links">
     <a id="sp" target="_blank" rel="noopener" aria-label="Auf Spotify hören" title="Spotify"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M6.8 9.4c3.6-1.1 7.4-.8 10.4.9M7.4 12.5c3-.8 6-.5 8.5.8M8 15.4c2.4-.6 4.6-.4 6.5.6" stroke="var(--bg)" stroke-width="1.7" stroke-linecap="round" fill="none"/></svg></a>
     <a id="ym" target="_blank" rel="noopener" aria-label="Auf YouTube hören" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><circle cx="12" cy="12" r="5.6" fill="none" stroke="var(--bg)" stroke-width="1.4"/><path d="M10.6 9.7l3.5 2.3-3.5 2.3z" fill="var(--bg)"/></svg></a>
-    <a id="sl" target="_blank" rel="noopener" aria-label="Auf Tidal, Apple Music und weiteren Diensten hören" title="Tidal · Apple Music · mehr"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="18.5" cy="12" r="2" fill="currentColor"/></svg></a>
+    <a id="sh" href="https://loveandevolve.ch/" aria-label="Diesen Song auf LOVE &amp; EVOLVE teilen" title="Teilen"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><g stroke="var(--bg)" stroke-width="1.5" fill="none"><path d="M9.2 11.2l5-2.6M9.2 12.8l5 2.6"/></g><g fill="var(--bg)"><circle cx="8.3" cy="12" r="1.9"/><circle cx="15.4" cy="8.1" r="1.9"/><circle cx="15.4" cy="15.9" r="1.9"/></g></svg></a>
+     <a id="sl" target="_blank" rel="noopener" aria-label="Auf Tidal, Apple Music und weiteren Diensten hören" title="Tidal · Apple Music · mehr"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="18.5" cy="12" r="2" fill="currentColor"/></svg></a>
   </div>
 </div>
 <div id="gf" aria-label="Angst &amp; Zweifel, Einsamkeit &amp; Trauer, Wut &amp; Mut, Hoffnung &amp; Heilung, Liebe &amp; Freude, Freiheit &amp; Lust, Dankbarkeit &amp; Geborgenheit"><span class="gl" style="color:#0d0c15">Angst&nbsp;<small class="amp2">&amp;</small><br>Zweifel</span><span class="gl" style="color:#4f5463">Einsamkeit&nbsp;<small class="amp2">&amp;</small><br>Trauer</span><span class="gl" style="color:#921a24">Wut&nbsp;<small class="amp2">&amp;</small><br>Mut</span><span class="gl" style="color:#f4c430">Hoffnung&nbsp;<small class="amp2">&amp;</small><br>Heilung</span><span class="gl" style="color:#b3245f">Liebe&nbsp;<small class="amp2">&amp;</small><br>Freude</span><span class="gl" style="color:#0a4c83">Freiheit&nbsp;<small class="amp2">&amp;</small><br>Lust</span><span class="gl" style="color:#348657">Dankbarkeit&nbsp;<small class="amp2">&amp;</small><br>Geborgenheit</span></div>
@@ -342,7 +345,7 @@ function setChap(c){
 function show(i){
   shown=i;const[t,a,,id]=S[i];
   $('title').textContent=t;$('artist').textContent=a;
-  $('sp').href='https://open.spotify.com/track/'+id+'?context=spotify%3Aplaylist%3A7fJrkrHydYElS9Hrx1jFRn';$('sl').href='https://song.link/s/'+id;$('ym').href=S[i][7]?'https://www.youtube.com/watch?v='+S[i][7]:'https://www.youtube.com/results?search_query='+encodeURIComponent(a.split(',')[0]+' '+t);
+  $('sp').href='https://open.spotify.com/track/'+id+'?context=spotify%3Aplaylist%3A7fJrkrHydYElS9Hrx1jFRn';$('sl').href='https://song.link/s/'+id;$('sh').href='https://loveandevolve.ch/?song='+id;$('sh').dataset.t=t+' – '+a;$('ym').href=S[i][7]?'https://www.youtube.com/watch?v='+S[i][7]:'https://www.youtube.com/results?search_query='+encodeURIComponent(a.split(',')[0]+' '+t);
   tiles.forEach((e,j)=>e.classList.toggle('on',j===i));$('cnt').textContent=(i+1)+' / '+N;rg.setAttribute('aria-valuetext',(i+1)+' von '+N+': '+t+' – '+a);if(!drag)rg.value=i;{const v=Math.round(255*i/(N-1));document.documentElement.style.setProperty('--thumb',`rgb(${v},${v},${v})`)}
   const th=i===N-1?8:S[i][2];if(th!==chapNow)setChap(th);
   sndSong(i);
@@ -535,6 +538,14 @@ function pulseFrom(el,P,cid,col){P=P||PG;if(!P||rm)return;const r=el.getBounding
       for(const q of u.pts){const e=1-Math.abs(q[2]-R0)/band;if(e<=0)continue;const s=e*e*(3-2*e);c.globalAlpha=.45+s*.5;c.lineWidth=.45+s*.6;c.beginPath();spir(c,q[0],q[1],2.4+s*3.2);c.stroke()}}
     c.globalAlpha=1;if(L.q.length)L.raf=requestAnimationFrame(f);else{L.raf=0;c.clearRect(0,0,P.w,P.h)}})(performance.now())}
 function syncBC(){const io=lastIO,bc=io>.02?'#000000':((lastQ>.05)?'#ffffff':curBg),tc=io>.02?'#ffffff':bc;if(bc+tc!==lastBC){lastBC=bc+tc;document.documentElement.style.backgroundColor=bc;const m=document.querySelector('meta[name=theme-color]');if(m)m.content=tc}}
+/* share + deep link */
+{const SH=$('sh');let tt=0;
+ SH.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const url=SH.href,txt=SH.dataset.t||'';
+  if(navigator.share){navigator.share({title:'LOVE & EVOLVE',text:txt+' · LOVE & EVOLVE',url}).catch(()=>{});return}
+  const done=()=>{let t=$('shtip');if(!t){t=document.createElement('div');t.id='shtip';t.textContent='Link kopiert';document.body.appendChild(t)}const r=SH.getBoundingClientRect();t.style.left=(r.left+r.width/2)+'px';t.style.top=(r.top-10)+'px';t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1600)};
+  try{navigator.clipboard.writeText(url).then(done,()=>{prompt('Link kopieren:',url)})}catch(_){prompt('Link kopieren:',url)}});
+ const q=new URLSearchParams(location.search).get('song');if(q){const i=S.findIndex(s=>s[3]===q);if(i>=0){setTimeout(()=>go(i,true),350);try{history.replaceState(null,'',location.pathname)}catch(_){}}}
+}
 /* about */
 {const AB=$('about');let last=null;
  let twR=0,tl=[];
