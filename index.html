@@ -506,7 +506,10 @@ function stars(cv,split,dark,ex,GR){ex=ex||[];const inX=(x,y)=>ex.some(r=>x>=r[0
     if(inX(x,y))continue;c.globalAlpha=big?.9:.25+R()*.55;c.beginPath();c.arc(x,y,r,0,7);c.fill()}}
   c.globalAlpha=1}
 function rects(sel){return [...document.querySelectorAll(sel)].map(e=>{const r=e.getBoundingClientRect();return[r.left,r.top,r.right,r.bottom]})}
-function endStars(){stars($('st2'),1e9,0,rects('#outro .pl').concat(MO?MO.it.map(o=>[o.x,o.y,o.x+o.s,o.y+o.s]):[]))}
+function endStars(){const pad=r=>[r[0]-6,r[1]-6,r[2]+6,r[3]+6],tx=[];
+  const h2=document.querySelector('#outro h2');if(h2){const rg=document.createRange();rg.selectNodeContents(h2);for(const r of rg.getClientRects())tx.push([r.left,r.top,r.right,r.bottom])}
+  if(!GL)placeGL();if(GL)GL.forEach(g=>{const s=g.e.style.transform;g.e.style.transform=`translate(${g.x}px,${g.y}px) rotate(180deg)`;const r=g.e.getBoundingClientRect();tx.push([r.left,r.top,r.right,r.bottom]);g.e.style.transform=s});
+  stars($('st2'),1e9,0,rects('#outro .pl,#snd,#sbt,#bar').concat(tx).map(pad).concat(MO?MO.it.map(o=>[o.x-3,o.y-3,o.x+o.s+3,o.y+o.s+3]):[]))}
 function splitT(){const h=document.querySelector('#intro h1');if(h){const IN=$('intro'),off=parseFloat(IN.style.marginTop)||0,want=Math.round(innerHeight/2)-4;IN.style.marginTop=(off+want-h.getBoundingClientRect().bottom).toFixed(1)+'px';const sp=Math.round(h.getBoundingClientRect().bottom+4);SPL=sp;$('ibg').style.setProperty('--split',sp+'px');const doS=()=>stars($('st1'),sp,1,rects('#hint .hpl,#go').concat((()=>{const s=document.querySelector('#like svg');if(!s)return[];const r=s.getBoundingClientRect();return[[r.left-5,r.top-5,r.right+5,r.bottom+5]]})()));doS();if(alignLike())doS();if(MO)endStars()}}
 function alignLike(){const LB=$('like'),s=document.querySelector('#like svg');if(!PG||!s)return false;const o=LB._al||[0,0],r=s.getBoundingClientRect(),cx=r.left+r.width/2-o[0],cy=r.top+r.height/2-o[1],g=PG.g,
   tx=PG.ox+(Math.round((cx-PG.ox)/g-.5)+.5)*g,ty=PG.y0+(Math.round((cy-PG.y0)/g-.5)+.5)*g,n=[+(tx-cx).toFixed(2),+(ty-cy).toFixed(2)];
