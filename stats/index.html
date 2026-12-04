@@ -39,7 +39,7 @@ details:last-of-type{border-bottom:1px solid var(--line)}
 summary{list-style:none;cursor:pointer;padding:16px 0;display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px}
 summary::-webkit-details-marker{display:none}
 summary::after{content:'+';margin-left:auto;font-weight:400;font-size:22px;line-height:1;color:var(--mut)}
-details[open] summary::after{content:'–'}
+details[open]>summary::after{content:'–'}
 summary em{font-style:normal;font-weight:500;color:var(--mut);font-size:13px}
 .in{padding:0 0 22px}
 svg{display:block;width:100%;height:auto;overflow:visible}
@@ -99,11 +99,16 @@ pre.note{white-space:pre-wrap;font-family:inherit;margin:4px 0 0}
     <div><h3>Geräte</h3><div class="bars" id="sizes"></div></div>
     <div><h3>Systeme</h3><div class="bars" id="sys"></div></div>
   </div></details>
-  <details id="upd-pl"><summary>Playlist aktualisieren <em>neue Songs von Spotify</em></summary><div class="in">
-    <ol class="steps"><li>In Spotify neue Songs an der passenden Stelle in die LOVE &amp; EVOLVE-Playlist ziehen.</li><li>Auf <a href="https://exportify.net" target="_blank" rel="noopener">exportify.net</a> anmelden und bei LOVE &amp; EVOLVE auf «Export» tippen.</li><li>Die heruntergeladene CSV-Datei hier auswählen und hochladen.</li></ol>
-    <div class="upl"><input type="file" id="csvf" accept=".csv,text/csv"><button id="csvb" type="button">Hochladen</button></div>
-    <p id="csvmsg" class="note"></p>
-    <h3>Letzter Abgleich</h3><pre id="lastsync" class="note">–</pre>
+  <details id="upd-pl"><summary>Playlist &amp; neue Songs <em>Spotify · Gemini</em></summary><div class="in">
+    <ol class="steps"><li>Neue Songs einfach in deine <b>Ergänzungs-Playlist</b> legen.</li><li>Jede Nacht (oder hier mit «Jetzt abgleichen») ordnet Gemini sie an der passenden Stelle in LOVE &amp; EVOLVE ein, direkt in Spotify.</li><li>Danach aktualisiert sich die Webseite von selbst. Songs, die du in Spotify selbst verschiebst oder entfernst, werden ebenfalls übernommen.</li></ol>
+    <div id="plstat" class="note">Lade Status …</div>
+    <div class="upl" style="margin-top:12px"><button id="spcon" type="button">Mit Spotify verbinden</button><button id="plrun" type="button">Jetzt abgleichen</button></div>
+    <div class="upl" style="margin-top:10px"><input id="supl" type="url" placeholder="Link der Ergänzungs-Playlist" style="flex:1;min-width:200px;height:40px;border:1px solid #d6d6d6;padding:0 10px"><button id="supb" type="button">Speichern</button></div>
+    <p id="plmsg" class="note"></p>
+    <h3>Zuletzt eingeordnet</h3><div id="plplaced" class="note">–</div>
+    <h3>Letzter Abgleich der Webseite</h3><pre id="lastsync" class="note">–</pre>
+    <details style="border:0;margin-top:8px"><summary style="font-size:13px;font-weight:600;padding:6px 0">Alternativ: Exportify-CSV hochladen</summary>
+      <div class="upl"><input type="file" id="csvf" accept=".csv,text/csv"><button id="csvb" type="button">Hochladen</button></div><p id="csvmsg" class="note"></p></details>
   </div></details>
   <p id="foot"></p>
 </div>
@@ -180,7 +185,20 @@ async function lastSync(){try{
   let t='';if(run){const st={queued:'wartet',in_progress:'läuft gerade …',completed:''}[run.status];t=(st||(run.conclusion==='success'?'erfolgreich':'mit Fehler'))+' · '+new Date(run.created_at).toLocaleString('de-CH',{dateStyle:'short',timeStyle:'short'})}
   const f=await fetch('https://api.github.com/repos/nicoheer/loveandevolve/contents/tools/last_sync.txt',{headers:{Accept:'application/vnd.github.raw'}});const s=f.ok?await f.text():'';
   $('lastsync').textContent=(t?'Status: '+t+'\n':'')+(s||'Noch kein Abgleich.');return run}catch(e){}}
-$('upd-pl').addEventListener('toggle',e=>{if(e.target.open)lastSync()});
+const PLF='https://ojqtseelgwqzxmunyeox.supabase.co/functions/v1/playlist';
+async function pl(action,extra){const r=await fetch(PLF,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({pw:PW,action},extra||{}))});return r.json()}
+const PHN=['Prolog','Im falschen System','Tiefpunkt','Es reicht','Heilung','Liebe dich, wie du bist','Neue Wege','Nach Hause kommen'];
+async function plStatus(){try{const s=await pl('status');const ok=b=>b?'✓':'✗';
+  $('plstat').innerHTML=`${ok(s.keys.spotify)} Spotify-Schlüssel · ${ok(s.spotify)} Spotify verbunden · ${ok(s.keys.gemini)} Gemini-Schlüssel · ${ok(s.keys.github)} GitHub-Schlüssel<br>${s.supp?'✓ Ergänzungs-Playlist: <a href="https://open.spotify.com/playlist/'+s.supp+'" target="_blank" rel="noopener">öffnen</a>':'✗ Ergänzungs-Playlist noch nicht festgelegt'}`;
+  $('spcon').textContent=s.spotify?'Spotify neu verbinden':'Mit Spotify verbinden';
+  const L=s.last;$('plplaced').innerHTML=L?('<b>'+new Date(L.at).toLocaleString('de-CH',{dateStyle:'short',timeStyle:'short'})+'</b> · '+esc((L.log||[]).join(' · '))+(L.placed&&L.placed.length?'<ul style="margin:6px 0 0;padding-left:18px">'+L.placed.map(p=>`<li><b>${esc(p.name)}</b> – ${esc(p.artist)}<br>${p.phase?'Phase '+p.phase+' '+esc(PHN[p.phase]||'')+', ':''}nach Song ${p.after}. ${esc(p.reason||'')}</li>`).join('')+'</ul>':'')):'Noch nichts.';
+}catch(e){$('plstat').textContent='Status nicht abrufbar.'}}
+$('upd-pl').addEventListener('toggle',e=>{if(e.target.open){lastSync();plStatus()}});
+$('spcon').addEventListener('click',async()=>{const d=await pl('connect');if(d.url)location.href=d.url;else $('plmsg').textContent=d.error||'Fehler.'});
+$('supb').addEventListener('click',async()=>{const d=await pl('supp',{link:$('supl').value});$('plmsg').textContent=d.ok?'Ergänzungs-Playlist gespeichert.':(d.error||'Fehler.');plStatus()});
+$('plrun').addEventListener('click',async()=>{$('plrun').disabled=true;$('plmsg').textContent='Gleiche ab … (bei neuen Songs fragt Gemini, das kann eine halbe Minute dauern)';
+  try{const d=await pl('run',{force:true});$('plmsg').textContent=d.error?('Fehler: '+d.error):((d.log||[]).join(' · '));plStatus();if(d.changed){let k=0;const iv=setInterval(async()=>{const run=await lastSync();if(++k>40||(run&&run.status==='completed')){clearInterval(iv)}},6000)}}
+  catch(e){$('plmsg').textContent='Keine Verbindung.'}$('plrun').disabled=false});
 $('csvb').addEventListener('click',async()=>{const f=$('csvf').files[0];if(!f){$('csvmsg').textContent='Bitte zuerst die CSV-Datei auswählen.';return}
   $('csvb').disabled=true;$('csvmsg').textContent='Lade hoch …';
   try{const csv=await f.text();const r=await fetch(FN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pw:PW,action:'upload',csv})});const d=await r.json();

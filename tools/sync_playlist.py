@@ -56,6 +56,7 @@ def read_csv(path):
     cu = col('uri')
     cn = col('track name', 'track-name', 'titel', 'songname', 'track_name')
     ca = col('artist name', 'künstler', 'artist', 'interpret')
+    cr = col('begründung', 'reason')
     if not cu:
         cl = col('link', 'spotify')
         if not cl:
@@ -71,7 +72,7 @@ def read_csv(path):
         if tid in seen:
             continue
         seen.add(tid)
-        out.append({'id': tid, 'name': (r.get(cn) or '').strip() if cn else '', 'artist': (r.get(ca) or '').strip().replace(';', ', ') if ca else ''})
+        out.append({'id': tid, 'name': (r.get(cn) or '').strip() if cn else '', 'artist': (r.get(ca) or '').strip().replace(';', ', ') if ca else '', 'reason': (r.get(cr) or '').strip() if cr else ''})
     return out
 
 
@@ -248,7 +249,7 @@ def main():
 
     summary = f'{len(out)} Songs, {len(new_ids)} neu, {len(gone)} entfernt'
     if new_ids:
-        summary += '\nNeu: ' + '; '.join(f'{entries[i][0]} – {entries[i][1]} (Kapitel {next(s[2] for s in out if s[3]==i)})' for i in new_ids)
+        summary += '\nNeu: ' + '; '.join(f'{entries[i][0]} – {entries[i][1]} (Kapitel {next(s[2] for s in out if s[3]==i)})' + (f' – {raw[i]["reason"]}' if raw.get(i, {}).get('reason') else '') for i in new_ids)
     if gone:
         summary += '\nEntfernt: ' + '; '.join(f'{s[0]} – {s[1]}' for s in gone)
     print(summary)
