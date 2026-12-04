@@ -219,6 +219,16 @@ body.rw .t.on::before{display:none}
 #shtip{position:fixed;z-index:40;transform:translate(-50%,-100%);padding:6px 10px;border-radius:8px;background:rgba(0,0,0,.82);color:#fff;font:500 13px/1 Inter,sans-serif;opacity:0;pointer-events:none;transition:opacity .25s}
 #shtip.on{opacity:1}
 #intro h1 .lc,#intro h1 #ln1>span:last-child{display:inline-block;transform-origin:50% 60%}
+#kform{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+#kform.on{opacity:1;visibility:visible;transition:opacity .3s}
+#kform .kc{width:min(420px,100%);display:flex;flex-direction:column;gap:12px;font:400 14px/1.4 Inter,sans-serif;color:rgba(255,255,255,.75)}
+#kform label{display:flex;flex-direction:column;gap:6px}#kform i{font-style:normal;opacity:.6}
+#kform textarea,#kform input{font:400 16px/1.4 Inter,sans-serif;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:0;padding:10px 12px;outline:none;resize:vertical}
+#kform textarea:focus,#kform input:focus{border-color:rgba(255,255,255,.6)}
+#kform .kb{display:flex;gap:8px;justify-content:flex-end;margin-top:4px}
+#kform button{height:40px;padding:0 18px;border:0;font:600 14px/1 Inter,sans-serif;cursor:pointer;background:rgba(255,255,255,.12);color:#fff}
+#kform #ks{background:#fff;color:#111}#kform button:disabled{opacity:.4}
+#kst{min-height:1.4em;margin:0;color:#fff}
 </style>
 </head>
 <body>
@@ -239,7 +249,13 @@ body.rw .t.on::before{display:none}
 
 <button id="like" type="button" aria-pressed="false" aria-label="Herz geben"><svg viewBox="0 0 100 92" aria-hidden="true"><path d="M50 90C20 68 4 50 4 30 4 15 16 4 30 4c9 0 16 5 20 12 4-7 11-12 20-12 14 0 26 11 26 26 0 20-16 38-46 60z"/></svg><span id="lkn"></span></button>
 <button id="ib" type="button" aria-label="Über diese Webseite" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 10.6v6.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="12" cy="7.4" r="1.15" fill="currentColor"/></svg></button>
-<div id="about" role="dialog" aria-modal="true" aria-label="Über diese Webseite" aria-hidden="true"><canvas id="abst"></canvas><canvas id="abtw"></canvas><button id="abx" type="button" aria-label="Schliessen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="abt"><p>Diese Webseite wurde mit so viel KI wie nötig und mit so wenig KI wie möglich erstellt.</p><p>Sie ist nicht perfekt und entwickelt sich<br>ständig weiter, so wie das Leben.</p><p>Teile sie mit einer Person,<br>die dir viel bedeutet.</p><svg class="abh" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21.2l-1.45-1.32C5.4 15.2 2 12.12 2 8.35 2 5.27 4.42 2.85 7.5 2.85c1.74 0 3.41.81 4.5 2.09 1.09-1.28 2.76-2.09 4.5-2.09 3.08 0 5.5 2.42 5.5 5.5 0 3.77-3.4 6.85-8.55 11.54L12 21.2z" fill="#fff"/></svg></div><div class="abf"><a href="mailto:kontakt@loveandevolve.ch">kontakt@loveandevolve.ch</a><span>In Liebe, für N</span></div></div>
+<div id="about" role="dialog" aria-modal="true" aria-label="Über diese Webseite" aria-hidden="true"><canvas id="abst"></canvas><canvas id="abtw"></canvas><button id="abx" type="button" aria-label="Schliessen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="abt"><p>Diese Webseite wurde mit so viel KI wie nötig und mit so wenig KI wie möglich erstellt.</p><p>Sie ist nicht perfekt und entwickelt sich<br>ständig weiter, so wie das Leben.</p><p>Teile sie mit einer Person,<br>die dir viel bedeutet.</p><svg class="abh" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21.2l-1.45-1.32C5.4 15.2 2 12.12 2 8.35 2 5.27 4.42 2.85 7.5 2.85c1.74 0 3.41.81 4.5 2.09 1.09-1.28 2.76-2.09 4.5-2.09 3.08 0 5.5 2.42 5.5 5.5 0 3.77-3.4 6.85-8.55 11.54L12 21.2z" fill="#fff"/></svg></div><div class="abf"><a href="mailto:kontakt@loveandevolve.ch" id="kfo">Schreib mir eine Nachricht</a><span>In Liebe, für N</span></div>
+<form id="kform" novalidate><div class="kc">
+  <label><span>Deine Nachricht</span><textarea id="kmsg" rows="5" maxlength="4000" required></textarea></label>
+  <label><span>Name <i>(freiwillig)</i></span><input id="kname" maxlength="120" autocomplete="name"></label>
+  <label><span>E-Mail <i>(falls du eine Antwort möchtest)</i></span><input id="kmail" type="email" maxlength="200" autocomplete="email"></label>
+  <div class="kb"><button type="button" id="kx">Abbrechen</button><button type="submit" id="ks">Senden</button></div>
+  <p id="kst" aria-live="polite"></p></div></form></div>
 
 <div id="info" hidden>
   <h2 id="title"></h2>
@@ -576,8 +592,7 @@ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest
   if(a.classList.contains('tb'))return tr('tabelle-download');
   if(a.classList.contains('hpl'))return tr('playlist-spotify-start');
   if(a.closest('#outro')&&a.classList.contains('pl'))return tr('playlist-spotify-ende');
-  if(a.closest('#sres'))return tr('suche-treffer');
-  if(a.closest('.abf')&&a.href&&a.href.startsWith('mailto'))return tr('kontakt-mail');},true);
+  if(a.closest('#sres'))return tr('suche-treffer');},true);
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&!hidSent&&maxShown>=0){hidSent=true;const c=S[maxShown][2];tr('weitester-song · '+(maxShown===N-1?'ganz am Ende':c+' '+(CH[c]?CH[c].n:'')),'Song '+(maxShown+1)+'/'+N+': '+songT(maxShown))}});
 /* share + deep link */
 {const SH=$('sh');let tt=0;
@@ -616,7 +631,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&!hidSent&&
   const by=d=>{if(!g)return;St=Math.max(0,Math.min(g.U,St+d/g.px));kick()};
   let ty=null;AB.addEventListener('wheel',e=>by(e.deltaMode===1?e.deltaY*16:e.deltaY),{passive:true});
   AB.addEventListener('touchstart',e=>{ty=e.touches[0].clientY},{passive:true});AB.addEventListener('touchmove',e=>{if(ty==null)return;const y=e.touches[0].clientY;by((ty-y)*1.2);ty=y},{passive:true});AB.addEventListener('touchend',()=>{ty=null},{passive:true});
-  addEventListener('keydown',e=>{if(!AB.classList.contains('on'))return;if(e.key==='ArrowDown'||e.key==='PageDown'||e.key===' ')by(120);if(e.key==='ArrowUp'||e.key==='PageUp')by(-120)});
+  addEventListener('keydown',e=>{if(!AB.classList.contains('on')||$('kform').classList.contains('on'))return;if(e.key==='ArrowDown'||e.key==='PageDown'||e.key===' ')by(120);if(e.key==='ArrowUp'||e.key==='PageUp')by(-120)});
   addEventListener('resize',()=>{if(AB.classList.contains('on')){geo();draw()}});
   return{reset(){S=St=0;hT=0;geo();draw()}}})();
  const open=()=>{last=document.activeElement;SPI.reset();AB.style.setProperty('--ab0',(getComputedStyle($('ibg')).getPropertyValue('--split')||'50%').trim());stars($('abst'),0,0,[]);AB.classList.add('on');tw();AB.setAttribute('aria-hidden','false');};
@@ -625,7 +640,17 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&!hidSent&&
  $('abx').addEventListener('click',e=>{e.stopPropagation();close()});
  AB.addEventListener('click',e=>{const h=e.target.closest&&e.target.closest('#aspi .hz');if(h&&+h.style.opacity>.5)close()});
  ['click','touchstart','touchmove','touchend','wheel','pointerdown'].forEach(ev=>AB.addEventListener(ev,e=>{e.stopPropagation();if(ev==='touchmove'||ev==='wheel')e.preventDefault()},{passive:false}));
- addEventListener('keydown',e=>{if(!AB.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key!=='Tab'){e.stopPropagation()}},true);
+ /* contact form */
+ const KF=$('kform'),kOpen=()=>{KF.classList.add('on');$('kst').textContent='';setTimeout(()=>$('kmsg').focus(),60);tr('kontakt-formular-offen')},kClose=()=>KF.classList.remove('on');
+ $('kfo').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();kOpen()});
+ $('kx').addEventListener('click',e=>{e.stopPropagation();kClose()});
+ KF.addEventListener('submit',async e=>{e.preventDefault();const msg=$('kmsg').value.trim();if(msg.length<2){$('kst').textContent='Bitte schreib zuerst eine Nachricht.';return}
+   $('ks').disabled=true;$('kst').textContent='Sende …';
+   try{const K='sb_publishable_kgnUanlv_OscHtmb9dXDFA_on1zHOiR';const r=await fetch('https://ojqtseelgwqzxmunyeox.supabase.co/rest/v1/rpc/send_msg',{method:'POST',headers:{apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json'},body:JSON.stringify({p_site:SITE_,p_vid:VID,p_name:$('kname').value,p_email:$('kmail').value,p_body:msg})});
+     const ok=r.ok&&(await r.json())===true;
+     if(ok){$('kst').textContent='Danke! Deine Nachricht ist angekommen.';tr('kontakt-nachricht');$('kmsg').value='';setTimeout(kClose,2200)}else $('kst').textContent='Das hat leider nicht geklappt. Versuch es später nochmals.'}
+   catch(_){$('kst').textContent='Keine Verbindung. Versuch es später nochmals.'}$('ks').disabled=false});
+ addEventListener('keydown',e=>{if(!AB.classList.contains('on'))return;if(e.key==='Escape'){if(KF.classList.contains('on'))kClose();else close()}if(e.key!=='Tab'){e.stopPropagation()}},true);
 }
 function setCov(o,si){const sp=S[si][4];if(!sp)return;o.si=si;o.e.dataset.si=si;o.e.title=S[si][0]+' – '+S[si][1];o.e.style.backgroundImage=`url(s${sp[0]}.webp)`;o.e.style.backgroundPosition=`${sp[1]*10}% ${sp[2]*10}%`}
 function heartBeat(){if(!MO||rm)return;const inn=MO.it.filter(o=>o.inn);if(!inn.length)return;let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const o of inn){x0=Math.min(x0,o.x);y0=Math.min(y0,o.y);x1=Math.max(x1,o.x+o.s);y1=Math.max(y1,o.y+o.s)}

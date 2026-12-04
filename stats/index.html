@@ -65,6 +65,7 @@ h3{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)
 .upl{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.upl input{font-size:14px;max-width:100%}
 .upl button{height:40px;border:0;background:#1d1208;color:#fff;padding:0 16px;font-weight:600;cursor:pointer}.upl button:disabled{opacity:.4}
 pre.note{white-space:pre-wrap;font-family:inherit;margin:4px 0 0}
+.msg{border-bottom:1px solid var(--line);padding:12px 0}.msg.new{border-left:3px solid var(--red);padding-left:10px}.msg .h{font-size:12.5px;color:var(--mut)}.msg .b{white-space:pre-wrap;margin:6px 0;font-size:15px;color:var(--ink)}.msg .a{display:flex;gap:14px;font-size:13px}.msg .a button,.msg .a a{background:none;border:0;padding:0;color:var(--mut);text-decoration:underline;cursor:pointer;font:inherit}
 #foot{color:var(--mut);font-size:12px;margin-top:26px}
 </style>
 </head>
@@ -89,6 +90,7 @@ pre.note{white-space:pre-wrap;font-family:inherit;margin:4px 0 0}
   <div class="tiles" id="tiles"></div>
   <p class="note" id="ownnote"></p>
 
+  <details id="msgd"><summary>Nachrichten <em id="msgc"></em></summary><div class="in"><div id="msgl" class="note">Lade …</div></div></details>
   <details open><summary>Wie weit die Leute kommen <em id="farsum"></em></summary><div class="in"><div class="bars" id="far"></div><p class="note">Personen, die mindestens bis zu diesem Kapitel kamen.</p></div></details>
   <details open><summary>Klicks <em>Anzahl · Personen</em></summary><div class="in"><div class="bars" id="clicks"></div></div></details>
   <details><summary>Songs <em>geteilt und angeklickt</em></summary><div class="in"><div class="wrap"><table id="songs"></table></div><p class="note" id="songnote"></p></div></details>
@@ -205,6 +207,12 @@ $('csvb').addEventListener('click',async()=>{const f=$('csvf').files[0];if(!f){$
     if(d.ok){$('csvmsg').textContent='Hochgeladen ('+d.n+' Songs). Die Webseite wird jetzt aktualisiert, das dauert 1–2 Minuten.';let k=0;const iv=setInterval(async()=>{const run=await lastSync();if(++k>40||(run&&run.status==='completed'&&new Date(run.created_at)>new Date(d.at)-60000)){clearInterval(iv);if(run&&run.conclusion==='success')$('csvmsg').textContent='Fertig. loveandevolve.ch ist aktualisiert, loveandevolve.space folgt innert 30 Minuten.'}},6000)}
     else $('csvmsg').textContent=d.error==='notoken'?'Der GitHub-Schlüssel fehlt noch.':d.error==='csv'?'Das sieht nicht nach dem ganzen Playlist-Export aus ('+(d.n||0)+' Songs erkannt).':'Fehler beim Hochladen'+(d.status?' ('+d.status+')':'')+'.'}
   catch(e){$('csvmsg').textContent='Keine Verbindung.'}$('csvb').disabled=false});
+async function msgs(op,id){try{const r=await fetch(FN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pw:PW,action:'msgs',op,id})});const d=await r.json();const L=d.msgs||[];const nu=L.filter(m=>!m.seen).length;
+  $('msgc').innerHTML=L.length?(nu?`<span style="color:#b3245f;font-weight:700">${nu} neu</span> · `:'')+L.length+' insgesamt':'noch keine';
+  if(nu&&!$('msgd').dataset.auto){$('msgd').open=true;$('msgd').dataset.auto=1}
+  $('msgl').innerHTML=L.length?L.map(m=>`<div class="msg${m.seen?'':' new'}"><div class="h">${new Date(m.ts).toLocaleString('de-CH',{dateStyle:'short',timeStyle:'short'})} · ${esc(m.name||'ohne Namen')}${m.email?' · '+esc(m.email):''} · ${m.site==='en'?'.space':'.ch'}</div><div class="b">${esc(m.body)}</div><div class="a">${m.email?`<a href="mailto:${esc(m.email)}?subject=${encodeURIComponent('Deine Nachricht an LOVE & EVOLVE')}">Antworten</a>`:''}<button data-op="${m.seen?'unseen':'seen'}" data-id="${m.id}">${m.seen?'Als ungelesen markieren':'Als gelesen markieren'}</button><button data-op="delete" data-id="${m.id}">Löschen</button></div></div>`).join(''):'<p class="empty">Noch keine Nachrichten.</p>'}catch(e){$('msgl').textContent='Nachrichten nicht abrufbar.'}}
+$('msgl').addEventListener('click',e=>{const b=e.target.closest('button[data-op]');if(!b)return;if(b.dataset.op==='delete'&&!confirm('Nachricht löschen?'))return;msgs(b.dataset.op,+b.dataset.id)});
+const _render=render;render=function(){_render();if(!render._m){render._m=1;msgs('list')}};
 if(PW){$('pw').value=PW;load()}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&DATA)load()});
 </script>
