@@ -61,6 +61,10 @@ h3{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)
 .empty{color:var(--mut);font-size:14px}
 .leg{display:flex;gap:16px;font-size:12.5px;color:var(--mut);margin-top:8px}
 .leg i{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px}
+.steps{margin:0 0 14px;padding-left:20px;font-size:14px}.steps li{margin:4px 0}.steps a{color:inherit}
+.upl{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.upl input{font-size:14px;max-width:100%}
+.upl button{height:40px;border:0;background:#1d1208;color:#fff;padding:0 16px;font-weight:600;cursor:pointer}.upl button:disabled{opacity:.4}
+pre.note{white-space:pre-wrap;font-family:inherit;margin:4px 0 0}
 #foot{color:var(--mut);font-size:12px;margin-top:26px}
 </style>
 </head>
@@ -94,6 +98,12 @@ h3{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)
     <div><h3>Länder</h3><div class="bars" id="locs"></div></div>
     <div><h3>Geräte</h3><div class="bars" id="sizes"></div></div>
     <div><h3>Systeme</h3><div class="bars" id="sys"></div></div>
+  </div></details>
+  <details id="upd-pl"><summary>Playlist aktualisieren <em>neue Songs von Spotify</em></summary><div class="in">
+    <ol class="steps"><li>In Spotify neue Songs an der passenden Stelle in die LOVE &amp; EVOLVE-Playlist ziehen.</li><li>Auf <a href="https://exportify.net" target="_blank" rel="noopener">exportify.net</a> anmelden und bei LOVE &amp; EVOLVE auf «Export» tippen.</li><li>Die heruntergeladene CSV-Datei hier auswählen und hochladen.</li></ol>
+    <div class="upl"><input type="file" id="csvf" accept=".csv,text/csv"><button id="csvb" type="button">Hochladen</button></div>
+    <p id="csvmsg" class="note"></p>
+    <h3>Letzter Abgleich</h3><pre id="lastsync" class="note">–</pre>
   </div></details>
   <p id="foot"></p>
 </div>
@@ -165,6 +175,18 @@ function render(){
   $('upd').textContent='Stand '+new Date(DATA.at).toLocaleTimeString('de-CH',{hour:'2-digit',minute:'2-digit'});
   $('foot').textContent='GoatCounter zählt seit 1.12.2026 insgesamt '+fmt(gcAll)+' Besuche. Ohne Cookies, keine IP-Adressen gespeichert. Werbeblocker können einzelne Besuche verbergen.';
 }
+async function lastSync(){try{
+  const rr=await fetch('https://api.github.com/repos/nicoheer/loveandevolve/actions/workflows/playlist.yml/runs?per_page=1');const j=await rr.json();const run=j.workflow_runs&&j.workflow_runs[0];
+  let t='';if(run){const st={queued:'wartet',in_progress:'läuft gerade …',completed:''}[run.status];t=(st||(run.conclusion==='success'?'erfolgreich':'mit Fehler'))+' · '+new Date(run.created_at).toLocaleString('de-CH',{dateStyle:'short',timeStyle:'short'})}
+  const f=await fetch('https://api.github.com/repos/nicoheer/loveandevolve/contents/tools/last_sync.txt',{headers:{Accept:'application/vnd.github.raw'}});const s=f.ok?await f.text():'';
+  $('lastsync').textContent=(t?'Status: '+t+'\n':'')+(s||'Noch kein Abgleich.');return run}catch(e){}}
+$('upd-pl').addEventListener('toggle',e=>{if(e.target.open)lastSync()});
+$('csvb').addEventListener('click',async()=>{const f=$('csvf').files[0];if(!f){$('csvmsg').textContent='Bitte zuerst die CSV-Datei auswählen.';return}
+  $('csvb').disabled=true;$('csvmsg').textContent='Lade hoch …';
+  try{const csv=await f.text();const r=await fetch(FN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pw:PW,action:'upload',csv})});const d=await r.json();
+    if(d.ok){$('csvmsg').textContent='Hochgeladen ('+d.n+' Songs). Die Webseite wird jetzt aktualisiert, das dauert 1–2 Minuten.';let k=0;const iv=setInterval(async()=>{const run=await lastSync();if(++k>40||(run&&run.status==='completed'&&new Date(run.created_at)>new Date(d.at)-60000)){clearInterval(iv);if(run&&run.conclusion==='success')$('csvmsg').textContent='Fertig. loveandevolve.ch ist aktualisiert, loveandevolve.space folgt innert 30 Minuten.'}},6000)}
+    else $('csvmsg').textContent=d.error==='notoken'?'Der GitHub-Schlüssel fehlt noch.':d.error==='csv'?'Das sieht nicht nach dem ganzen Playlist-Export aus ('+(d.n||0)+' Songs erkannt).':'Fehler beim Hochladen'+(d.status?' ('+d.status+')':'')+'.'}
+  catch(e){$('csvmsg').textContent='Keine Verbindung.'}$('csvb').disabled=false});
 if(PW){$('pw').value=PW;load()}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&DATA)load()});
 </script>
