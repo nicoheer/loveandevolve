@@ -693,7 +693,7 @@ const THC=[
  'https://p.scdn.co/mp3-preview/f4dc0eed34079ebc130dbd81826c88006978f30e?cid=9950ac751e34487dbbe027c4fd7f8e99',
  'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/1b/6f/7a/1b6f7a92-b8fc-ac89-8be3-bd4dd714b598/mzaf_3366013003831003351.plus.aac.p.m4a',
  'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e4/1b/b5/e41bb597-24a8-bb62-5d64-6812483ebecd/mzaf_9949663968618319947.plus.aac.p.m4a'];
-const THK=Math.max(0,Math.min(THC.length-1,(+(new URLSearchParams(location.search).get('klang'))||1)-1)),THXF=5,THV=.85;
+const THK=Math.max(0,Math.min(THC.length-1,(+(new URLSearchParams(location.search).get('klang'))||4)-1)),THXF=9,THV=.85;
 let TC=null,TG=null,TB=null,thLoading=null,thFail=false,thW=false,thOn=false,thNext=0,thIv=0,thSrc=[];
 function thCurve(up){const n=64,a=new Float32Array(n);for(let i=0;i<n;i++){const x=i/(n-1);a[i]=up?Math.sin(x*Math.PI/2):Math.cos(x*Math.PI/2)}return a}
 const THUP=thCurve(1),THDN=thCurve(0);
