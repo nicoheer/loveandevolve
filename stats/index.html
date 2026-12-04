@@ -71,7 +71,11 @@ td small{display:block;color:var(--mut)}
     <div class="seg" id="site"><button data-s="all" class="on">Beide</button><button data-s="de">.ch</button><button data-s="en">.space</button></div>
   </div>
 
-  <section class="card"><h2>Insgesamt seit Start</h2><div id="allt"></div></section>
+  <section class="card"><h2>Personen &amp; Aufrufe · insgesamt</h2><div id="ownall"></div><p class="empty" id="ownnote"></p></section>
+  <section class="card"><h2>Personen &amp; Aufrufe · im Zeitraum</h2><div id="ownper"></div></section>
+  <section class="card"><h2>Wie weit Personen kamen</h2><p class="empty" style="margin-top:-6px">Anzahl Personen, die mindestens bis zu diesem Kapitel kamen (im Zeitraum).</p><div class="bars" id="ownfar"></div></section>
+  <section class="card"><h2>Klicks: Anzahl und Personen</h2><div class="wrap"><table id="ownev"></table></div></section>
+  <section class="card"><h2>Besuche seit Start (GoatCounter)</h2><div id="allt"></div></section>
   <section class="card"><h2>Überblick im Zeitraum</h2><div class="kpis" id="kpis"></div></section>
   <section class="card"><h2>Besucher pro Tag</h2><div id="daily"></div><div class="leg"><span><i style="background:#1d1208"></i>.ch (deutsch)</span><span><i style="background:#b3245f"></i>.space (englisch)</span></div></section>
   <section class="card"><h2>Wie weit die Reise ging</h2><p class="empty" style="margin-top:-6px">Weitestes Kapitel pro Besuch, gezählt beim Verlassen der Seite.</p><div class="bars" id="far"></div></section>
@@ -117,6 +121,16 @@ function events(){const m=new Map();for(const s of sites())for(const h of DATA[s
 function bars(el,rows,colors){const max=Math.max(1,...rows.map(r=>r[1]));$(el).innerHTML=rows.length?rows.map((r,i)=>`<div class="r"><div class="l" title="${esc(r[0])}">${esc(r[0])}</div><div class="t"><i style="width:${(r[1]/max*100).toFixed(1)}%;${colors&&colors[i]?'background:'+colors[i]:''}"></i></div><div class="n">${fmt(r[1])}</div></div>`).join(''):'<p class="empty">Noch keine Daten.</p>'}
 
 function render(){
+  if(DATA.own){const O=DATA.own[SITE]||DATA.own.all;
+    const kp=a=>`<div class="kpis">${a.map(k=>`<div class="kpi"><b>${fmt(k[1]||0)}</b><span>${k[0]}</span></div>`).join('')}</div>`;
+    $('ownall').innerHTML=kp([['Verschiedene Personen',O.all_people],['Aufrufe gesamt',O.all_views],['Klicks gesamt',O.all_events],['Kamen an mehreren Tagen',O.ret]]);
+    $('ownnote').textContent=O.since?'Eigene Zählung seit '+new Date(O.since).toLocaleString('de-CH',{dateStyle:'short',timeStyle:'short'})+'. «Person» heisst: ein Browser auf einem Gerät. Wer Handy und Computer nutzt oder den Verlauf löscht, zählt doppelt.':'Eigene Zählung läuft ab jetzt.';
+    $('ownper').innerHTML=kp([['Personen',O.people],['Aufrufe',O.views],['Klicks',O.clicks]]);
+    const fc=new Array(9).fill(0);for(const f of O.far)fc[f.ch]=(fc[f.ch]||0)+f.p;const cum=fc.map((_,i)=>fc.slice(i).reduce((a,b)=>a+b,0));
+    bars('ownfar',CH.map((c,i)=>[(i<8?i+' · ':'')+c[0],cum[i]]),CH.map(c=>c[1]));
+    const NM={'start':'Reise gestartet','herz':'Herz geklickt','teilen':'Song geteilt','geteilter-link-geoeffnet':'Geteilten Link geöffnet','spotify':'Spotify-Knopf','youtube':'YouTube-Knopf','mehr-dienste':'Weitere Dienste','kennwort-richtig':'Kennwort richtig','kennwort-falsch':'Kennwort falsch','ende-erreicht':'Ende erreicht','rueckreise':'Rückreise','auto-weiter-zum-ende':'Automatisch weiter zum Ende','info-oeffnen':'Info geöffnet','info-zu-ende-gelesen':'Info zu Ende gelesen','playlist-spotify-start':'Playlist auf Spotify (Start)','playlist-spotify-ende':'Playlist auf Spotify (Ende)','tabelle-download':'Tabelle heruntergeladen','ton-umschalten':'Ton an/aus','suche-oeffnen':'Suche geöffnet','suche-treffer':'Suchtreffer gewählt','zurueck-zum-anfang':'Zurück zum Anfang','kontakt-mail':'Kontakt-Mail'};
+    $('ownev').innerHTML=O.evs.length?'<tr><th>Klick</th><th class="n">Anzahl</th><th class="n">Personen</th></tr>'+O.evs.map(e=>`<tr><td>${esc(NM[e.ev]||e.ev)}</td><td class="n">${fmt(e.n)}</td><td class="n">${fmt(e.p)}</td></tr>`).join(''):'<tr><td class="empty">Noch keine Klicks seit Start der eigenen Zählung.</td></tr>';
+  }
   if(DATA.all){const A=DATA.all,tot=sites().reduce((a,s)=>a+(A[s]?A[s].total:0),0);
     $('allt').innerHTML=`<div class="kpis"><div class="kpi big" style="grid-column:1/-1"><b>${fmt(tot)}</b><span>Besuche seit dem 1.12.2026${SITE==='all'?` · ${fmt(A.de.total)} auf .ch, ${fmt(A.en.total)} auf .space`:''}</span></div></div>`}
   const ev=events(),g=k=>ev.get(k)||0;

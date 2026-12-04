@@ -344,7 +344,7 @@ function setChap(c){
   clearTimeout(inkT);ink();
 }
 function show(i){
-  shown=i;if(i>maxShown)maxShown=i;const[t,a,,id]=S[i];
+  shown=i;if(i>maxShown)maxShown=i;if(S[i][2]>maxCh&&!rew){maxCh=S[i][2];lg('kapitel',CH[maxCh]?CH[maxCh].n:null,maxCh)}const[t,a,,id]=S[i];
   $('title').textContent=t;$('artist').textContent=a;
   $('sp').href='https://open.spotify.com/track/'+id+'?context=spotify%3Aplaylist%3A7fJrkrHydYElS9Hrx1jFRn';$('sl').href='https://song.link/s/'+id;$('sh').href='https://loveandevolve.ch/?song='+id;$('sh').dataset.t=t+' – '+a;$('ym').href=S[i][7]?'https://www.youtube.com/watch?v='+S[i][7]:'https://www.youtube.com/results?search_query='+encodeURIComponent(a.split(',')[0]+' '+t);
   tiles.forEach((e,j)=>e.classList.toggle('on',j===i));$('cnt').textContent=(i+1)+' / '+N;rg.setAttribute('aria-valuetext',(i+1)+' von '+N+': '+t+' – '+a);if(!drag)rg.value=i;{const v=Math.round(255*i/(N-1));document.documentElement.style.setProperty('--thumb',`rgb(${v},${v},${v})`)}
@@ -561,7 +561,12 @@ function pulseFrom(el,P,cid,col){P=P||PG;if(!P||rm)return;const r=el.getBounding
     c.globalAlpha=1;if(L.q.length)L.raf=requestAnimationFrame(f);else{L.raf=0;c.clearRect(0,0,P.w,P.h)}})(performance.now())}
 function syncBC(){const io=lastIO,bc=io>.02?'#000000':((lastQ>.05)?'#ffffff':curBg),tc=io>.02?'#ffffff':bc;if(bc+tc!==lastBC){lastBC=bc+tc;document.documentElement.style.backgroundColor=bc;const m=document.querySelector('meta[name=theme-color]');if(m)m.content=tc}}
 /* tracking (GoatCounter, nur auf loveandevolve.ch/.space) */
-function tr(path,title){try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path,title:title||path,event:true})}catch(_){}}
+const LIVE=/(^|\.)loveandevolve\.(ch|space)$/.test(location.hostname),SITE_=/\.space$/.test(location.hostname)?'en':'de';
+let VID='';try{VID=localStorage.getItem('le_vid')||'';if(!VID){VID=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));localStorage.setItem('le_vid',VID)}}catch(_){VID='s'+Date.now().toString(36)+Math.random().toString(36).slice(2,10)}
+function lg(ev,info,ch){if(!LIVE)return;try{const K='sb_publishable_kgnUanlv_OscHtmb9dXDFA_on1zHOiR';fetch('https://ojqtseelgwqzxmunyeox.supabase.co/rest/v1/rpc/log_ev',{method:'POST',keepalive:true,headers:{apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json'},body:JSON.stringify({p_site:SITE_,p_vid:VID,p_ev:ev,p_info:info||null,p_ch:ch==null?null:ch})}).catch(()=>{})}catch(_){}}
+function tr(path,title){try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path,title:title||path,event:true})}catch(_){}
+  if(path.startsWith('weitester-song'))return;const i=path.indexOf(' · ');lg(i<0?path:path.slice(0,i),i<0?null:path.slice(i+3),path==='ende-erreicht'?8:null)}
+let maxCh=-1;lg('aufruf',/[?&]song=/.test(location.search)?'geteilter-link':(document.referrer?document.referrer.split('/')[2]:null));
 const songT=i=>i>=0&&S[i]?S[i][0]+' – '+S[i][1]:'';
 let maxShown=-1,hidSent=false;
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a,button,[role=button]');if(!a)return;const s=songT(shown);
