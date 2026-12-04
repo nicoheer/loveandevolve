@@ -687,18 +687,30 @@ var AU=new Audio();AU.preload='none';var AUA=AU,AUB=new Audio();AUB.preload='non
 function xfKill(){clearInterval(xfI);xfI=0;if(OLD){try{OLD.pause()}catch(e){}OLD=null}}
 var sndOn=true,sndOk=false,sndI=-1,sndT=0,fadeR=0,unl=false;try{if(localStorage.getItem('lesnd')==='0')sndOn=false}catch(e){}
 function fadeTo(v,ms,done){cancelAnimationFrame(fadeR);const v0=AU.volume,t0=performance.now();(function f(){const k=Math.min(1,(performance.now()-t0)/ms);try{const e=k*k*(3-2*k);AU.volume=v0+(v-v0)*e}catch(e){}if(k<1)fadeR=requestAnimationFrame(f);else if(done)done()})()}
-/* Startseite: «Starlight» (Muse) in Endlosschleife */
-const THH='f4dc0eed34079ebc130dbd81826c88006978f30e';let TH=null,thFail=false,thPend=false,thR=0,thW=false;
-function thFade(v,ms,done){cancelAnimationFrame(thR);if(!VOLOK){if(done)done();return}const v0=TH.volume,t0=performance.now();(function f(){const k=Math.min(1,(performance.now()-t0)/ms);try{const e=k*k*(3-2*k);TH.volume=v0+(v-v0)*e}catch(e){}if(k<1)thR=requestAnimationFrame(f);else if(done)done()})()}
-function thTick(){const want=sndOn&&!rew&&!gOpen&&vy<intro*.5&&lastQ<=0;
-  if(want===thW&&!(want&&TH&&TH.paused&&!thPend&&!thFail))return;thW=want;
-  if(want){if(!TH){TH=new Audio();TH.loop=true;TH.preload='auto';TH.src=prevURL0(THH)}
-    if(TH.paused&&!thPend&&!thFail){thPend=true;try{TH.volume=VOLOK?0:1}catch(e){}TH.muted=false;const pr=TH.play();
-      if(pr)pr.then(()=>{thPend=false;unl=true;try{if('mediaSession'in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:'Starlight',artist:'Muse',album:'LOVE & EVOLVE'})}catch(e){}thFade(.85,2200)}).catch(()=>{thPend=false;thFail=true});else thPend=false}
-    else if(!TH.paused)thFade(.85,1200)}
-  else if(TH&&!TH.paused)thFade(0,900,()=>{if(!thW)TH.pause()})}
-function prevURL0(h){return 'https://p.scdn.co/mp3-preview/'+h+'?cid=9950ac751e34487dbbe027c4fd7f8e99'}
-['pointerup','touchend','click','keydown'].forEach(ev=>document.addEventListener(ev,()=>{if(thFail){thFail=false;thW=false;thTick()}},true));
+/* Startseite: «Starlight» (Muse) in Endlosschleife – Web Audio mit weicher Überblendung am Loop-Punkt */
+const THC=[
+ 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/00/2c/2a/002c2a41-d59f-92a6-740a-35641b4e1e48/mzaf_9814325723002930170.plus.aac.p.m4a',
+ 'https://p.scdn.co/mp3-preview/f4dc0eed34079ebc130dbd81826c88006978f30e?cid=9950ac751e34487dbbe027c4fd7f8e99',
+ 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/1b/6f/7a/1b6f7a92-b8fc-ac89-8be3-bd4dd714b598/mzaf_3366013003831003351.plus.aac.p.m4a',
+ 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e4/1b/b5/e41bb597-24a8-bb62-5d64-6812483ebecd/mzaf_9949663968618319947.plus.aac.p.m4a'];
+const THK=Math.max(0,Math.min(THC.length-1,(+(new URLSearchParams(location.search).get('klang'))||1)-1)),THXF=5,THV=.85;
+let TC=null,TG=null,TB=null,thLoading=null,thFail=false,thW=false,thOn=false,thNext=0,thIv=0,thSrc=[];
+function thCurve(up){const n=64,a=new Float32Array(n);for(let i=0;i<n;i++){const x=i/(n-1);a[i]=up?Math.sin(x*Math.PI/2):Math.cos(x*Math.PI/2)}return a}
+const THUP=thCurve(1),THDN=thCurve(0);
+function thLoad(){if(TB)return Promise.resolve(TB);if(!thLoading)thLoading=fetch(THC[THK]).then(r=>r.arrayBuffer()).then(b=>new Promise((res,rej)=>TC.decodeAudioData(b,res,rej))).then(b=>TB=b).catch(e=>{thLoading=null;throw e});return thLoading}
+function thSeg(t0){const a=.25,e=TB.duration-.25,d=e-a,s=TC.createBufferSource(),g=TC.createGain();s.buffer=TB;s.connect(g);g.connect(TG);
+  g.gain.setValueAtTime(0,t0);g.gain.setValueCurveAtTime(THUP,t0,THXF);g.gain.setValueCurveAtTime(THDN,t0+d-THXF,THXF);s.start(t0,a,d);s.stop(t0+d+.05);
+  thSrc.push(s);s.onended=()=>{thSrc=thSrc.filter(x=>x!==s)};return t0+d-THXF}
+function thSched(){if(!thOn||!TB)return;while(thNext<TC.currentTime+THXF+3)thNext=thSeg(Math.max(thNext,TC.currentTime+.05))}
+function thStart(){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}if(!TC){const A=window.AudioContext||window.webkitAudioContext;if(!A){thFail=true;return}TC=new A();TG=TC.createGain();TG.gain.value=0;TG.connect(TC.destination)}
+  const go=()=>thLoad().then(()=>{if(!thW)return;thOn=true;const t=TC.currentTime;TG.gain.cancelScheduledValues(t);TG.gain.setValueAtTime(TG.gain.value,t);TG.gain.linearRampToValueAtTime(THV,t+2.2);
+    if(!thSrc.length)thNext=t+.05;thSched();clearInterval(thIv);thIv=setInterval(thSched,500);
+    try{if('mediaSession'in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:'Starlight',artist:'Muse',album:'LOVE & EVOLVE'})}catch(e){}}).catch(()=>{thFail=true});
+  if(TC.state!=='running'){const p=TC.resume();Promise.race([p,new Promise(r=>setTimeout(r,300))]).then(()=>{if(TC.state==='running')go();else thFail=true})}else go()}
+function thStop(){if(!TC||!thOn)return;thOn=false;clearInterval(thIv);const t=TC.currentTime;TG.gain.cancelScheduledValues(t);TG.gain.setValueAtTime(TG.gain.value,t);TG.gain.linearRampToValueAtTime(0,t+.9);
+  setTimeout(()=>{if(thOn)return;thSrc.forEach(s=>{try{s.stop()}catch(e){}});thSrc=[];thNext=0;TC.suspend().catch(()=>{})},1000)}
+function thTick(){const want=sndOn&&!rew&&!gOpen&&vy<intro*.5&&lastQ<=0;if(want===thW)return;thW=want;if(want){if(!thFail)thStart()}else thStop()}
+['pointerup','touchend','click','keydown'].forEach(ev=>document.addEventListener(ev,()=>{if(thW&&!thOn){thFail=false;thStart()}},true));
 function sndStop(){if(!AU)return;xfKill();clearTimeout(sndT);if(!AU.paused)fadeTo(0,450,()=>AU.pause())}
 function sndPlay(i){const h=S[i][6];if(!sndOn||!sndOk)return;xfKill();if(!h){if(unl){sndI=i;clearTimeout(sndT);sndT=setTimeout(()=>{if(shown===i)sndNext()},4000)}return}sndI=i;AU.src='https://p.scdn.co/mp3-preview/'+h+'?cid=9950ac751e34487dbbe027c4fd7f8e99';try{AU.volume=0}catch(e){}
   AU.muted=false;msMeta(i);const pr=AU.play();if(pr)pr.then(()=>{unl=true;fadeTo(1,1400)}).catch(()=>{})}
