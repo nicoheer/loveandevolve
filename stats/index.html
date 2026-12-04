@@ -65,7 +65,8 @@ h3{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)
 .upl{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.upl input{font-size:14px;max-width:100%}
 .upl button{height:40px;border:0;background:#1d1208;color:#fff;padding:0 16px;font-weight:600;cursor:pointer}.upl button:disabled{opacity:.4}
 pre.note{white-space:pre-wrap;font-family:inherit;margin:4px 0 0}
-.msg{border-bottom:1px solid var(--line);padding:12px 0}.msg.new{border-left:3px solid var(--red);padding-left:10px}.msg .h{font-size:12.5px;color:var(--mut)}.msg .b{white-space:pre-wrap;margin:6px 0;font-size:15px;color:var(--ink)}.msg .a{display:flex;gap:14px;font-size:13px}.msg .a button,.msg .a a{background:none;border:0;padding:0;color:var(--mut);text-decoration:underline;cursor:pointer;font:inherit}
+.msg{border-bottom:1px solid var(--line);padding:12px 0}.msg.new{border-left:3px solid var(--red);padding-left:10px}.msg .h{font-size:12.5px;color:var(--mut)}.msg .b{white-space:pre-wrap;margin:6px 0;font-size:15px;color:var(--ink)}.msg .a{display:flex;gap:14px;font-size:13px}.sg{display:flex;gap:12px;align-items:center}.sg img{width:46px;height:46px;flex:none;object-fit:cover;background:var(--line)}.sg .tx{flex:1;min-width:0}.msg.done{opacity:.55}
+.msg .a button,.msg .a a{background:none;border:0;padding:0;color:var(--mut);text-decoration:underline;cursor:pointer;font:inherit}
 #foot{color:var(--mut);font-size:12px;margin-top:26px}
 </style>
 </head>
@@ -90,6 +91,7 @@ pre.note{white-space:pre-wrap;font-family:inherit;margin:4px 0 0}
   <div class="tiles" id="tiles"></div>
   <p class="note" id="ownnote"></p>
 
+  <details id="sgd"><summary>Liedvorschläge <em id="sgc"></em></summary><div class="in"><p class="note" style="margin-top:0">Vorschläge von der Frage am Schluss der Reise. «In die Ergänzungs-Playlist» legt den Song dorthin, Gemini ordnet ihn dann beim nächsten Abgleich ein.</p><div id="sgl" class="note">Lade …</div></div></details>
   <details id="msgd"><summary>Nachrichten <em id="msgc"></em></summary><div class="in"><div id="msgl" class="note">Lade …</div></div></details>
   <details open><summary>Wie weit die Leute kommen <em id="farsum"></em></summary><div class="in"><div class="bars" id="far"></div><p class="note">Personen, die mindestens bis zu diesem Kapitel kamen.</p></div></details>
   <details open><summary>Klicks <em>Anzahl · Personen</em></summary><div class="in"><div class="bars" id="clicks"></div></div></details>
@@ -212,7 +214,13 @@ async function msgs(op,id){try{const r=await fetch(FN,{method:'POST',headers:{'C
   if(nu&&!$('msgd').dataset.auto){$('msgd').open=true;$('msgd').dataset.auto=1}
   $('msgl').innerHTML=L.length?L.map(m=>`<div class="msg${m.seen?'':' new'}"><div class="h">${new Date(m.ts).toLocaleString('de-CH',{dateStyle:'short',timeStyle:'short'})} · ${esc(m.name||'ohne Namen')}${m.email?' · '+esc(m.email):''} · ${m.site==='en'?'.space':'.ch'}</div><div class="b">${esc(m.body)}</div><div class="a">${m.email?`<a href="mailto:${esc(m.email)}?subject=${encodeURIComponent('Deine Nachricht an LOVE & EVOLVE')}">Antworten</a>`:''}<button data-op="${m.seen?'unseen':'seen'}" data-id="${m.id}">${m.seen?'Als ungelesen markieren':'Als gelesen markieren'}</button><button data-op="delete" data-id="${m.id}">Löschen</button></div></div>`).join(''):'<p class="empty">Noch keine Nachrichten.</p>'}catch(e){$('msgl').textContent='Nachrichten nicht abrufbar.'}}
 $('msgl').addEventListener('click',e=>{const b=e.target.closest('button[data-op]');if(!b)return;if(b.dataset.op==='delete'&&!confirm('Nachricht löschen?'))return;msgs(b.dataset.op,+b.dataset.id)});
-const _render=render;render=function(){_render();if(!render._m){render._m=1;msgs('list')}};
+
+async function sugg(op,id,tid){try{const body=op==='add'?{pw:PW,action:'sugg_add',id,tid}:{pw:PW,action:'sugg',op,id};const r=await fetch(PLF,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const d=await r.json();if(d.error){alert(d.error);return}const L=d.items||[];const nu=L.filter(m=>m.status==='neu').length;
+  $('sgc').innerHTML=L.length?(nu?`<span style="color:#b3245f;font-weight:700">${nu} neu</span> · `:'')+L.length+' insgesamt':'noch keine';
+  if(nu&&!$('sgd').dataset.auto){$('sgd').open=true;$('sgd').dataset.auto=1}
+  $('sgl').innerHTML=L.length?L.map(m=>`<div class="msg${m.status==='neu'?' new':' done'}"><div class="sg">${m.img?`<img src="${esc(m.img)}" alt="">`:''}<div class="tx"><div class="h">${new Date(m.ts).toLocaleString('de-CH',{dateStyle:'short',timeStyle:'short'})} · ${m.site==='en'?'.space':'.ch'}${m.status!=='neu'?' · '+esc(m.status):''}</div><div class="b" style="margin:2px 0">${m.tid?`<a href="https://open.spotify.com/track/${esc(m.tid)}" target="_blank" rel="noopener"><b>${esc(m.name||'')}</b> – ${esc(m.artist||'')}</a>`:esc(m.txt||'')}</div></div></div><div class="a">${m.tid&&m.status==='neu'?`<button data-op="add" data-id="${m.id}" data-tid="${esc(m.tid)}">In die Ergänzungs-Playlist</button>`:''}${!m.tid?`<a href="https://open.spotify.com/search/${encodeURIComponent(m.txt||'')}" target="_blank" rel="noopener">Auf Spotify suchen</a>`:''}<button data-op="delete" data-id="${m.id}">Löschen</button></div></div>`).join(''):'<p class="empty">Noch keine Vorschläge.</p>'}catch(e){$('sgl').textContent='Vorschläge nicht abrufbar.'}}
+$('sgl').addEventListener('click',e=>{const b=e.target.closest('button[data-op]');if(!b)return;if(b.dataset.op==='delete'&&!confirm('Vorschlag löschen?'))return;b.disabled=true;sugg(b.dataset.op,+b.dataset.id,b.dataset.tid)});
+const _render=render;render=function(){_render();if(!render._m){render._m=1;msgs('list');sugg('list')}};
 if(PW){$('pw').value=PW;load()}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&DATA)load()});
 </script>
