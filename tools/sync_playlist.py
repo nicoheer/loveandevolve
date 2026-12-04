@@ -116,6 +116,10 @@ def youtube_id(title, artist):
 
 
 def main():
+    if len(sys.argv) > 2 and sys.argv[1] == '--test':
+        for tid in sys.argv[2:]:
+            i = embed_track(tid); print(tid, i, 'oembed:', oembed_cover(tid), 'yt:', youtube_id(clean(i.get('name', '')), i.get('artist', '')))
+        return
     if len(sys.argv) < 2:
         sys.exit(__doc__)
     from PIL import Image

@@ -3,6 +3,11 @@ on:
   push:
     paths: ['import/*.csv']
   workflow_dispatch:
+    inputs:
+      test:
+        description: 'Nur testen (Spotify-Track-IDs, mit Leerzeichen getrennt)'
+        required: false
+        default: ''
 permissions:
   contents: write
 concurrency: playlist
@@ -15,7 +20,11 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install pillow numpy openpyxl
+      - name: Test
+        if: ${{ inputs.test != '' }}
+        run: python3 tools/sync_playlist.py --test ${{ inputs.test }}
       - name: Abgleich mit Spotify-Playlist
+        if: ${{ inputs.test == '' }}
         run: |
           f=$(find import -maxdepth 1 -name '*.csv' | head -1)
           if [ -z "$f" ]; then echo "Kein CSV im Ordner import/"; exit 0; fi
@@ -23,6 +32,7 @@ jobs:
           mkdir -p import/erledigt
           git mv "$f" "import/erledigt/$(date +%Y-%m-%d_%H%M)_$(basename "$f")"
       - name: Speichern
+        if: ${{ inputs.test == '' }}
         run: |
           git config user.name "LOVE & EVOLVE"
           git config user.email "nicoheer@users.noreply.github.com"
