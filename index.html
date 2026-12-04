@@ -204,6 +204,16 @@ body.wide #hint{display:none}
 #intro .sub{margin-left:0!important;margin-right:auto!important;text-align:left}
 #hint .hb{display:grid;grid-template-columns:1fr 1fr}
 #hint{width:max-content}
+#swp{display:flex;flex-direction:column;align-items:center;gap:9px;margin-top:10px;color:rgba(255,255,255,.62);font:500 12.5px/1 Inter,sans-serif;letter-spacing:.02em;pointer-events:none}
+#swp em{font-style:normal;white-space:nowrap}
+#swp .sw{position:relative;display:block;width:2px;height:36px;border-radius:1px;background:linear-gradient(rgba(255,255,255,.04),rgba(255,255,255,.28))}
+#swp .sw b{position:absolute;left:50%;top:0;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:#fff;box-shadow:0 0 10px 2px rgba(255,255,255,.45);animation:swu 2.2s cubic-bezier(.45,0,.25,1) infinite}
+@keyframes swu{0%{transform:translateY(30px) scale(.6);opacity:0}18%{transform:translateY(30px) scale(1);opacity:1}72%{opacity:.9}100%{transform:translateY(-2px) scale(.7);opacity:0}}
+#swp.ms .sw{width:17px;height:27px;border-radius:9px;background:none;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55)}
+#swp.ms .sw b{width:3px;height:6px;margin-left:-1.5px;top:5px;border-radius:2px;box-shadow:none;animation:swm 1.8s ease-in-out infinite}
+@keyframes swm{0%{transform:translateY(0);opacity:0}25%{opacity:1}80%{transform:translateY(9px);opacity:0}100%{transform:translateY(9px);opacity:0}}
+@media (prefers-reduced-motion:reduce){#swp .sw b{animation:none;opacity:.8}}
+
 #hint #go{align-self:center;width:calc(50% - 3px);white-space:nowrap}
 #intro .sub{top:0!important;margin-top:.8em!important}
 body.rw .t.on::before{display:none}
@@ -245,7 +255,7 @@ body.rw .t.on::before{display:none}
 <div id="gveil" aria-hidden="true"></div><div id="gate" role="dialog" aria-labelledby="gq" aria-hidden="true"><button id="gx" type="button" aria-label="Frage schliessen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><p id="gq">Was hat dich hierher gebracht?</p><form id="gform" autocomplete="off"><input id="ga" type="text" aria-label="Deine Antwort" placeholder="Deine Antwort" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="go"><button type="submit">OK</button></form><p id="gm" aria-live="polite"></p></div>
 <div id="outro"><h2>Willkommen zu&nbsp;Hause.</h2><div class="obt"><a class="pl" href="#" id="toTop"><span class="tx">Zurück zum Anfang</span></a><a class="pl" href="https://open.spotify.com/playlist/7fJrkrHydYElS9Hrx1jFRn" target="_blank" rel="noopener"><span class="tx">Playlist auf Spotify</span></a></div></div>
 <div id="wcov" aria-hidden="true"></div>
-<div id="hint"><div class="hb"><a class="hpl" href="https://open.spotify.com/playlist/7fJrkrHydYElS9Hrx1jFRn" target="_blank" rel="noopener">Playlist auf Spotify</a><a class="hpl tb" href="LOVE_EVOLVE_Tabelle_2026-12-02.xlsx" download="LOVE_EVOLVE_Tabelle_2026-12-02.xlsx">Als Tabelle</a></div><button id="go" type="button">Reise starten</button><span></span></div>
+<div id="hint"><div class="hb"><a class="hpl" href="https://open.spotify.com/playlist/7fJrkrHydYElS9Hrx1jFRn" target="_blank" rel="noopener">Playlist auf Spotify</a><a class="hpl tb" href="LOVE_EVOLVE_Tabelle_2026-12-02.xlsx" download="LOVE_EVOLVE_Tabelle_2026-12-02.xlsx">Als Tabelle</a></div><button id="go" type="button">Reise starten</button><div id="swp" aria-hidden="true"><i class="sw"><b></b></i><em data-t="oder selbst scrollen">oder selbst wischen</em></div></div>
 
 <button id="like" type="button" aria-pressed="false" aria-label="Herz geben"><svg viewBox="0 0 100 92" aria-hidden="true"><path d="M50 90C20 68 4 50 4 30 4 15 16 4 30 4c9 0 16 5 20 12 4-7 11-12 20-12 14 0 26 11 26 26 0 20-16 38-46 60z"/></svg><span id="lkn"></span></button>
 <button id="ib" type="button" aria-label="Über diese Webseite" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 10.6v6.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="12" cy="7.4" r="1.15" fill="currentColor"/></svg></button>
@@ -370,6 +380,7 @@ function show(i){
 function q0(y){return (y-(intro+(N-1)*SP))/(outro*.75)}
 const SC=new WeakMap();
 function ss(el,k,v){let c=SC.get(el);if(!c){c={};SC.set(el,c)}if(c[k]!==v){c[k]=v;el.style[k]=v}}
+try{if(matchMedia('(hover:hover) and (pointer:fine)').matches){const w=document.getElementById('swp');w.classList.add('ms');const e=w.querySelector('em');e.textContent=e.dataset.t}}catch(e){}
 const E={};['ib','like','snd','srch','ibg','intro','outro','hint','info','chap','stage','bar','gf'].forEach(id=>E[id]=$(id));
 let vis=new Set(),lastY=-1,lastQ=-1,lastCur=-1,lastDir=9,lastW=0,fxOn=false;
 const G7=S.findIndex(s=>s[2]===7),VMAX=7,VMAX1=14;let vy=-1,lt=0;

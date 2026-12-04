@@ -18,6 +18,7 @@ T = [
  ('href="LOVE_EVOLVE_Tabelle_2026-12-02.xlsx" download="LOVE_EVOLVE_Tabelle_2026-12-02.xlsx">Als Tabelle<',
   'href="LOVE_EVOLVE_Playlist.xlsx" download="LOVE_EVOLVE_Playlist.xlsx">As spreadsheet<', 1),
  ('>Reise starten<', '>Start the journey<', 1),
+ ('data-t="oder selbst scrollen">oder selbst wischen<', 'data-t="or scroll yourself">or swipe yourself<', 1),
  ('>Zurück zum Anfang<', '>Back to the beginning<', 1),
  ('Willkommen zu&nbsp;Hause.', 'Welcome&nbsp;home.', 1),
  ('Was hat dich hierher gebracht?', 'What brought you here?', 1),
