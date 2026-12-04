@@ -810,9 +810,9 @@ SGA.addEventListener('input',()=>{sgSel=null;SGM.textContent='';clearTimeout(sgT
 SGR.addEventListener('click',e=>{const li=e.target.closest('li');if(!li)return;const t=(SGR._it||[])[+li.dataset.k];if(!t)return;sgSel=t;SGR.querySelectorAll('li').forEach(x=>x.classList.toggle('sel',x===li));SGA.value=t.name+' – '+t.artist});
 $('sgf').addEventListener('submit',async e=>{e.preventDefault();const txt=SGA.value.trim();if(!sgSel&&txt.length<2){SGM.textContent='Schreib einen Titel oder Interpreten.';return}
   const btn=$('sgf').querySelector('button');btn.disabled=true;sgBusy=true;SGM.textContent='Sende …';
-  try{const K='sb_publishable_kgnUanlv_OscHtmb9dXDFA_on1zHOiR';const r=await fetch('https://ojqtseelgwqzxmunyeox.supabase.co/rest/v1/rpc/send_sugg',{method:'POST',headers:{apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json'},
-    body:JSON.stringify({p_site:SITE_,p_vid:VID,p_tid:sgSel?sgSel.id:null,p_name:sgSel?sgSel.name:'',p_artist:sgSel?sgSel.artist:'',p_img:sgSel?sgSel.img:null,p_txt:sgSel?null:txt})});
-    const ok=r.ok&&(await r.json())===true;if(ok){tr('lied-vorschlag · '+(sgSel?sgSel.name+' – '+sgSel.artist:txt).slice(0,120));SGR.innerHTML='';$('sgn').style.visibility='hidden';SGM.textContent='Danke! Dein Lied ist angekommen. ♥';sugEnd(2200)}
+  try{const r=await fetch(PLF,{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({action:'suggest',site:SITE_,vid:VID,tid:sgSel?sgSel.id:null,name:sgSel?sgSel.name:'',artist:sgSel?sgSel.artist:'',img:sgSel?sgSel.img:null,txt:sgSel?null:txt})});
+    const ok=r.ok&&((await r.json())||{}).ok===true;if(ok){tr('lied-vorschlag · '+(sgSel?sgSel.name+' – '+sgSel.artist:txt).slice(0,120));SGR.innerHTML='';$('sgn').style.visibility='hidden';SGM.textContent='Danke! Dein Lied ist angekommen. ♥';sugEnd(2200)}
     else{SGM.textContent='Das hat leider nicht geklappt.';btn.disabled=false;sgBusy=false}}catch(_){SGM.textContent='Keine Verbindung. Versuch es später nochmals.';btn.disabled=false;sgBusy=false}});
 $('sgn').addEventListener('click',()=>{tr('lied-frage-nein');sugEnd(0)});
 $('sgx').addEventListener('click',()=>{tr('lied-frage-nein');sugEnd(0)});
