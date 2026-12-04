@@ -1,0 +1,2 @@
+Hier die Exportify-CSV der Spotify-Playlist hochladen.
+Die Webseite wird danach automatisch aktualisiert (dauert 1–2 Minuten).

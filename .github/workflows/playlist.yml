@@ -1,0 +1,31 @@
+name: Playlist aktualisieren
+on:
+  push:
+    paths: ['import/*.csv']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: playlist
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow numpy openpyxl
+      - name: Abgleich mit Spotify-Playlist
+        run: |
+          f=$(find import -maxdepth 1 -name '*.csv' | head -1)
+          if [ -z "$f" ]; then echo "Kein CSV im Ordner import/"; exit 0; fi
+          python3 tools/sync_playlist.py "$f"
+          mkdir -p import/erledigt
+          git mv "$f" "import/erledigt/$(date +%Y-%m-%d_%H%M)_$(basename "$f")"
+      - name: Speichern
+        run: |
+          git config user.name "LOVE & EVOLVE"
+          git config user.email "nicoheer@users.noreply.github.com"
+          git add -A
+          git commit -m "Playlist aktualisiert: $(sed -n 2p tools/last_sync.txt)" || exit 0
+          git push
