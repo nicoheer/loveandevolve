@@ -24,8 +24,8 @@ T = [
  ('Deine Antwort', 'Your answer', 2),
  ('aria-label="Frage schliessen"', 'aria-label="Close question"', 1),
  # Gefühle
- ('aria-label="Angst &amp; Zweifel, Einsamkeit &amp; Trauer, Wut &amp; Mut, Hoffnung &amp; Heilung, Liebe &amp; Freude, Freiheit &amp; Lust, Dankbarkeit &amp; Geborgenheit"',
-  'aria-label="Fear &amp; Doubt, Loneliness &amp; Grief, Anger &amp; Courage, Hope &amp; Healing, Love &amp; Joy, Freedom &amp; Desire, Gratitude &amp; Belonging"', 1),
+ ('aria-label="Angst &amp; Zweifel, Einsamkeit &amp; Trauer, Wut &amp; Mut, Hoffnung &amp; Heilung, Freiheit &amp; Lust, Liebe &amp; Freude, Dankbarkeit &amp; Geborgenheit"',
+  'aria-label="Fear &amp; Doubt, Loneliness &amp; Grief, Anger &amp; Courage, Hope &amp; Healing, Freedom &amp; Desire, Love &amp; Joy, Gratitude &amp; Belonging"', 1),
  ('>Angst&nbsp;', '>Fear&nbsp;', 1), ('<br>Zweifel<', '<br>Doubt<', 1),
  ('>Einsamkeit&nbsp;', '>Loneliness&nbsp;', 1), ('<br>Trauer<', '<br>Grief<', 1),
  ('>Wut&nbsp;', '>Anger&nbsp;', 1), ('<br>Mut<', '<br>Courage<', 1),
@@ -98,7 +98,7 @@ if left:
     print('Hinweis, noch deutsche Wörter?', left)
 os.makedirs(OUT, exist_ok=True)
 open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(p)
-for f in ['s0.webp', 's1.webp', 's2.webp', 's3.webp']:
+for f in sorted(x for x in os.listdir(SRC) if re.fullmatch(r's\d+\.webp', x)):
     shutil.copy(os.path.join(SRC, f), OUT)
 for f in os.listdir(os.path.join(SRC, 'tools', 'en')):
     shutil.copy(os.path.join(SRC, 'tools', 'en', f), OUT)

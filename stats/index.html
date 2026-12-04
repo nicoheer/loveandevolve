@@ -117,7 +117,7 @@ pre.note{white-space:pre-wrap;font-family:inherit;margin:4px 0 0}
 </main>
 <script>
 const FN='https://ojqtseelgwqzxmunyeox.supabase.co/functions/v1/stats';
-const CH=[['Prolog','#141414'],['Im falschen System','#2d2a44'],['Tiefpunkt','#4f5463'],['Es reicht','#921a24'],['Heilung','#e9ad1f'],['Liebe dich, wie du bist','#b3245f'],['Neue Wege','#0a4c83'],['Nach Hause kommen','#348657'],['Ganz am Ende','#1d1208']];
+const CH=[['Prolog','#141414'],['Im falschen System','#2d2a44'],['Tiefpunkt','#4f5463'],['Es reicht','#921a24'],['Heilung','#e9ad1f'],['Neue Wege','#0a4c83'],['Liebe dich, wie du bist','#b3245f'],['Nach Hause kommen','#348657'],['Ganz am Ende','#1d1208']];
 const NM={'start':'Reise gestartet','herz':'Herz geklickt','teilen':'Song geteilt','geteilter-link-geoeffnet':'Geteilten Link geöffnet','spotify':'Spotify-Knopf','youtube':'YouTube-Knopf','mehr-dienste':'Weitere Dienste','kennwort-richtig':'Kennwort richtig','kennwort-falsch':'Kennwort falsch','ende-erreicht':'Ende erreicht','rueckreise':'Rückreise','auto-weiter-zum-ende':'Automatisch weiter zum Ende','info-oeffnen':'Info geöffnet','info-zu-ende-gelesen':'Info zu Ende gelesen','playlist-spotify-start':'Playlist auf Spotify (Start)','playlist-spotify-ende':'Playlist auf Spotify (Ende)','tabelle-download':'Tabelle heruntergeladen','ton-umschalten':'Ton an/aus','suche-oeffnen':'Suche geöffnet','suche-treffer':'Suchtreffer gewählt','zurueck-zum-anfang':'Zurück zum Anfang','kontakt-mail':'Kontakt-Mail'};
 const SONGEV={teilen:'Geteilt','geteilter-link-geoeffnet':'Link geöffnet',spotify:'Spotify',youtube:'YouTube','mehr-dienste':'Weitere'};
 const $=id=>document.getElementById(id);
@@ -189,7 +189,7 @@ async function lastSync(){try{
   $('lastsync').textContent=(t?'Status: '+t+'\n':'')+(s||'Noch kein Abgleich.');return run}catch(e){}}
 const PLF='https://ojqtseelgwqzxmunyeox.supabase.co/functions/v1/playlist';
 async function pl(action,extra){const r=await fetch(PLF,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({pw:PW,action},extra||{}))});return r.json()}
-const PHN=['Prolog','Im falschen System','Tiefpunkt','Es reicht','Heilung','Liebe dich, wie du bist','Neue Wege','Nach Hause kommen'];
+const PHN=['Prolog','Im falschen System','Tiefpunkt','Es reicht','Heilung','Neue Wege','Liebe dich, wie du bist','Nach Hause kommen'];
 async function plStatus(){try{const s=await pl('status');const ok=b=>b?'✓':'✗';
   $('plstat').innerHTML=`${ok(s.keys.spotify)} Spotify-Schlüssel · ${ok(s.spotify)} Spotify verbunden · ${ok(s.keys.gemini)} Gemini-Schlüssel · ${ok(s.keys.github)} GitHub-Schlüssel<br>${s.supp?'✓ Ergänzungs-Playlist: <a href="https://open.spotify.com/playlist/'+s.supp+'" target="_blank" rel="noopener">öffnen</a>':'✗ Ergänzungs-Playlist noch nicht festgelegt'}`;
   $('spcon').textContent=s.spotify?'Spotify neu verbinden':'Mit Spotify verbinden';
