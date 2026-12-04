@@ -438,7 +438,7 @@ function frame(){
     else{ss(E.info,'opacity',(1-io).toFixed(3));ss(E.chap,'opacity',((1-io)*.9).toFixed(3));ss(E.stage,'opacity','1')}
     ss(E.bar,'opacity',si.toFixed(3));ss(E.bar,'visibility',si>0?'visible':'hidden');
     {const o=Math.min(1,(parseFloat(E.chap.style.opacity)||0)/.9);ss(E.srch,'opacity',sOpen?'1':o.toFixed(3));ss(E.srch,'visibility',sOpen||o>.05?'visible':'hidden')}
-    {const o=Math.min(1,(parseFloat(E.chap.style.opacity)||0)/.9);ss(E.snd,'opacity',o.toFixed(3));ss(E.snd,'visibility',o>.05?'visible':'hidden');sndGate(o>.6&&!rew)}
+    {const o=Math.min(1,(parseFloat(E.chap.style.opacity)||0)/.9);ss(E.snd,'opacity',o.toFixed(3));ss(E.snd,'visibility',o>.05?'visible':'hidden');sndGate(!rew&&(o>.6||(lastQ>0&&shown===N-1)))}
   }
   requestAnimationFrame(frame);
 }
@@ -678,7 +678,7 @@ function autoNext(){if(!sndOn)return true;const hid=document.hidden;if(!hid&&(!s
   if(VOLOK){const t0=Date.now(),A=AU;xfI=setInterval(()=>{const k=Math.min(1,(Date.now()-t0)/(XF*1000));try{const e=k*k*(3-2*k);A.volume=Math.sin(e*1.5708);if(OLD)OLD.volume=Math.cos(e*1.5708)}catch(e){}if(k>=1)xfKill()},50)}
   if(hid)bgI=i;else{bgI=-1;go(i)}return true}
 function auEnd(e){if(e.target!==AU||AU._x===AU.src)return;AU._x=AU.src;if(!autoNext()&&!document.hidden&&sndI===shown){if(shown===N-1)autoEnd();else sndNext()}}
-[AUA,AUB].forEach(a=>{a.addEventListener('loadstart',()=>{a._x=''});a.addEventListener('ended',auEnd);a.addEventListener('timeupdate',e=>{if(VOLOK&&e.target===AU&&AU.duration&&AU.duration-AU.currentTime<XF)auEnd(e)})});
+[AUA,AUB].forEach(a=>{a.addEventListener('loadstart',()=>{a._x=''});a.addEventListener('playing',()=>{a.loop=a===AU&&sndI===N-1});a.addEventListener('ended',auEnd);a.addEventListener('timeupdate',e=>{if(VOLOK&&e.target===AU&&AU.duration&&AU.duration-AU.currentTime<XF)auEnd(e)})});
 try{if('mediaSession'in navigator){const ms=navigator.mediaSession;
   ms.setActionHandler('play',()=>{AU.play()});ms.setActionHandler('pause',()=>{AU.pause()});
   ms.setActionHandler('nexttrack',()=>{if(document.hidden)bgPlay(1);else if(shown<N-1)go(shown+1)});
