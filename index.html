@@ -408,6 +408,7 @@ function frame(){
   if(!gOK&&!rew&&SC2.scrollTop>qy(STQ[0])+1&&vy>=0){SC2.scrollTop=qy(STQ[0]);if(vy>qy(STQ[0]))vy=qy(STQ[0]);gX=false}
   if(gX&&vy<qy(.45))gX=false;
   autoTick(now);
+  thTick();
   gateShow(!gOK&&!gX&&!rew&&vy>=qy(STQ[0])-2);
   if(gOK&&!rew&&vy>=qy(.99)-2&&SC2.scrollTop>=qy(.99)-2){if(!endT)endT=performance.now()+5000;else if(performance.now()>=endT)startRew()}else endT=0;
   if(rew){const y0=SC2.scrollTop,rs=y0<intro?5:y0<intro+(P1+2)*SP?(infW>.5?8:14):30,v=Math.min(SP*rs,Math.max(SP*.3,y0*1.6));let t=Math.max(0,y0-v*dt);if(t<1)t=0;SC2.scrollTop=t;
@@ -686,6 +687,18 @@ var AU=new Audio();AU.preload='none';var AUA=AU,AUB=new Audio();AUB.preload='non
 function xfKill(){clearInterval(xfI);xfI=0;if(OLD){try{OLD.pause()}catch(e){}OLD=null}}
 var sndOn=true,sndOk=false,sndI=-1,sndT=0,fadeR=0,unl=false;try{if(localStorage.getItem('lesnd')==='0')sndOn=false}catch(e){}
 function fadeTo(v,ms,done){cancelAnimationFrame(fadeR);const v0=AU.volume,t0=performance.now();(function f(){const k=Math.min(1,(performance.now()-t0)/ms);try{const e=k*k*(3-2*k);AU.volume=v0+(v-v0)*e}catch(e){}if(k<1)fadeR=requestAnimationFrame(f);else if(done)done()})()}
+/* Startseite: «Starlight» (Muse) in Endlosschleife */
+const THH='f4dc0eed34079ebc130dbd81826c88006978f30e';let TH=null,thFail=false,thPend=false,thR=0,thW=false;
+function thFade(v,ms,done){cancelAnimationFrame(thR);if(!VOLOK){if(done)done();return}const v0=TH.volume,t0=performance.now();(function f(){const k=Math.min(1,(performance.now()-t0)/ms);try{const e=k*k*(3-2*k);TH.volume=v0+(v-v0)*e}catch(e){}if(k<1)thR=requestAnimationFrame(f);else if(done)done()})()}
+function thTick(){const want=sndOn&&!rew&&!gOpen&&vy<intro*.5&&lastQ<=0;
+  if(want===thW&&!(want&&TH&&TH.paused&&!thPend&&!thFail))return;thW=want;
+  if(want){if(!TH){TH=new Audio();TH.loop=true;TH.preload='auto';TH.src=prevURL0(THH)}
+    if(TH.paused&&!thPend&&!thFail){thPend=true;try{TH.volume=VOLOK?0:1}catch(e){}TH.muted=false;const pr=TH.play();
+      if(pr)pr.then(()=>{thPend=false;unl=true;try{if('mediaSession'in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:'Starlight',artist:'Muse',album:'LOVE & EVOLVE'})}catch(e){}thFade(.85,2200)}).catch(()=>{thPend=false;thFail=true});else thPend=false}
+    else if(!TH.paused)thFade(.85,1200)}
+  else if(TH&&!TH.paused)thFade(0,900,()=>{if(!thW)TH.pause()})}
+function prevURL0(h){return 'https://p.scdn.co/mp3-preview/'+h+'?cid=9950ac751e34487dbbe027c4fd7f8e99'}
+['pointerup','touchend','click','keydown'].forEach(ev=>document.addEventListener(ev,()=>{if(thFail){thFail=false;thW=false;thTick()}},true));
 function sndStop(){if(!AU)return;xfKill();clearTimeout(sndT);if(!AU.paused)fadeTo(0,450,()=>AU.pause())}
 function sndPlay(i){const h=S[i][6];if(!sndOn||!sndOk)return;xfKill();if(!h){if(unl){sndI=i;clearTimeout(sndT);sndT=setTimeout(()=>{if(shown===i)sndNext()},4000)}return}sndI=i;AU.src='https://p.scdn.co/mp3-preview/'+h+'?cid=9950ac751e34487dbbe027c4fd7f8e99';try{AU.volume=0}catch(e){}
   AU.muted=false;msMeta(i);const pr=AU.play();if(pr)pr.then(()=>{unl=true;fadeTo(1,1400)}).catch(()=>{})}
