@@ -57,6 +57,7 @@ def read_csv(path):
     cn = col('track name', 'track-name', 'titel', 'songname', 'track_name')
     ca = col('artist name', 'künstler', 'artist', 'interpret')
     cr = col('begründung', 'reason')
+    cy = col('youtube')
     if not cu:
         cl = col('link', 'spotify')
         if not cl:
@@ -72,7 +73,7 @@ def read_csv(path):
         if tid in seen:
             continue
         seen.add(tid)
-        out.append({'id': tid, 'name': (r.get(cn) or '').strip() if cn else '', 'artist': (r.get(ca) or '').strip().replace(';', ', ') if ca else '', 'reason': (r.get(cr) or '').strip() if cr else ''})
+        out.append({'id': tid, 'name': (r.get(cn) or '').strip() if cn else '', 'artist': (r.get(ca) or '').strip().replace(';', ', ') if ca else '', 'reason': (r.get(cr) or '').strip() if cr else '', 'yt': (re.search(r'([A-Za-z0-9_-]{11})$', (r.get(cy) or '').strip()) or [None, ''])[1] if cy else ''})
     return out
 
 
@@ -177,13 +178,17 @@ def main():
                 a = np.asarray(im).astype(float) / 255
                 lum = 0.2126 * a[..., 0] + 0.7152 * a[..., 1] + 0.0722 * a[..., 2]
                 dark = round(float(min(1, max(0, 1 - lum.mean()))), 3)
-        yt = youtube_id(clean(name), artist)
+        yt = row.get('yt') or youtube_id(clean(name), artist)
         entries[tid] = [clean(name) or name, artist, None, tid, slot, dark, info.get('preview', ''), yt]
         print(f'  + {n}/{len(new_ids)} {clean(name)} – {artist}  (Cover {"ja" if slot else "NEIN"}, Hörprobe {"ja" if info.get("preview") else "nein"}, YouTube {"ja" if yt else "nein"})')
         time.sleep(0.4)
 
     # neue Liste in Playlist-Reihenfolge
     out = [old.get(i) or entries[i] for i in ids]
+    ytm = {r['id']: r.get('yt') for r in csvrows if r.get('yt')}
+    for s in out:
+        if len(s) > 7 and not s[7] and ytm.get(s[3]):
+            s[7] = ytm[s[3]]
     # Kapitel: neue Songs bekommen das Kapitel davor; Reihenfolge der Kapitel darf nicht rückwärts laufen
     chs = [s[2] for s in out]
     # längste nicht fallende Folge der bestehenden Kapitel behalten, Ausreisser anpassen
