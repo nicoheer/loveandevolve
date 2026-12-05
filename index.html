@@ -106,6 +106,16 @@ body.rw #info,body.rw #chap,body.rw #srch,body.rw #snd,body.rw #bar{visibility:h
 #sgr img{width:40px;height:40px;flex:none;object-fit:cover;background:rgba(29,18,8,.08)}#sgr .st{min-width:0;font-size:14px;line-height:1.25}#sgr .st b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#sgr .st span{display:block;color:rgba(29,18,8,.6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #sgm{min-height:1.3em;margin-top:8px!important;font-size:14px;text-align:center;color:#1d1208}#sgm:empty{min-height:0;margin-top:0!important}
 #sgn{display:block;margin:8px auto 0;border:0;background:none;color:rgba(29,18,8,.6);font:500 14px Inter,sans-serif;padding:8px 12px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}#sgn:hover{color:#1d1208}
+
+#sgs{display:none;text-align:center}#sug.share #sgs{display:block}#sug.share #sgq,#sug.share #sgf,#sug.share #sgr,#sug.share #sgm,#sug.share #sgn{display:none}
+#sgst{font:700 min(18px,4.3vw)/1.3 Inter,sans-serif;letter-spacing:-.01em;padding:4px 26px 0}
+#sgs .sgb{display:flex;gap:8px;justify-content:center;margin:16px 0 4px}#sgs .sgb button{height:44px;border:0;padding:0 20px;font:600 15px Inter,sans-serif;cursor:pointer}
+#sgsh{background:#b3245f;color:#fff}#sgw{background:rgba(29,18,8,.07);color:#1d1208}#sgsm{min-height:1.3em;font-size:14px;margin-top:4px!important}
+#mysg{position:fixed;left:50%;top:max(14px,env(safe-area-inset-top));transform:translate(-50%,-16px);width:min(420px,calc(100vw - 24px));z-index:9;display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.97);color:#1d1208;box-shadow:0 10px 36px rgba(29,18,8,.2),inset 0 0 0 1px rgba(29,18,8,.07);padding:12px 40px 12px 12px;opacity:0;visibility:hidden;transition:opacity .5s,transform .5s,visibility 0s .5s;font-family:Inter,sans-serif}
+#mysg.on{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity .5s,transform .5s}
+#mysi{width:56px;height:56px;flex:none;object-fit:cover;background:rgba(29,18,8,.08)}#mysg .mt{min-width:0}#myst{margin:0;font-size:14px;line-height:1.35}#myst b{font-weight:700}
+#mysp{margin-top:6px;border:0;background:#b3245f;color:#fff;font:600 13px Inter,sans-serif;padding:7px 12px;cursor:pointer}
+#mysx{position:absolute;top:4px;right:4px;width:32px;height:32px;border:0;background:none;padding:0;color:#1d1208;opacity:.5;cursor:pointer;display:flex;align-items:center;justify-content:center}#mysx svg{width:16px;height:16px}
 #gate.on{opacity:1;visibility:visible;transform:translate(-50%,-50%);transition:opacity .45s,transform .45s}
 #gx{position:absolute;top:6px;right:6px;width:36px;height:36px;border:0;padding:0;background:none;color:#1d1208;opacity:.55;cursor:pointer;display:flex;align-items:center;justify-content:center}#gx:hover{opacity:1}#gx svg{width:18px;height:18px}#gx:focus-visible{outline:2px solid #1d1208;outline-offset:-2px}
 #gate p{margin:0}#gq{font:700 min(19px,4.4vw)/1.25 Inter,sans-serif;letter-spacing:-.01em;margin-bottom:14px!important;text-align:center;white-space:nowrap;padding:0 26px}
@@ -265,7 +275,8 @@ body.rw .t.on::before{display:none}
 <div id="lvh" aria-hidden="true" style="position:fixed;top:0;left:0;width:0;height:100vh;height:100lvh;visibility:hidden;pointer-events:none"></div><div id="ibg" aria-hidden="true"><canvas id="st1" class="stars"></canvas><canvas id="st1t" class="stars"></canvas><canvas id="st1p" class="stars"></canvas></div>
 <div id="fest" aria-hidden="true"><canvas id="st2" class="stars"></canvas><canvas id="st2p" class="stars"></canvas><div id="mos"></div></div>
 <div id="gveil" aria-hidden="true"></div><div id="gate" role="dialog" aria-labelledby="gq" aria-hidden="true"><button id="gx" type="button" aria-label="Frage schliessen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><p id="gq">Was hat dich hierher gebracht?</p><form id="gform" autocomplete="off"><input id="ga" type="text" aria-label="Deine Antwort" placeholder="Deine Antwort" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="go"><button type="submit">OK</button></form><p id="gm" aria-live="polite"></p></div>
-<div id="sug" role="dialog" aria-labelledby="sgq" aria-hidden="true"><button id="sgx" type="button" aria-label="Schliessen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><p id="sgq">Gibt es ein Lied, das du der Reise hinzufügen&nbsp;möchtest?</p><form id="sgf" autocomplete="off"><input id="sga" type="text" aria-label="Titel oder Interpret" placeholder="Titel oder Interpret" autocorrect="off" spellcheck="false" enterkeyhint="send"><button type="submit">Senden</button></form><ul id="sgr" role="listbox" aria-label="Treffer"></ul><p id="sgm" aria-live="polite"></p><button id="sgn" type="button">Nein, danke</button></div>
+<div id="sug" role="dialog" aria-labelledby="sgq" aria-hidden="true"><button id="sgx" type="button" aria-label="Schliessen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><p id="sgq">Gibt es ein Lied, das du der Reise hinzufügen&nbsp;möchtest?</p><form id="sgf" autocomplete="off"><input id="sga" type="text" aria-label="Titel oder Interpret" placeholder="Titel oder Interpret" autocorrect="off" spellcheck="false" enterkeyhint="send"><button type="submit">Senden</button></form><ul id="sgr" role="listbox" aria-label="Treffer"></ul><p id="sgm" aria-live="polite"></p><button id="sgn" type="button">Nein, danke</button><div id="sgs"><p id="sgst">Teile die Reise mit einer Person, die dir viel&nbsp;bedeutet.</p><div class="sgb"><button id="sgsh" type="button">Teilen</button><button id="sgw" type="button">Weiter</button></div><p id="sgsm" aria-live="polite"></p></div></div>
+<div id="mysg" role="status" aria-live="polite"><button id="mysx" type="button" aria-label="Schliessen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div id="mysi" aria-hidden="true"></div><div class="mt"><p id="myst"></p><button id="mysp" type="button">Anhören</button></div></div>
 <div id="outro"><h2>Willkommen zu&nbsp;Hause.</h2><div class="obt"><a class="pl" href="#" id="toTop"><span class="tx">Zurück zum Anfang</span></a><a class="pl" href="https://open.spotify.com/playlist/7fJrkrHydYElS9Hrx1jFRn" target="_blank" rel="noopener"><span class="tx">Playlist auf Spotify</span></a></div></div>
 <div id="wcov" aria-hidden="true"></div>
 <div id="hint"><div class="hb"><a class="hpl" href="https://open.spotify.com/playlist/7fJrkrHydYElS9Hrx1jFRn" target="_blank" rel="noopener">Playlist auf Spotify</a><a class="hpl tb" href="LOVE_EVOLVE_Tabelle_2026-12-02.xlsx" download="LOVE_EVOLVE_Tabelle_2026-12-02.xlsx">Als Tabelle</a></div><button id="go" type="button">Reise starten</button><div id="swp" aria-hidden="true"><i class="sw"><b></b></i><em data-t="oder selbst scrollen">oder selbst wischen</em></div></div>
@@ -385,7 +396,7 @@ function setChap(c){
 let onT=-1;function show(i){
   shown=i;if(i>maxShown)maxShown=i;if(S[i][2]>maxCh&&!rew){maxCh=S[i][2];lg('kapitel',CH[maxCh]?CH[maxCh].n:null,maxCh)}const[t,a,,id]=S[i];
   $('title').textContent=t;$('artist').textContent=a;
-  $('sp').href='https://open.spotify.com/track/'+id+'?context=spotify%3Aplaylist%3A7fJrkrHydYElS9Hrx1jFRn';$('sl').href='https://song.link/s/'+id;$('sh').href='https://loveandevolve.ch/?song='+id;$('sh').dataset.t=t+' – '+a;$('ym').href=S[i][7]?'https://www.youtube.com/watch?v='+S[i][7]:'https://www.youtube.com/results?search_query='+encodeURIComponent(a.split(',')[0]+' '+t);
+  $('sp').href='https://open.spotify.com/track/'+id+'?context=spotify%3Aplaylist%3A7fJrkrHydYElS9Hrx1jFRn';$('sl').href='https://song.link/s/'+id;$('sh').href='https://loveandevolve.ch/s/'+id;$('sh').dataset.t=t+' – '+a;$('ym').href=S[i][7]?'https://www.youtube.com/watch?v='+S[i][7]:'https://www.youtube.com/results?search_query='+encodeURIComponent(a.split(',')[0]+' '+t);
   if(tiles[onT])tiles[onT].classList.remove('on');tiles[i].classList.add('on');onT=i;$('cnt').textContent=(i+1)+' / '+N;rg.setAttribute('aria-valuetext',(i+1)+' von '+N+': '+t+' – '+a);if(!drag)rg.value=i;{const v=Math.round(255*i/(N-1));rg.style.setProperty('--thumb',`rgb(${v},${v},${v})`)}
   const th=i===N-1?8:S[i][2];if(th!==chapNow)setChap(th);
   sndSong(i);
@@ -798,10 +809,10 @@ SC2.addEventListener('click',e=>{if(e.target!==SC2&&e.target.id!=='spacer')retur
   if(lastQ>.3&&MO){if(gOpen||rew)return;for(const o of MO.it){if((lastQ-.06-o.d*.45)/.22>=.9&&x>=o.x&&x<=o.x+o.s&&y>=o.y&&y<=o.y+o.s){go(o.si);return}}return}
   if(lastQ>0)return;let best=-1,bz=-1;for(const i of vis){const r=tiles[i].getBoundingClientRect();if(x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom){const z=+tiles[i].style.zIndex||0;if(z>bz){bz=z;best=i}}}if(best>=0)go(best)});
 /* song suggestion before the journey back */
-const SUG=$('sug'),SGA=$('sga'),SGR=$('sgr'),SGM=$('sgm');let sgSel=null,sgT=0,sgQ='',sgBusy=false;
+const SUG=$('sug'),SGA=$('sga'),SGR=$('sgr'),SGM=$('sgm');let sgSel=null,sgT=0,sgQ='',sgBusy=false,sgST=0;
 const PLF='https://ojqtseelgwqzxmunyeox.supabase.co/functions/v1/playlist';
 function sugShow(v){if(v===sgOpen)return;sgOpen=v;SUG.classList.toggle('on',v);$('gveil').classList.toggle('on',v||gOpen);SUG.setAttribute('aria-hidden',v?'false':'true');
-  if(v){tr('lied-frage');SGA.value='';SGR.innerHTML='';SGM.textContent='';sgSel=null;$('sgn').style.visibility='';$('sgf').querySelector('button').disabled=false;if(!TOUCH)setTimeout(()=>{if(sgOpen)SGA.focus()},450)}else SGA.blur()}
+  if(v){tr('lied-frage');SUG.classList.remove('share');clearTimeout(sgST);$('sgsm').textContent='';SGA.value='';SGR.innerHTML='';SGM.textContent='';sgSel=null;$('sgn').style.visibility='';$('sgf').querySelector('button').disabled=false;if(!TOUCH)setTimeout(()=>{if(sgOpen)SGA.focus()},450)}else SGA.blur()}
 function sugEnd(d){setTimeout(()=>{sgBusy=false;sugShow(false);setTimeout(()=>{if(!rew&&gOK)startRew()},500)},d)}
 function sugEsc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 SGA.addEventListener('input',()=>{sgSel=null;SGM.textContent='';clearTimeout(sgT);const q=SGA.value.trim();if(q.length<2){SGR.innerHTML='';return}
@@ -812,11 +823,26 @@ $('sgf').addEventListener('submit',async e=>{e.preventDefault();const txt=SGA.va
   const btn=$('sgf').querySelector('button');btn.disabled=true;sgBusy=true;SGM.textContent='Sende …';
   try{const r=await fetch(PLF,{method:'POST',headers:{'Content-Type':'application/json'},
     body:JSON.stringify({action:'suggest',site:SITE_,vid:VID,tid:sgSel?sgSel.id:null,name:sgSel?sgSel.name:'',artist:sgSel?sgSel.artist:'',img:sgSel?sgSel.img:null,txt:sgSel?null:txt})});
-    const ok=r.ok&&((await r.json())||{}).ok===true;if(ok){tr('lied-vorschlag · '+(sgSel?sgSel.name+' – '+sgSel.artist:txt).slice(0,120));SGR.innerHTML='';$('sgn').style.visibility='hidden';SGM.textContent='Danke! Dein Lied ist angekommen. ♥';sugEnd(2200)}
+    const sgRes=r.ok?((await r.json())||{}):{};const ok=sgRes.ok===true;if(ok){tr('lied-vorschlag · '+(sgSel?sgSel.name+' – '+sgSel.artist:txt).slice(0,120));SGR.innerHTML='';$('sgn').style.visibility='hidden';SGM.textContent='Danke! Dein Lied ist angekommen. ♥';sgRemember(sgRes);setTimeout(()=>sugShare(),1800)}
     else{SGM.textContent='Das hat leider nicht geklappt.';btn.disabled=false;sgBusy=false}}catch(_){SGM.textContent='Keine Verbindung. Versuch es später nochmals.';btn.disabled=false;sgBusy=false}});
-$('sgn').addEventListener('click',()=>{tr('lied-frage-nein');sugEnd(0)});
+$('sgn').addEventListener('click',()=>{tr('lied-frage-nein');sugShare()});
 $('sgx').addEventListener('click',()=>{tr('lied-frage-nein');sugEnd(0)});
 ['click','pointerdown','touchstart','touchend','touchmove','wheel'].forEach(ev=>SUG.addEventListener(ev,e=>e.stopPropagation(),{passive:true}));
+function sugShare(){if(!sgOpen)return;sgBusy=true;SUG.classList.add('share');clearTimeout(sgST);sgST=setTimeout(()=>{if(sgOpen&&SUG.classList.contains('share'))sugEnd(0)},20000)}
+function sgRemember(res){try{const tid=(res&&res.tid)||(sgSel&&sgSel.id);if(!tid)return;const L=JSON.parse(localStorage.getItem('le_sg')||'[]');if(!L.includes(tid)){L.push(tid);localStorage.setItem('le_sg',JSON.stringify(L.slice(-20)))}}catch(_){}}
+$('sgw').addEventListener('click',()=>{tr('teilen-reise-weiter');clearTimeout(sgST);sugEnd(0)});
+$('sgsh').addEventListener('click',()=>{tr('teilen-reise');clearTimeout(sgST);const url=location.origin.indexOf('http')===0&&/loveandevolve/.test(location.host)?location.origin+'/':'https://loveandevolve.ch/';
+  const fin=()=>{$('sgsm').textContent='Danke fürs Teilen! ♥';sugEnd(1500)};
+  if(navigator.share){navigator.share({title:'LOVE & EVOLVE',text:'Eine gemeinsame Reise. Bist du dabei?',url}).then(fin,()=>{sgST=setTimeout(()=>{if(sgOpen)sugEnd(0)},15000)});return}
+  try{navigator.clipboard.writeText(url).then(()=>{$('sgsm').textContent='Link kopiert. Danke fürs Teilen! ♥';sugEnd(2200)},()=>{prompt('Link kopieren:',url);fin()})}catch(_){prompt('Link kopieren:',url);fin()}});
+/* your suggested song is now part of the journey */
+setTimeout(()=>{try{if(/[?&]song=/.test(location.search))return;const L=JSON.parse(localStorage.getItem('le_sg')||'[]'),D=JSON.parse(localStorage.getItem('le_sgn')||'[]');
+  const tid=L.find(t=>!D.includes(t)&&S.some(s=>s[3]===t));if(!tid)return;const i=S.findIndex(s=>s[3]===tid),s=S[i],c=CH[s[2]]||{n:''};
+  const B=$('mysg');$('myst').innerHTML='Dein Lied <b>'+sugEsc(s[0])+'</b> von '+sugEsc(s[1].split(',')[0])+' ist jetzt Teil der Reise, in der Phase <b>«'+sugEsc(c.n)+'»</b>.';
+  const im=$('mysi'),k=s[4];if(k){im.style.background=`url(s${k[0]}.webp) ${-k[1]*56}px ${-k[2]*56}px/${11*56}px ${11*56}px`}else im.style.display='none';
+  const done=()=>{D.push(tid);try{localStorage.setItem('le_sgn',JSON.stringify(D.slice(-40)))}catch(_){}B.classList.remove('on')};
+  B.classList.add('on');tr('lied-ist-drin · '+s[0]+' – '+s[1]);
+  $('mysp').onclick=()=>{done();tr('lied-ist-drin-anhoeren');go(i,true)};$('mysx').onclick=done}catch(_){}},1800);
 function startRew(){if(sgOpen){sgBusy=false;sugShow(false)}tr('rueckreise');endT=0;exitStep();if(rm){SC2.scrollTo(0,0);return}rew=true;noCap=true;SC2.style.overflowY='hidden'}
 $('toTop').addEventListener('click',e=>{e.preventDefault();startRew()});
 layout();setChap(0);show(0);

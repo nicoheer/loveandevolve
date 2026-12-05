@@ -31,6 +31,11 @@ jobs:
           python3 tools/sync_playlist.py "$f"
           mkdir -p import/erledigt
           git mv "$f" "import/erledigt/$(date +%Y-%m-%d_%H%M)_$(basename "$f")"
+      - name: Vorschauseiten pro Song
+        if: ${{ inputs.test == '' }}
+        run: |
+          python3 tools/song_pages.py covers
+          python3 tools/song_pages.py build .
       - name: Speichern
         if: ${{ inputs.test == '' }}
         run: |

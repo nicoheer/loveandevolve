@@ -12,7 +12,7 @@ T = [
  ('Eine gemeinsame Reise. Bist du dabei?', 'A journey together. Are you in?', None),
  ('https://loveandevolve.ch/thumb.png?v=20261202b', 'https://loveandevolve.space/thumb.png?v=20261203', 1),
  ('<meta property="og:url" content="https://loveandevolve.ch/">', '<meta property="og:url" content="https://loveandevolve.space/">', 1),
- ("'https://loveandevolve.ch/?song='", "'https://loveandevolve.space/?song='", 1),
+ ("'https://loveandevolve.ch/s/'", "'https://loveandevolve.space/s/'", 1),
  ('href="https://loveandevolve.ch/" aria-label', 'href="https://loveandevolve.space/" aria-label', 1),
  ('>Playlist auf Spotify<', '>Playlist on Spotify<', None),
  ('href="LOVE_EVOLVE_Tabelle_2026-12-02.xlsx" download="LOVE_EVOLVE_Tabelle_2026-12-02.xlsx">Als Tabelle<',
@@ -25,6 +25,11 @@ T = [
  ('aria-label="Titel oder Interpret" placeholder="Titel oder Interpret"', 'aria-label="Title or artist" placeholder="Title or artist"', 1),
  ('enterkeyhint="send"><button type="submit">Senden</button>', 'enterkeyhint="send"><button type="submit">Send</button>', 1),
  ('<button id="sgn" type="button">Nein, danke</button>', '<button id="sgn" type="button">No, thanks</button>', 1),
+ ('Teile die Reise mit einer Person, die dir viel&nbsp;bedeutet.</p><div class="sgb"><button id="sgsh" type="button">Teilen</button><button id="sgw" type="button">Weiter</button>', 'Share the journey with someone who means a lot to&nbsp;you.</p><div class="sgb"><button id="sgsh" type="button">Share</button><button id="sgw" type="button">Continue</button>', 1),
+ ('<button id="mysp" type="button">Anhören</button>', '<button id="mysp" type="button">Listen</button>', 1),
+ ("'Danke fürs Teilen! ♥'", "'Thank you for sharing! ♥'", 1),
+ ("'Link kopiert. Danke fürs Teilen! ♥'", "'Link copied. Thank you for sharing! ♥'", 1),
+ ("'Dein Lied <b>'+sugEsc(s[0])+'</b> von '+sugEsc(s[1].split(',')[0])+' ist jetzt Teil der Reise, in der Phase <b>«'+sugEsc(c.n)+'»</b>.'", "'Your song <b>'+sugEsc(s[0])+'</b> by '+sugEsc(s[1].split(',')[0])+' is now part of the journey, in the phase <b>“'+sugEsc(c.n)+'”</b>.'", 1),
  ("'Schreib einen Titel oder Interpreten.'", "'Type a title or an artist.'", 1),
  ("SGM.textContent='Sende …'", "SGM.textContent='Sending …'", 1),
  ("'Danke! Dein Lied ist angekommen. ♥'", "'Thank you! Your song has arrived. ♥'", 1),
@@ -113,4 +118,7 @@ for f in sorted(x for x in os.listdir(SRC) if re.fullmatch(r's\d+\.webp', x)):
 for f in os.listdir(os.path.join(SRC, 'tools', 'en')):
     shutil.copy(os.path.join(SRC, 'tools', 'en', f), OUT)
 open(os.path.join(OUT, 'CNAME'), 'w').write('loveandevolve.space')
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import song_pages
+song_pages.build(OUT, p, 'en', 'loveandevolve.space')
 print('ok ->', OUT)
