@@ -451,7 +451,7 @@ function frame(){
   autoTick(now);
   thTick();
   gateShow(!gOK&&!gX&&!rew&&vy>=qy(STQ[0])-2);
-  if(gOK&&!rew&&vy>=qy(.99)-2&&sT>=qy(.99)-2){if(!endT)endT=performance.now()+5000;else if(performance.now()>=endT&&!sgOpen){if(!sgDone){sgDone=true;endT=0;sugShow(true)}else startRew()}}else{endT=0;if(sgOpen&&!sgBusy)sugShow(false)}
+  if(gOK&&!rew&&vy>=qy(.99)-2&&sT>=qy(.99)-2){if(!endT)endT=performance.now()+5000;else if(performance.now()>=endT&&!sgOpen){if(!sgDone){sgDone=true;endT=0;sugShow(true)}else startRew()}}else{endT=0;if(sgOpen&&!sgBusy&&lastQ<.8)sugShow(false)}
   if(rew){const y0=sT,rs=y0<intro?5:y0<intro+(P1+2)*SP?(infW>.5?8:14):30,v=Math.min(SP*rs,Math.max(SP*.3,y0*1.6));let t=Math.max(0,y0-v*dt);if(t<1)t=0;SC2.scrollTop=sT=t;
     if(t<=0){rew=false;SC2.scrollTop=sT=0;cur=0;vy=0;dirC=dirT;lastY=-1;noCap=false;landT=performance.now()+800}}
   if(landT){if(performance.now()<landT){if(sT!==0)SC2.scrollTop=sT=0}else{landT=0;if(!stepM)SC2.style.overflowY=''}}
@@ -541,7 +541,7 @@ function placeGL(){const sp=[...document.querySelectorAll('#seg span')],ls=[...d
   for(let i=0;i<GL.length;i++){const g=GL[i];if(i===0)g.x=Math.max(g.x,L-g.w/2);else g.x=Math.max(g.x,GL[i-1].x+GL[i-1].w+gap)}
   for(let i=GL.length-1;i>=0;i--){const g=GL[i];const lim=i===GL.length-1?Rr+g.w/2-g.w:GL[i+1].x-gap-g.w;if(g.x>lim)g.x=lim}
   return mt}
-var glSeen=0;function flyGL(q){if(!GL)placeGL();if(!gOK)q=Math.min(q,.55);{let n=0;for(let i=0;i<7;i++)if((q-.575-i*.06)/.055>=.6)n++;if(n>glSeen&&!rew)heartBeat();if(n>=7&&glSeen<7)tr('ende-erreicht');glSeen=n}GL.forEach((g,i)=>{const t=Math.max(0,Math.min(1,(q-.575-i*.06)/.055)),e=rm?(q>.5?1:0):1-(1-t)**3;g.e.style.opacity=e.toFixed(3);g.e.style.transform=`translate(${g.x.toFixed(1)}px,${(g.y+(1-e)*34).toFixed(1)}px) rotate(180deg)`})}
+var glSeen=0;function flyGL(q){if(!GL)placeGL();if(!gOK)q=Math.min(q,.55);{let n=0;for(let i=0;i<7;i++)if((q-.575-i*.06)/.055>=.6)n++;if(n>glSeen&&!rew)heartBeat();if(n>=7&&glSeen<7){tr('ende-erreicht');if(gOK&&!rew&&!sgDone){sgDone=true;setTimeout(()=>{if(!rew&&gOK&&lastQ>.8)sugShow(true)},1100)}}glSeen=n}GL.forEach((g,i)=>{const t=Math.max(0,Math.min(1,(q-.575-i*.06)/.055)),e=rm?(q>.5?1:0):1-(1-t)**3;g.e.style.opacity=e.toFixed(3);g.e.style.transform=`translate(${g.x.toFixed(1)}px,${(g.y+(1-e)*34).toFixed(1)}px) rotate(180deg)`})}
 var festOn=false;function party(q){document.body.classList.toggle('fin',q>.3);const f=$('fest');f.style.display=q>0?'block':'none';if(q>0&&!festOn){festOn=true;requestAnimationFrame(()=>{if(MO)endStars()})}else if(q<=0)festOn=false;if(q<=0)return;
   f.style.background=`rgba(255,255,255,${Math.min(1,q*2.5).toFixed(3)})`;
   if(!MO||MO.key!==W+'x'+H)buildMos();
